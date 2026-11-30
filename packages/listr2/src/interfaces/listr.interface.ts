@@ -27,7 +27,8 @@ export interface ListrOptions<Ctx = ListrContext> {
    *
    * - `false` will only run a single task at a time.
    * - `true` will set it to `Infinity` to run all the tasks in parallel.
-   * - Given a `number` it will limit the concurrency to that number.
+   * - Given a positive `number` it will limit the concurrency to that number.
+   * - Zero, negative values and `NaN` throw a `RangeError` when creating the task list.
    *
    * @defaultValue `false`
    */
