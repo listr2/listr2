@@ -9,11 +9,11 @@ importers:
   .:
     devDependencies:
       '@cenk1cenk2/cz-cc':
-        specifier: ^3.0.13
-        version: 3.0.13(@types/node@26.6.11)(typescript@6.0.3)
+        specifier: ^3.0.14
+        version: 3.0.14(@types/node@26.6.11)(typescript@6.0.3)
       '@cenk1cenk2/eslint-config':
-        specifier: ^3.4.8
-        version: 3.4.8(5b73ae8272a92110042ea513105ae03f)
+        specifier: ^3.4.9
+        version: 3.4.9(5b73ae8272a92110042ea513105ae03f)
       '@jest/globals':
         specifier: ^30.5.2
         version: 30.5.2(supports-color@8.1.1)
@@ -457,12 +457,12 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@cenk1cenk2/cz-cc@3.0.13':
-    resolution: {integrity: sha512-Q3Xmu9YpGGptKoSti+VelaISsEtmXCortg1vy0CbIoiDw9LFREhT2c2WJE0cAkFf2VA4wMlu0UANQ9kgLb6dng==}
+  '@cenk1cenk2/cz-cc@3.0.14':
+    resolution: {integrity: sha512-kbr8UL7c2IswqsNXIKUaIgJZpTeG0Sg6ydSWBvFW+YhyLOEnBvBrDINemfnBIPMhCvZof33pJZsiBVg4iT3IXg==}
     engines: {node: '>= 24'}
 
-  '@cenk1cenk2/eslint-config@3.4.8':
-    resolution: {integrity: sha512-VEDWtLA7ba/LLBNdVIXREJzPTzY0CRzQG3R+FfJSdkPrUxPYP/CrrnaWRec+v6ndqXiZHuCT5p+Lzg2TP9aPOA==}
+  '@cenk1cenk2/eslint-config@3.4.9':
+    resolution: {integrity: sha512-mPLzrBbxU459tPf7laEG++dI3ItiL4YTMnUwVtaGN5vZVXzeFx/X7BJzYcWL0BHBLp+dphOyOoDgvfq3TN82SA==}
     peerDependencies:
       '@vue/eslint-config-typescript': '>= 14.1.1'
       eslint: '>= 9'
@@ -4604,7 +4604,7 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@cenk1cenk2/cz-cc@3.0.13(@types/node@26.6.11)(typescript@6.0.3)':
+  '@cenk1cenk2/cz-cc@3.0.14(@types/node@26.6.11)(typescript@6.0.3)':
     dependencies:
       '@inquirer/prompts': 8.8.1(@types/node@26.6.11)
       '@listr2/prompt-adapter-inquirer': 4.3.4(@inquirer/prompts@8.8.1(@types/node@26.6.11))(@types/node@26.6.11)(listr2@11.4.1)
@@ -4616,7 +4616,7 @@ snapshots:
       - '@types/node'
       - typescript
 
-  '@cenk1cenk2/eslint-config@3.4.8(5b73ae8272a92110042ea513105ae03f)':
+  '@cenk1cenk2/eslint-config@3.4.9(5b73ae8272a92110042ea513105ae03f)':
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))
       '@stylistic/eslint-plugin': 5.10.0(eslint@10.16.0(jiti@2.7.0)(supports-color@8.1.1))
