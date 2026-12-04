@@ -1,3 +1,9 @@
+## listr2 [12.0.0-beta.30](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.29...listr2@12.0.0-beta.30) (2026-12-04)
+
+### Bug Fixes
+
+* **renderer:** write early captured output first and keep sync markers out of pipes ([534e28b](https://github.com/listr2/listr2/commit/534e28bdefec89df954743459618a14f963d5eaf))
+
 ## listr2 [12.0.0-beta.29](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.28...listr2@12.0.0-beta.29) (2026-12-04)
 
 ### Bug Fixes
