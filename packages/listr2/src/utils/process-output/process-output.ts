@@ -3,9 +3,9 @@ import { onExit } from 'signal-exit'
 
 import { LiveRegion } from './live-region'
 import { ProcessOutputStream } from './process-output-stream'
-import type { ProcessOutputCapture, ProcessOutputEventMap, ProcessOutputOptions, ProcessOutputStreamMap } from './process-output.interface'
+import type { ProcessOutputCapture, ProcessOutputOptions, ProcessOutputStreamMap } from './process-output.interface'
 import { ANSI_ESCAPE_CODES, ProcessOutputEventType } from '#constants'
-import { EventManager } from '#lib'
+import { ProcessOutputEventManager } from '#lib'
 import { cleanseAnsi } from '#utils'
 
 /**
@@ -20,9 +20,8 @@ export class ProcessOutput {
   private static suspended = false
   public readonly stream: ProcessOutputStreamMap
   /** What happens to the terminal while the output is hijacked. */
-  public readonly events = new EventManager<ProcessOutputEventType, ProcessOutputEventMap>()
-  protected active: boolean
-  private readonly shared: boolean
+  public readonly events = new ProcessOutputEventManager()
+  protected active = false
   private readonly region: LiveRegion
   private live = ''
   private drawing = false
@@ -39,7 +38,6 @@ export class ProcessOutput {
       stderr: new ProcessOutputStream(stderr)
     }
 
-    this.shared = stdout === stderr
     this.region = new LiveRegion(stdout)
 
     this.options = {
@@ -58,7 +56,7 @@ export class ProcessOutput {
 
   /** Whether the output is hijacked. */
   get hijacked(): boolean {
-    return this.active === true
+    return this.active
   }
 
   /** Whether this process was stopped while an output was hijacked, after which the terminal mode must not change anymore. */
@@ -73,6 +71,7 @@ export class ProcessOutput {
     }
 
     this.stream.stdout.write(ANSI_ESCAPE_CODES.CURSOR_HIDE)
+    // after the other exit hooks, which may still write to the terminal, so the cursor and the echo come back last
     this.removeExitHook = onExit(this.onExit, { alwaysLast: true })
 
     for (const name of Object.keys(this.stream) as (keyof ProcessOutputStreamMap)[]) {
@@ -101,7 +100,9 @@ export class ProcessOutput {
   public persist(text: string, live = this.live): void {
     this.live = live
 
-    this.write((text === '' ? '' : this.region.paint('') + text + (text.endsWith('\n') ? '' : '\n')) + this.region.paint(live))
+    const above = text === '' ? '' : this.region.paint('') + text + (text.endsWith('\n') ? '' : '\n')
+
+    this.write(above + this.region.paint(live))
   }
 
   /** Erases the live region. */
@@ -151,7 +152,12 @@ export class ProcessOutput {
       return
     }
 
-    this.drawing = true
+    // what was captured before the first frame is written above it
+    if (!this.drawing) {
+      this.drawing = true
+      queueMicrotask(this.flush)
+    }
+
     this.stream.stdout.write(this.stdout.isTTY ? ANSI_ESCAPE_CODES.SYNC_START + frame + ANSI_ESCAPE_CODES.SYNC_END : frame)
   }
 
@@ -168,17 +174,13 @@ export class ProcessOutput {
   }
 
   private readonly flush = (): void => {
-    if (!this.active) {
-      return
-    }
-
     const captured = this.take()
 
     if (captured.length === 0) {
       return
     }
 
-    if (this.shared || captured.every((message) => message.name === 'stdout')) {
+    if (captured.every((message) => message.name === 'stdout')) {
       this.persist(captured.map((message) => message.entry).join(EOL))
 
       return
@@ -199,7 +201,7 @@ export class ProcessOutput {
 
   // a terminal left in a synchronized update shows nothing anymore, so end it in case the process stops in the middle of a frame
   private restore(): void {
-    this.stream.stdout.write(ANSI_ESCAPE_CODES.SYNC_END + ANSI_ESCAPE_CODES.CURSOR_SHOW)
+    this.stream.stdout.write((this.stdout.isTTY ? ANSI_ESCAPE_CODES.SYNC_END : '') + ANSI_ESCAPE_CODES.CURSOR_SHOW)
   }
 
   private readonly onExit = (): void => {

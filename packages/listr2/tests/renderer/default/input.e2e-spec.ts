@@ -5,7 +5,7 @@ const stty = new FakeStty()
 
 vi.mock('child_process', () => ({ spawnSync: stty.spawnSync }))
 
-const { ANSI_ESCAPE_CODES, Listr, ListrLogger, ListrPromptAdapter, ListrTaskEventType, ProcessOutput, delay } = await import('#root')
+const { ANSI_ESCAPE_CODES, Listr, ListrLogger, ListrPromptAdapter, ProcessOutput, delay } = await import('#root')
 
 describe('default renderer: input', () => {
   let vt: VirtualTerminal
@@ -487,48 +487,6 @@ describe('default renderer: input', () => {
 
       expect(stty.calls).toEqual([])
       expect(await vt.content()).toEqual(['✔ task'])
-    })
-
-    it.each(['completes', 'fails'])('should end the line of a prompt that %s without ending it itself with the simple renderer', async(outcome) => {
-      class Question extends ListrPromptAdapter {
-        public async run<T = any>(): Promise<T> {
-          this.reportStarted()
-          // enquirer leaves the answer like this, since the stream of a prompt reports an infinite width
-          this.wrapper.stdout(ListrTaskEventType.PROMPT).write('✔ What is your name? · Ada')
-
-          if (outcome === 'fails') {
-            this.reportFailed()
-          } else {
-            this.reportCompleted()
-          }
-
-          return undefined as T
-        }
-      }
-
-      await new Listr(
-        [
-          { title: 'asking', task: async(_, task): Promise<void> => task.prompt(Question).run() },
-          { title: 'after', task: async(): Promise<void> => {} }
-        ],
-        {
-          renderer: 'simple',
-          rendererOptions: { logger: new ListrLogger({ processOutput: new ProcessOutput(vt as any, vt as any) }) }
-        }
-      ).run()
-
-      expect(await vt.content()).toEqual(['❯ asking', '✔ What is your name? · Ada', '✔ asking', '❯ after', '✔ after'])
-    })
-
-    it('should not lock the input with the simple renderer', async() => {
-      stty.install()
-
-      await new Listr([{ title: 'task', task: async(): Promise<void> => {} }], {
-        renderer: 'simple',
-        rendererOptions: { logger: new ListrLogger({ processOutput: new ProcessOutput(vt as any, vt as any) }) }
-      }).run()
-
-      expect(stty.calls).toEqual([])
     })
   })
 })

@@ -107,6 +107,42 @@ describe('process output', () => {
 
       expect(await vt.content()).toEqual(['live'])
     })
+
+    it('should write what was captured before the first frame above it', async() => {
+      vt = new VirtualTerminal({ columns: 40, rows: 10 })
+
+      const output = new ProcessOutput(vt as any, vt as any)
+
+      output.hijack()
+      vt.write('early\n')
+      output.update('live 1')
+      await Promise.resolve()
+
+      expect(await vt.content()).toEqual(['early', 'live 1'])
+
+      output.persist('final frame', '')
+      output.release()
+
+      expect(await vt.content()).toEqual(['early', 'final frame'])
+    })
+
+    it('should write captured stderr to stderr when it is a separate stream', async() => {
+      vt = new VirtualTerminal({ columns: 40, rows: 10 })
+
+      const stderr = new VirtualTerminal({ columns: 40, rows: 10 })
+      const output = new ProcessOutput(vt as any, stderr as any)
+
+      output.hijack()
+      output.update('live')
+      stderr.write('warning\n')
+      await Promise.resolve()
+
+      expect(await stderr.content()).toEqual(['warning'])
+      expect(await vt.content()).toEqual(['live'])
+
+      output.release()
+      stderr.dispose()
+    })
   })
 
   describe('live region', () => {
@@ -155,6 +191,38 @@ describe('process output', () => {
       output.release()
 
       expect(exitHandlers).toHaveLength(0)
+    })
+
+    it('should erase what the terminal echoed on the last row', async() => {
+      vt = new VirtualTerminal({ columns: 40, rows: 10 })
+
+      // the terminal echoes typed keys to the screen directly, not through the hijacked stream
+      const screen = vt.write
+      const output = new ProcessOutput(vt as any, vt as any)
+
+      output.hijack()
+      output.update('first\nsecond')
+      screen('abc')
+      output.update('first\nchanged')
+
+      expect(await vt.content()).toEqual(['first', 'changed'])
+
+      output.release()
+    })
+
+    it('should leave what was drawn on the screen and draw below it when the output is hijacked again', async() => {
+      vt = new VirtualTerminal({ columns: 40, rows: 10 })
+
+      const output = new ProcessOutput(vt as any, vt as any)
+
+      output.hijack()
+      output.update('first list')
+      output.release()
+      output.hijack()
+      output.update('second list')
+      output.release()
+
+      expect(await vt.content()).toEqual(['first list', 'second list'])
     })
 
     it('should skip the leading lines that did not change, and write nothing for the same text', async() => {
@@ -212,6 +280,42 @@ describe('process output', () => {
   describe('job control', () => {
     const listeners = (): Record<string, number> => ({ SIGTSTP: process.listenerCount('SIGTSTP'), SIGCONT: process.listenerCount('SIGCONT') })
 
+    it('should give the shell the cursor, stop the job once, and draw the live region below the shell when the job continues', async() => {
+      vt = new VirtualTerminal({ columns: 40, rows: 10 })
+
+      const before = listeners()
+      let remaining: number
+      const kill = vi.spyOn(process, 'kill').mockImplementation(() => {
+        remaining = process.listenerCount('SIGTSTP')
+
+        return true
+      })
+      const screen = vt.write
+      const output = new ProcessOutput(vt as any, vt as any)
+
+      output.hijack()
+      output.update('live')
+      process.emit('SIGTSTP', 'SIGTSTP')
+
+      expect(kill).toHaveBeenCalledTimes(1)
+      // without its listener removed first, the raised signal would reach the listener again instead of stopping the job
+      expect(remaining).toBe(before.SIGTSTP)
+      expect(vt.writes.at(-1)).toBe(ANSI_ESCAPE_CODES.SYNC_END + ANSI_ESCAPE_CODES.CURSOR_SHOW)
+
+      screen('[1]+  Stopped\n$ fg\n')
+
+      const written = vt.writes.length
+
+      process.emit('SIGCONT', 'SIGCONT')
+
+      expect(vt.writes[written]).toBe(ANSI_ESCAPE_CODES.CURSOR_HIDE)
+      expect(await vt.content()).toEqual(['live', '[1]+  Stopped', '$ fg', 'live'])
+
+      output.release()
+
+      expect(listeners()).toEqual(before)
+    })
+
     it('should leave the cursor alone when the job continues without a live region', async() => {
       vt = new VirtualTerminal({ columns: 40, rows: 10 })
 
@@ -242,10 +346,34 @@ describe('process output', () => {
       } as any, vt as any)
 
       output.hijack()
+      output.update('live')
 
       expect(listeners()).toEqual(before)
 
       output.release()
+
+      expect(vt.writes.join('')).not.toContain(ANSI_ESCAPE_CODES.SYNC_START)
+      expect(vt.writes.join('')).not.toContain(ANSI_ESCAPE_CODES.SYNC_END)
+    })
+
+    it('should not handle the stop on windows, which has no job control', async() => {
+      vt = new VirtualTerminal({ columns: 40, rows: 10 })
+
+      const before = listeners()
+      const platform = Object.getOwnPropertyDescriptor(process, 'platform')
+      const output = new ProcessOutput(vt as any, vt as any)
+
+      Object.defineProperty(process, 'platform', { value: 'win32' })
+
+      try {
+        output.hijack()
+
+        expect(listeners()).toEqual(before)
+
+        output.release()
+      } finally {
+        Object.defineProperty(process, 'platform', platform)
+      }
     })
   })
 

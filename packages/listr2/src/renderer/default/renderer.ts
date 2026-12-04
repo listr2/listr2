@@ -134,7 +134,6 @@ export class DefaultRenderer implements ListrRenderer {
     this.logger.process.hijack()
     // what the live region shows depends on the size of the terminal
     this.logger.process.events.on(ProcessOutputEventType.RESIZE, this.refresh)
-    this.syncInputLock()
 
     /* istanbul ignore if */
     if (!this.options?.lazy) {
