@@ -3,7 +3,7 @@ import { onExit } from 'signal-exit'
 
 import { LiveRegion } from './live-region'
 import { ProcessOutputStream } from './process-output-stream'
-import type { ProcessOutputCapture, ProcessOutputOptions, ProcessOutputStreamMap } from './process-output.interface'
+import type { ProcessOutputCapture, ProcessOutputEventMap, ProcessOutputOptions, ProcessOutputStreamMap } from './process-output.interface'
 import { ANSI_ESCAPE_CODES, ProcessOutputEventType } from '#constants'
 import { EventManager } from '#lib'
 import { cleanseAnsi } from '#utils'
@@ -20,28 +20,27 @@ export class ProcessOutput {
   private static suspended = false
   public readonly stream: ProcessOutputStreamMap
   /** What happens to the terminal while the output is hijacked. */
-  public readonly events = new EventManager<ProcessOutputEventType>()
+  public readonly events = new EventManager<ProcessOutputEventType, ProcessOutputEventMap>()
   protected active: boolean
   private readonly shared: boolean
   private readonly region: LiveRegion
   private live = ''
   private drawing = false
   private captured: ProcessOutputCapture[] = []
-  private stopped = false
   private removeExitHook?: () => void
 
   constructor(
-    stdout?: NodeJS.WriteStream,
-    stderr?: NodeJS.WriteStream,
+    stdout: NodeJS.WriteStream = process.stdout,
+    stderr: NodeJS.WriteStream = process.stderr,
     private readonly options?: ProcessOutputOptions
   ) {
     this.stream = {
-      stdout: new ProcessOutputStream(stdout ?? process.stdout),
-      stderr: new ProcessOutputStream(stderr ?? process.stderr)
+      stdout: new ProcessOutputStream(stdout),
+      stderr: new ProcessOutputStream(stderr)
     }
 
-    this.shared = (stdout ?? process.stdout) === (stderr ?? process.stderr)
-    this.region = new LiveRegion(stdout ?? process.stdout)
+    this.shared = stdout === stderr
+    this.region = new LiveRegion(stdout)
 
     this.options = {
       dump: ['stdout', 'stderr'],
@@ -81,7 +80,6 @@ export class ProcessOutput {
     }
 
     this.stdout.on('resize', this.onResize)
-    this.stopped = false
 
     // without a terminal there is no shell to give it back to, and windows has no job control
     if (process.platform !== 'win32' && this.stdout.isTTY) {
@@ -113,7 +111,6 @@ export class ProcessOutput {
 
   /** Writes what was captured and not written yet, and restores the streams. */
   public release(): void {
-    this.events.emit(ProcessOutputEventType.RELEASE)
     this.stdout.off('resize', this.onResize)
     process.off('SIGTSTP', this.onStop)
     process.off('SIGCONT', this.onContinue)
@@ -221,42 +218,25 @@ export class ProcessOutput {
 
   // a SIGTSTP listener keeps the process from stopping, and the shell writes below the live region, so it stays as it is
   private readonly onStop = (): void => {
-    ProcessOutput.suspended = true
+    this.region.reset()
+    this.restore()
 
-    try {
-      this.events.emit(ProcessOutputEventType.STOP)
-    } finally {
-      this.region.reset()
-      this.stopped = true
-      this.restore()
-
-      process.off('SIGTSTP', this.onStop)
-      process.kill(process.pid, 'SIGTSTP')
-    }
+    process.off('SIGTSTP', this.onStop)
+    process.kill(process.pid, 'SIGTSTP')
   }
 
-  // also reached after a SIGSTOP, which never went through onStop
+  // also reached after a SIGSTOP, which never went through onStop, so the live region is drawn again in place, over the shell's lines,
+  // rather than leaving a stale copy above them
   private readonly onContinue = (): void => {
     ProcessOutput.suspended = true
 
     process.off('SIGTSTP', this.onStop)
     process.on('SIGTSTP', this.onStop)
 
-    try {
-      this.events.emit(ProcessOutputEventType.CONTINUE)
-    } finally {
-      // a frame drawn after onStop is already below the shell's output
-      if (!this.stopped) {
-        this.region.reset()
-      }
-
-      this.stopped = false
-
-      // a prompt that draws no live region, as with the simple renderer, keeps its cursor
-      if (this.live !== '') {
-        this.stream.stdout.write(ANSI_ESCAPE_CODES.CURSOR_HIDE)
-        this.update(this.live)
-      }
+    // a prompt that draws no live region, as with the simple renderer, keeps its cursor
+    if (this.live !== '') {
+      this.stream.stdout.write(ANSI_ESCAPE_CODES.CURSOR_HIDE)
+      this.update(this.live)
     }
   }
 }

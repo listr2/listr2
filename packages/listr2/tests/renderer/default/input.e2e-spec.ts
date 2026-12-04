@@ -313,6 +313,18 @@ describe('default renderer: input', () => {
       expect(await vt.content()).toEqual(['❯ running', '[1]+  Stopped', '$ fg', '✔ running'])
     })
 
+    it('should not lock the input again for a finished list on a resize while the next list runs on the same output', async() => {
+      stty.install()
+
+      const shared = options()
+
+      await new Listr([{ title: 'first', task: async(): Promise<void> => {} }], shared).run()
+      await new Listr([{ title: 'second', task: async(): Promise<void> => vt.resize(60, 20) }], shared).run()
+
+      expect(stty.calls).toEqual(['-g', '-echo', 'echo', '-g', '-echo', 'echo'])
+      expect(stty.echo).toBe(true)
+    })
+
     it('should not lock the input for the next list after a stop during a prompt', async() => {
       stty.install()
       vi.spyOn(process, 'kill').mockImplementation(() => true)
@@ -354,7 +366,8 @@ describe('default renderer: input', () => {
       ).run()
 
       expect(stty.calls).toEqual(['-g', '-echo'])
-      expect(await vt.content()).toEqual(['❯ running', '[1]+  Stopped', '$ bg', '✔ running'])
+      // without a SIGTSTP first, the live region is drawn again in place, over the last line of the shell
+      expect(await vt.content()).toEqual(['❯ running', '[1]+  Stopped', '✔ running'])
     })
 
     it('should still show the cursor to the shell when the job stops a second time', async() => {

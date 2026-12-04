@@ -16,7 +16,7 @@ vi.mock('signal-exit', () => ({
   }
 }))
 
-const { ANSI_ESCAPE_CODES, ProcessInputLock, ProcessOutput, ProcessOutputEventType } = await import('#root')
+const { ANSI_ESCAPE_CODES, ProcessInputLock, ProcessOutput } = await import('#root')
 
 describe('process output', () => {
   let vt: VirtualTerminal
@@ -157,6 +157,30 @@ describe('process output', () => {
       expect(exitHandlers).toHaveLength(0)
     })
 
+    it('should skip the leading lines that did not change, and write nothing for the same text', async() => {
+      vt = new VirtualTerminal({ columns: 40, rows: 10 })
+
+      const output = new ProcessOutput(vt as any, vt as any)
+
+      output.hijack()
+      output.update('first\nsecond')
+
+      const before = vt.writes.length
+
+      output.update('first\nchanged')
+      output.update('first\nchanged')
+
+      const frames = vt.writes.slice(before)
+
+      expect(frames).toHaveLength(1)
+      expect(frames[0]).not.toContain('first')
+      expect(await vt.content()).toEqual(['first', 'changed'])
+
+      output.release()
+    })
+  })
+
+  describe('input lock', () => {
     it('should restore the echo when the process exits while the input is locked', async() => {
       vt = new VirtualTerminal({ columns: 40, rows: 10 })
 
@@ -174,22 +198,6 @@ describe('process output', () => {
 
       output.release()
     })
-  })
-
-  describe('input lock', () => {
-    it('should restore the echo when the output is released while the input is locked', async() => {
-      vt = new VirtualTerminal({ columns: 40, rows: 10 })
-
-      stty.install()
-      const output = new ProcessOutput(vt as any, vt as any)
-
-      output.hijack()
-      new ProcessInputLock(output).lock()
-      output.release()
-
-      expect(stty.echo).toBe(true)
-      expect(stty.calls).toEqual(['-g', '-echo', 'echo'])
-    })
 
     it('should not lock the input before the output is hijacked', async() => {
       vt = new VirtualTerminal({ columns: 40, rows: 10 })
@@ -204,53 +212,25 @@ describe('process output', () => {
   describe('job control', () => {
     const listeners = (): Record<string, number> => ({ SIGTSTP: process.listenerCount('SIGTSTP'), SIGCONT: process.listenerCount('SIGCONT') })
 
-    it('should report the stop and the continue, and stop the job once, without an input lock', async() => {
+    it('should leave the cursor alone when the job continues without a live region', async() => {
       vt = new VirtualTerminal({ columns: 40, rows: 10 })
 
-      const kill = vi.spyOn(process, 'kill').mockImplementation(() => true)
+      vi.spyOn(process, 'kill').mockImplementation(() => true)
       const before = listeners()
       const output = new ProcessOutput(vt as any, vt as any)
-      const events: string[] = []
 
-      output.events.on(ProcessOutputEventType.STOP, () => events.push('stop'))
-      output.events.on(ProcessOutputEventType.CONTINUE, () => events.push('continue'))
       output.hijack()
-      output.update('live')
-
       process.emit('SIGTSTP', 'SIGTSTP')
 
-      expect(vt.writes.at(-1)).toBe(ANSI_ESCAPE_CODES.SYNC_END + ANSI_ESCAPE_CODES.CURSOR_SHOW)
+      const written = vt.writes.length
 
-      vt.write('[1]+  Stopped\n$ fg\n')
       process.emit('SIGCONT', 'SIGCONT')
 
-      expect(events).toEqual(['stop', 'continue'])
-      expect(kill).toHaveBeenCalledTimes(1)
-      expect(output.suspended).toBe(true)
-      expect(await vt.content()).toEqual(['live', '[1]+  Stopped', '$ fg', 'live'])
+      expect(vt.writes.slice(written)).toEqual([])
 
       output.release()
 
       expect(listeners()).toEqual(before)
-    })
-
-    it('should still show the cursor and stop the job when a listener of the stop throws', async() => {
-      vt = new VirtualTerminal({ columns: 40, rows: 10 })
-
-      const kill = vi.spyOn(process, 'kill').mockImplementation(() => true)
-      const output = new ProcessOutput(vt as any, vt as any)
-
-      output.events.on(ProcessOutputEventType.STOP, () => {
-        throw new Error('listener')
-      })
-      output.hijack()
-      output.update('live')
-
-      expect(() => process.emit('SIGTSTP', 'SIGTSTP')).toThrow('listener')
-      expect(vt.writes.at(-1)).toBe(ANSI_ESCAPE_CODES.SYNC_END + ANSI_ESCAPE_CODES.CURSOR_SHOW)
-      expect(kill).toHaveBeenCalledWith(process.pid, 'SIGTSTP')
-
-      output.release()
     })
 
     it('should not handle the stop when stdout is not a terminal', async() => {

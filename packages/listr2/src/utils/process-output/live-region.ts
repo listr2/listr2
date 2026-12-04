@@ -7,7 +7,8 @@ import { ANSI_ESCAPE_CODES } from '#constants'
  */
 export class LiveRegion {
   private lines: string[] = []
-  private columns?: number
+  // the width the lines were drawn at, which the terminal may have reflowed them from since
+  private drawnColumns?: number
 
   constructor(private readonly stream: NodeJS.WriteStream) {}
 
@@ -18,7 +19,7 @@ export class LiveRegion {
     // the rows that the terminal laid out again cannot be compared with the lines they were drawn from
     let start = 0
 
-    if (columns === this.columns) {
+    if (columns === this.drawnColumns) {
       while (start < lines.length && lines[start] === this.lines[start]) {
         start++
       }
@@ -28,10 +29,10 @@ export class LiveRegion {
       }
     }
 
-    const output = this.erase(start) + lines.slice(start).map((line) => line + '\n').join('')
+    const output = this.erase(start, columns) + lines.slice(start).map((line) => line + '\n').join('')
 
     this.lines = lines
-    this.columns = columns
+    this.drawnColumns = columns
 
     return output
   }
@@ -41,27 +42,25 @@ export class LiveRegion {
     this.lines = []
   }
 
-  /** Erases the rows from the given line to the cursor, from the bottom up, since tmux scrolls a screen that is erased downwards into its scrollback. */
-  private erase(from: number): string {
+  // erases the rows from the given line to the cursor, from the bottom up, since tmux scrolls a screen that is erased downwards into its scrollback
+  private erase(from: number, columns: number): string {
     if (this.lines.length === 0) {
       return ''
     }
 
-    return ANSI_ESCAPE_CODES.ERASE_LINE + (ANSI_ESCAPE_CODES.CURSOR_UP + ANSI_ESCAPE_CODES.ERASE_LINE).repeat(this.height() - from) + ANSI_ESCAPE_CODES.CURSOR_LEFT
+    return ANSI_ESCAPE_CODES.ERASE_LINE + (ANSI_ESCAPE_CODES.CURSOR_UP + ANSI_ESCAPE_CODES.ERASE_LINE).repeat(this.height(columns) - from) + ANSI_ESCAPE_CODES.CURSOR_LEFT
   }
 
-  /** The rows that the lines take now, which is more than the lines once the terminal got narrower and reflowed them. */
-  private height(): number {
-    const columns = this.stream.columns ?? 80
-
-    if (columns === this.columns || !this.reflows()) {
+  // the rows that the lines take now, which is more than the lines once the terminal got narrower and reflowed them
+  private height(columns: number): number {
+    if (columns === this.drawnColumns || !this.reflows()) {
       return this.lines.length
     }
 
     return this.lines.reduce((height, line) => height + this.wrap(line, columns).length, 0)
   }
 
-  /** The rows that scrolled off the top cannot be erased, so the lines that do not fit above the cursor are dropped from the top. */
+  // the rows that scrolled off the top cannot be erased, so the lines that do not fit above the cursor are dropped from the top
   private fit(text: string, columns: number): string[] {
     const lines = this.wrap(text.replace(/\r?\n$/, ''), columns)
 

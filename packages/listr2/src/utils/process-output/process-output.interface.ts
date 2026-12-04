@@ -1,5 +1,8 @@
 import type { ProcessOutput } from './process-output'
 import type { ProcessOutputStream } from './process-output-stream'
+import { ProcessOutputEventType } from '#constants'
+import type { EventMap } from '#interfaces'
+import { BaseEventMap } from '#interfaces'
 
 export interface ProcessOutputRendererOptions {
   /**
@@ -29,3 +32,13 @@ export interface ProcessOutputCapture {
 }
 
 export type ProcessOutputStreamMap = Record<'stdout' | 'stderr', ProcessOutputStream>
+
+/**
+ * Event map for the ProcessOutput.
+ *
+ * @see {@link https://listr2.kilic.dev/renderer/process-output.html}
+ */
+export declare class ProcessOutputEventMap extends BaseEventMap implements EventMap<ProcessOutputEventType> {
+  [ProcessOutputEventType.RESIZE]: never
+  [ProcessOutputEventType.EXIT]: never
+}

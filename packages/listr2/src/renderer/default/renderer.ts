@@ -23,7 +23,7 @@ import { ListrRendererError } from '#interfaces'
 import type { ListrEventManager } from '#lib'
 import { PRESET_TIMER } from '#presets'
 import {
-  ProcessInputLock, ListrLogLevels, ListrLogger, ProcessOutputBuffer, Spinner, assertFunctionOrSelf, assertLoggerOptions, assertOption, cleanseAnsi, color, indent
+  ListrLogLevels, ListrLogger, ProcessInputLock, ProcessOutputBuffer, Spinner, assertFunctionOrSelf, assertLoggerOptions, assertOption, cleanseAnsi, color, indent
 } from '#utils'
 
 export class DefaultRenderer implements ListrRenderer {
@@ -134,7 +134,7 @@ export class DefaultRenderer implements ListrRenderer {
     this.logger.process.hijack()
     // what the live region shows depends on the size of the terminal
     this.logger.process.events.on(ProcessOutputEventType.RESIZE, this.refresh)
-    this.syncProcessInputLock()
+    this.syncInputLock()
 
     /* istanbul ignore if */
     if (!this.options?.lazy) {
@@ -171,7 +171,7 @@ export class DefaultRenderer implements ListrRenderer {
     }
 
     // rendering a prompt task sets the active prompt before the prompt takes over stdin
-    this.syncProcessInputLock()
+    this.syncInputLock()
   }
 
   public end(): void {
@@ -311,7 +311,7 @@ export class DefaultRenderer implements ListrRenderer {
   }
 
   // locks the input while the renderer draws, and lifts the lock while a prompt reads the terminal
-  private syncProcessInputLock(): void {
+  private syncInputLock(): void {
     if (this.activePrompt) {
       this.input?.unlock()
     } else {

@@ -15,7 +15,7 @@ export class ProcessInputLock {
 
   constructor(private readonly output: ProcessOutput) {}
 
-  /** Hides keyboard input until `unlock()`, the release of the output, the next stop of the job, or the exit of the process. */
+  /** Hides keyboard input until `unlock()`, the next stop of the job, or the exit of the process. */
   public lock(): void {
     if (this.mode !== undefined || this.failed || !this.output.hijacked || this.output.suspended) {
       return
@@ -34,10 +34,7 @@ export class ProcessInputLock {
     }
 
     this.mode = mode
-    this.output.events.on(ProcessOutputEventType.STOP, this.drop)
-    this.output.events.on(ProcessOutputEventType.CONTINUE, this.drop)
     this.output.events.on(ProcessOutputEventType.EXIT, this.unlock)
-    this.output.events.on(ProcessOutputEventType.RELEASE, this.unlock)
   }
 
   /** Shows keyboard input again. */
@@ -46,21 +43,13 @@ export class ProcessInputLock {
       return
     }
 
-    this.stty(this.mode)
-    this.forget()
-  }
+    // after a stop the shell took the terminal back in its own mode, and stty from the background would stop the job again
+    if (!this.output.suspended) {
+      this.stty(this.mode)
+    }
 
-  // the shell takes the terminal back in its own mode, so the lock ends without stty
-  private readonly drop = (): void => {
-    this.forget()
-  }
-
-  private forget(): void {
     this.mode = undefined
-    this.output.events.off(ProcessOutputEventType.STOP, this.drop)
-    this.output.events.off(ProcessOutputEventType.CONTINUE, this.drop)
     this.output.events.off(ProcessOutputEventType.EXIT, this.unlock)
-    this.output.events.off(ProcessOutputEventType.RELEASE, this.unlock)
   }
 
   private stty(...args: string[]): string | undefined {
