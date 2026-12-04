@@ -7,6 +7,10 @@ export class Concurrency {
   private queue: Set<() => void>
 
   constructor(options: { concurrency: number }) {
+    if (!(options.concurrency > 0)) {
+      throw new RangeError('Concurrency must be greater than zero.')
+    }
+
     this.concurrency = options.concurrency
     this.count = 0
     this.queue = new Set()
