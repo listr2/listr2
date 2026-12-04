@@ -1,3 +1,9 @@
+## listr2 [12.0.0-beta.29](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.28...listr2@12.0.0-beta.29) (2026-12-04)
+
+### Bug Fixes
+
+* **renderer:** trim the process output events to resize and exit ([87d3be2](https://github.com/listr2/listr2/commit/87d3be21a04def1bf7e54b381f85cde3a3c28c45))
+
 ## listr2 [12.0.0-beta.28](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.27...listr2@12.0.0-beta.28) (2026-11-22)
 
 ### Bug Fixes
