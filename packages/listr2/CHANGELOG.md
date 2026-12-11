@@ -1,3 +1,9 @@
+## listr2 [12.0.0-beta.34](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.33...listr2@12.0.0-beta.34) (2026-12-11)
+
+### Code Refactoring
+
+* **renderer:** keep the frozen tasks of the default renderer in its TaskTracker ([fbe1d3d](https://github.com/listr2/listr2/commit/fbe1d3de6593e0cd29fac4ce0c2e6958280c8a15))
+
 ## listr2 [12.0.0-beta.33](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.32...listr2@12.0.0-beta.33) (2026-12-11)
 
 ### ⚠ BREAKING CHANGES
