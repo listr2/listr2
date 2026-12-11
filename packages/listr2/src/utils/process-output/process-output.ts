@@ -25,9 +25,30 @@ export class ProcessOutput {
   private captured: ProcessOutputCapture[] = []
   private removeExitHook?: () => void
   private readonly handlers = {
-    resize: this.onResize.bind(this),
-    stop: this.onStop.bind(this),
-    continue: this.onContinue.bind(this)
+    resize: (): void => {
+      this.events.emit(ProcessOutputEventType.RESIZE)
+      // nothing is left to draw when a listener drew for the new size
+      this.update(this.live)
+    },
+    // a SIGTSTP listener keeps the process from stopping, and the shell writes below the live region, so it stays as it is
+    SIGTSTP: (): void => {
+      this.region.reset()
+      this.restore()
+
+      process.off('SIGTSTP', this.handlers.SIGTSTP)
+      process.kill(process.pid, 'SIGTSTP')
+    },
+    // also reached after a SIGSTOP, which never went through SIGTSTP, so the live region is drawn again in place over the shell's lines
+    SIGCONT: (): void => {
+      process.off('SIGTSTP', this.handlers.SIGTSTP)
+      process.on('SIGTSTP', this.handlers.SIGTSTP)
+
+      // a prompt that draws no live region, as with the simple renderer, keeps its cursor
+      if (this.live !== '') {
+        this.stream.stdout.write(ANSI_ESCAPE_CODES.CURSOR_HIDE)
+        this.update(this.live)
+      }
+    }
   }
 
   constructor(
@@ -73,8 +94,8 @@ export class ProcessOutput {
 
     // without a terminal there is no shell to give it back to, and windows has no job control
     if (process.platform !== 'win32' && this.stdout.isTTY) {
-      process.on('SIGTSTP', this.handlers.stop)
-      process.on('SIGCONT', this.handlers.continue)
+      process.on('SIGTSTP', this.handlers.SIGTSTP)
+      process.on('SIGCONT', this.handlers.SIGCONT)
     }
 
     this.active = true
@@ -100,8 +121,8 @@ export class ProcessOutput {
 
   public release(): void {
     this.stdout.off('resize', this.handlers.resize)
-    process.off('SIGTSTP', this.handlers.stop)
-    process.off('SIGCONT', this.handlers.continue)
+    process.off('SIGTSTP', this.handlers.SIGTSTP)
+    process.off('SIGCONT', this.handlers.SIGCONT)
 
     this.region.reset()
     this.live = ''
@@ -187,32 +208,5 @@ export class ProcessOutput {
   // a terminal left in a synchronized update shows nothing anymore, so end it in case the process stops in the middle of a frame
   private restore(): void {
     this.stream.stdout.write((this.stdout.isTTY ? ANSI_ESCAPE_CODES.SYNC_END : '') + ANSI_ESCAPE_CODES.CURSOR_SHOW)
-  }
-
-  private onResize(): void {
-    this.events.emit(ProcessOutputEventType.RESIZE)
-    // nothing is left to draw when a listener drew for the new size
-    this.update(this.live)
-  }
-
-  // a SIGTSTP listener keeps the process from stopping, and the shell writes below the live region, so it stays as it is
-  private onStop(): void {
-    this.region.reset()
-    this.restore()
-
-    process.off('SIGTSTP', this.handlers.stop)
-    process.kill(process.pid, 'SIGTSTP')
-  }
-
-  // also reached after a SIGSTOP, which never went through onStop, so the live region is drawn again in place over the shell's lines
-  private onContinue(): void {
-    process.off('SIGTSTP', this.handlers.stop)
-    process.on('SIGTSTP', this.handlers.stop)
-
-    // a prompt that draws no live region, as with the simple renderer, keeps its cursor
-    if (this.live !== '') {
-      this.stream.stdout.write(ANSI_ESCAPE_CODES.CURSOR_HIDE)
-      this.update(this.live)
-    }
   }
 }
