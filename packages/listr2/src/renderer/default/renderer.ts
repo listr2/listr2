@@ -67,7 +67,6 @@ export class DefaultRenderer implements ListrRenderer {
     rendererTaskOptions: new Map()
   }
   private readonly tracker = new TaskTracker()
-  private hasPersisted = false
 
   constructor(
     private readonly tasks: ListrDefaultRendererTask[],
@@ -120,7 +119,6 @@ export class DefaultRenderer implements ListrRenderer {
 
   public render(): void {
     this.cache.render.clear()
-    this.hasPersisted = false
     this.tracker.track(this.tasks)
 
     this.logger.process.hijack()
@@ -146,12 +144,9 @@ export class DefaultRenderer implements ListrRenderer {
     // rows that scrolled off the top cannot be redrawn, so summarize until the live region fits
     const render = budget !== undefined && live.length > budget ? this.summarize(budget) : live
 
-    if (persist.length > 0) {
-      this.hasPersisted = true
-    }
-
+    const persisted = persist.length > 0 || this.logger.process.hasPersisted
     const compose = (lines: string[]): string[] =>
-      bars.reduce((output, bar) => (bar.length > 0 ? [...output, ...(output.length > 0 || this.hasPersisted ? [''] : []), ...bar] : output), lines)
+      bars.reduce((output, bar) => (bar.length > 0 ? [...output, ...(output.length > 0 || persisted ? [''] : []), ...bar] : output), lines)
     const output = compose(render).join(EOL)
 
     if (persist.length > 0) {
@@ -174,7 +169,7 @@ export class DefaultRenderer implements ListrRenderer {
       const bottomBar = this.renderBottomBar()
 
       if (bottomBar.length > 0) {
-        if (persist.length > 0 || this.hasPersisted) {
+        if (persist.length > 0 || this.logger.process.hasPersisted) {
           persist.push('')
         }
 

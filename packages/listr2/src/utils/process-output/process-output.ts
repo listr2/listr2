@@ -22,6 +22,7 @@ export class ProcessOutput {
   private readonly region: LiveRegion
   private live = ''
   private drawing = false
+  private persisted = false
   private captured: ProcessOutputCapture[] = []
   private removeExitHook?: () => void
   private readonly handlers = {
@@ -77,11 +78,16 @@ export class ProcessOutput {
     return this.stream.stderr.out
   }
 
+  get hasPersisted(): boolean {
+    return this.persisted
+  }
+
   public hijack(): void {
     if (this.active) {
       throw new Error('ProcessOutput has been already hijacked!')
     }
 
+    this.persisted = false
     this.stream.stdout.write(ANSI_ESCAPE_CODES.CURSOR_HIDE)
     // after the other exit hooks, which may still write to the terminal
     this.removeExitHook = onExit(() => this.restore(), { alwaysLast: true })
@@ -111,6 +117,10 @@ export class ProcessOutput {
     this.live = live
 
     const above = text === '' ? '' : this.region.paint('') + text + (text.endsWith('\n') ? '' : '\n')
+
+    if (above !== '') {
+      this.persisted = true
+    }
 
     this.write(above + this.region.paint(live))
   }
@@ -194,6 +204,7 @@ export class ProcessOutput {
 
     this.write(this.region.paint(''))
     captured.forEach((message) => this.stream[message.name].write(message.entry + EOL))
+    this.persisted = true
     this.write(this.region.paint(this.live))
   }
 
