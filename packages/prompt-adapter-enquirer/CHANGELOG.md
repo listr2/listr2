@@ -1,3 +1,16 @@
+## @listr2/prompt-adapter-enquirer [5.0.0-beta.29](https://github.com/listr2/listr2/compare/@listr2/prompt-adapter-enquirer@5.0.0-beta.28...@listr2/prompt-adapter-enquirer@5.0.0-beta.29) (2026-12-11)
+
+### ⚠ BREAKING CHANGES
+
+* **renderer:** invalid options throw ListrValidationError instead of
+RangeError, and cancelling an inquirer prompt reports the failure once.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a2002f-3f67-75ca-96d9-978c054b9eaa
+
+### Bug Fixes
+
+* **renderer:** throw ListrValidationError and let prompts end their own line ([7251d52](https://github.com/listr2/listr2/commit/7251d52959f2ea1f4df80a1d34845a2198d77bc1))
+
 ## @listr2/prompt-adapter-enquirer [5.0.0-beta.28](https://github.com/listr2/listr2/compare/@listr2/prompt-adapter-enquirer@5.0.0-beta.27...@listr2/prompt-adapter-enquirer@5.0.0-beta.28) (2026-11-22)
 
 ### Bug Fixes
