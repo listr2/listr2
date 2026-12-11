@@ -10,7 +10,7 @@ category:
 
 # {{ $frontmatter.title }}
 
-Prompts use adapters and optional peer dependencies to provide interactivity with the user. The renderer owns the part of the terminal where it draws the task list, therefore a prompt cannot write to `process.stdout` directly. An adapter in between writes to `task.stdout` instead and controls the ANSI escape sequences for clearing lines, since the renderer does not offer a `vt100` compatible interface.
+Prompts use adapters and optional peer dependencies to gather interactive input from the user. Because the renderer controls the active area of the terminal, a prompt cannot write straight to `process.stdout` — the adapter routes prompt output through `task.stdout` and manages ANSI line-clearing sequences on its own.
 
 <!-- more -->
 
@@ -201,6 +201,6 @@ Prompts, since their output passes through an internal `WritableStream` as a `pr
 
 Prompts can either have a title or not, but they will always be rendered at the end of the current console output.
 
-![A prompt below the task list](../../examples/screenshots/prompt.png)
+![Interactive inquirer prompt below the task list](../../examples/screenshots/prompt.png)
 
-_A prompt of the `inquirer` adapter, below the tasks._
+_An `inquirer` prompt rendered cleanly below the active task list._

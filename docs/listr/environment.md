@@ -10,7 +10,7 @@ order: 10
 <!-- more -->
 
 - `listr2` supports both `esm` and `cjs` modules **for now**. But is only bundled for `esm` modules going forward.
-- You need a `node.js` release line that is still supported, at least at the patch release given in `engines` in the `package.json` of `listr2`.
+- You need an active `node.js` release line meeting the minimum version in `listr2`'s `package.json` `engines` field; end-of-life versions are not supported.
 
 ## Supporting Multiple Node Module Structures <Version version="v10.1.0" /><GithubIssue :issue="755" />
 

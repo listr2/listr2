@@ -15,11 +15,9 @@ _SimpleRenderer_ is an alternative to _DefaultRenderer_, which does not directly
 
 _SimpleRenderer_ still requires `vt100` terminal compatibility if you are using prompts, but can work in `non-TTY` environments other than that.
 
-![demo](../../examples/renderer-simple.gif)
+![SimpleRenderer demo](../../examples/renderer-simple.gif)
 
-![The simple renderer with the timer and the timestamp](../../examples/screenshots/simple.png)
-
-_Installing packages, running migrations and writing a report, with the `timer` and `timestamp` options._
+_SimpleRenderer output with the `timer` and `timestamp` presets enabled._
 
 ## Renderer Options
 

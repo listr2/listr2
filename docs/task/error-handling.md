@@ -69,19 +69,19 @@ Be aware that the execution will only stop after the error is thrown out. This c
 
 Default renderer has options where you can change how the errors are displayed.
 
-![Two groups expanded by a failed subtask](../../examples/screenshots/failure.png)
+![Failed subtasks with exitOnError false and true](../../examples/screenshots/failure.png)
 
-_A task that carries on past a failed subtask with `exitOnError: false` and shows `⚠`, and a task that fails with its subtask and shows a red `❯`._
+_Both groups stay expanded when a subtask fails: the first continues with `exitOnError: false` (`⚠`), while the second fails along with its subtask (red `❯`)._
 
-![collapseErrors true and false](../../examples/screenshots/collapse-errors.png)
+![Comparing collapseErrors true and false](../../examples/screenshots/collapse-errors.png)
 
-_With `collapseErrors: true`, the default, a failed subtask shows its error message in place of its title. With `collapseErrors: false`, it keeps its title and shows the error message below it._
+_By default (`collapseErrors: true`), the error message replaces the failed task's title. Set `collapseErrors: false` to keep the title and show the error underneath._
 
 <llm-exclude>
 
 ::: details Interface
 
-<!-- @include: ../api/listr2/interfaces/ListrDefaultRendererOptions.md{203,233} -->
+<!-- @include: ../api/listr2/interfaces/ListrDefaultRendererOptions.md{236,267} -->
 
 :::
 
@@ -90,11 +90,10 @@ _With `collapseErrors: true`, the default, a failed subtask shows its error mess
 ### _SimpleRenderer_ & _VerboseRenderer_
 
 The non-TTY renderers log a `FAILED` entry carrying the error message.
-The non-TTY renderers log a `FAILED` entry carrying the error message.
 
-![Two groups with a failed subtask with the simple renderer](../../examples/screenshots/failure-simple.png)
+![Failed subtasks in SimpleRenderer](../../examples/screenshots/failure-simple.png)
 
-_The same tasks with the simple renderer._
+_The same failure behavior in SimpleRenderer._
 
 ## Collected Errors
 

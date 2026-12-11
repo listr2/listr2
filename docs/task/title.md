@@ -22,9 +22,9 @@ This allows the user to change the title depending on the progress made througho
 
 <<< @../../examples/docs/task/title/task-title.ts{5,9,13}
 
-![A task that changed its title](../../examples/screenshots/title.png)
+![Task updating its title dynamically](../../examples/screenshots/title.png)
 
-_The first task changed its title to `Compiled 3 packages.` while it ran._
+_The first task updates its title to `Compiled 3 packages.` while running; the second shows elapsed time via the `timer` option._
 
 ## Tasks without a Title
 

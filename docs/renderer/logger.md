@@ -20,7 +20,7 @@ _ListrLogger_ is used for every renderer to a certain degree. _ListrLogger_ is a
 
 Log levels for the _ListrLogger_ are dynamically injected while creating an instance of _ListrLogger_ and will affect the styling section of the instance.
 
-By default, [ListrLogLevels](/api/listr2/enumerations/ListrLogLevels.html) is used for text-based renderers. For renderers like _DefaultRenderer_ styling require more cases than usual compared to the text-based renderers, therefore custom log levels [ListrDefaultRendererLogLevels](/api/listr2/enumerations/ListrDefaultRendererLogLevels.html) are injected. Among them, the `INDENTATION_GUIDE_START`, `INDENTATION_GUIDE` and `INDENTATION_GUIDE_END` keys style the bracket around expanded subtasks, and the `SUMMARY_COMPLETED` and `SUMMARY_WAITING` keys style the summary lines of a list taller than the terminal.
+By default, [ListrLogLevels](/api/listr2/enumerations/ListrLogLevels.html) is used for text-based renderers. For renderers like _DefaultRenderer_ styling requires more cases than usual compared to the text-based renderers, therefore custom log levels [ListrDefaultRendererLogLevels](/api/listr2/enumerations/ListrDefaultRendererLogLevels.html) are injected — including `INDENTATION_GUIDE_START`, `INDENTATION_GUIDE`, and `INDENTATION_GUIDE_END` for indentation guides, plus `SUMMARY_COMPLETED` and `SUMMARY_WAITING` for folded lines in tall lists.
 
 ## Style
 
@@ -87,13 +87,10 @@ This preset is available for the _VerboseRenderer_, _SimpleRenderer_ on _Listr_ 
 <<< @../../examples/docs/renderer/logger/preset-timestamp.ts
 
 :::
-<<< @../../examples/docs/renderer/logger/preset-timestamp.ts
 
-:::
+![Simple renderer with timer and timestamp presets](../../examples/screenshots/simple.png)
 
-![The simple renderer with the timer and the timestamp](../../examples/screenshots/simple.png)
-
-_The simple renderer with `PRESET_TIMER` and `PRESET_TIMESTAMP`._
+_SimpleRenderer output using `PRESET_TIMER` and `PRESET_TIMESTAMP`._
 
 ## Custom Logger
 

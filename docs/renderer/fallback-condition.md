@@ -37,9 +37,9 @@ Unicode characters like icons are not used whenever it is detected that your out
 
 - You can use the `forceUnicode` option on _Listr_ or set the environment variable `LISTR_FORCE_UNICODE=1` to force the usage of the Unicode characters.
 
-![The fallback figures of the default renderer](../../examples/screenshots/fallback.png)
+![DefaultRenderer ASCII fallback glyphs](../../examples/screenshots/fallback.png)
 
-_The default renderer on a terminal that does not support unicode._
+_DefaultRenderer using ASCII fallback symbols on a terminal without Unicode support._
 
 ::: warning
 

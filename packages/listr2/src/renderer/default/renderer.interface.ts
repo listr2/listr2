@@ -17,7 +17,7 @@ export interface ListrDefaultRendererOptions
    *
    * - This is a global option that can only be changed through the main Listr class.
    *
-   * - Creating the list throws a `ListrValidationError` when it is negative or `NaN`.
+   * - Creating the list throws a `ListrValidationError` when it is negative, `NaN`, or `Infinity`.
    *
    * @defaultValue `2`
    */

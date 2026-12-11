@@ -82,7 +82,9 @@ this.events.on(ListrEventType.SHOULD_REFRESH_RENDER, () => {
 
 ## Validating the Options
 
-A renderer can declare a static `validate(options)` method. _Listr_ calls it with the renderer options when a task list is created, and with the renderer options of each task when the task is created, before anything renders. Throw from it to reject a value the renderer cannot use; the integrated renderers throw a `ListrValidationError` that names the option and the value.
+<Version version="v12.0.0" />
+
+You can add a static `validate(options)` method to your custom renderer to catch invalid configuration early. When your renderer is selected, _Listr_ calls `validate` with the list's `rendererOptions` and each task's `rendererOptions` before rendering starts. Throw a `ListrValidationError` (as the built-in renderers do) to reject unsupported values.
 
 ```typescript
 class MyRenderer implements ListrRenderer {

@@ -13,221 +13,136 @@ _DefaultRenderer_ is the main renderer of `listr2`.
 
 <!-- more -->
 
-_DefaultRenderer_ is intended for `TTY` environments with `vt100` terminal compatibility, where it updates the task list in place as the state of a _Task_ changes. This renderer has many options for customization, these options can be changed at _Listr_, _Subtask_ or _Task_ level.
+_DefaultRenderer_ is built for `TTY` environments with `vt100` terminal compatibility, updating your task list in place as each _Task_ progresses. It offers extensive customization at the _Listr_, _Subtask_, or _Task_ level, and uses _ProcessOutput_ to keep terminal writes coordinated.
 
-This renderer uses _ProcessOutput_ to take control of the terminal.
+![DefaultRenderer demo](../../examples/renderer-default.gif)
 
-![demo](../../examples/renderer-default.gif)
-
-## How the Output Updates
+## How Output Updates {#how-the-output-updates}
 
 <Version version="v12.0.0" />
 
-Finished tasks are printed once and scroll up like any other output. Running and waiting tasks, their output bars, the bottom bar, and prompts stay at the bottom of the terminal and update in place.
+As tasks finish, _DefaultRenderer_ writes them once into your terminal's scrollback while keeping active and pending tasks pinned at the bottom. This lets you scroll back through long runs without flickering or duplicating output, and keeps anything logged with `console.log` cleanly above the running tasks.
 
-You can find the related example [here](https://github.com/listr2/listr2/tree/master/examples/renderer-default-long.example.ts). It runs a task list taller than any terminal for about a minute, so you can scroll and resize the terminal while it runs. Near the end, a group rolls back, a group retries, and a group runs more subtasks at once than a terminal of 20 rows shows:
+::: info Example
+
+Try the long-running example [here](https://github.com/listr2/listr2/tree/master/examples/renderer-default-long.example.ts) to test scrolling, resizing, rollbacks, retries, and tall lists live in your terminal:
 
 ```bash
 pnpm run --filter @listr2/examples start examples/renderer-default-long.example.ts
 ```
 
-### When Tasks Are Persisted
+:::
 
-A task is printed once it has finished. A group is printed in one piece when it closes, with its subtasks in the order they were declared in; only the tasks of the top-level list are printed one by one. A task that retries or rolls back stays at the bottom, with its subtasks, until it is done.
+### When Tasks Are Persisted {#when-tasks-are-persisted}
 
-- Tasks of a sequential list are printed in order.
-- Tasks of a concurrent top-level list are printed in the order they finish.
-- With `collapseSubtasks: true`, the default, a task shows its subtasks while it runs and is printed as a single line once it finishes. It is printed expanded instead when one of its subtasks failed, rolled back, or was cancelled.
-- With `collapseSubtasks: false`, a task is printed expanded, with its subtasks.
+- **Sequential tasks** persist in the order they run.
+- **Concurrent top-level tasks** persist in the order they finish, so fast tasks leave the active area immediately while slower ones stay animated.
+- **Subtask groups** stay together until the group finishes, then persist in one block with their subtasks in declaration order. By default (`collapseSubtasks: true`), a finished group collapses to a single line unless a subtask failed, rolled back, or was cancelled. Set `collapseSubtasks: false` to keep subtasks expanded.
+- **Retrying or rolling-back tasks** stay in the active area until they settle.
+- **`clearOutput: true`** keeps the whole list in the active area and clears it when the run succeeds.
 
-![A collapsing task while it runs](../../examples/screenshots/collapse-running.png)
+![Concurrent tasks persisting as they finish](../../examples/screenshots/concurrent.gif)
 
-_A task whose subtasks collapse, while it runs._
+_A concurrent list where each task persists to scrollback as soon as it finishes._
 
-![A collapsing task once it finished](../../examples/screenshots/collapse.png)
+![An expanded subtask group running from start to finish](../../examples/screenshots/group.gif)
 
-_The same task once it finished, printed as a single line._
+_A subtask group with `collapseSubtasks: false` staying expanded once finished._
 
-![A concurrent list persisting its tasks as they finish](../../examples/screenshots/concurrent.gif)
+Anything written to `process.stdout` or `process.stderr` while tasks run is printed above the active task list as it arrives. See _ProcessOutput_ for how output capture works.
 
-_A concurrent list: each task is printed as it finishes, so the slowest one comes last._
+### Long Task Lists {#taller-than-the-terminal}
 
-### Groups
+When the active task list grows taller than your terminal window, _DefaultRenderer_ automatically folds extra rows so the tasks currently running stay on screen:
 
-A task that shows its subtasks prints its status and title above them, and its subtasks one indentation deeper.
+- Completed subtasks inside an open group fold into a green `↑ N` summary line.
+- Waiting tasks (and overflow running tasks when too many run at once) fold into a dimmed `… N` summary line.
 
-```text
-❯ Running migrations
-  ✔ Running migration 001.
-  ✔ Running migration 002.
-  ⠋ Running migration 003.
+Every task still prints in full once it finishes. On terminals without Unicode support, `↑` and `…` fall back to `^` and `+`. You can customize both through the `icon` and `color` options using `ListrDefaultRendererLogLevels.SUMMARY_COMPLETED` and `ListrDefaultRendererLogLevels.SUMMARY_WAITING`.
+
+![Tall task list showing folded completed and waiting tasks](../../examples/screenshots/summary.png)
+
+_A list taller than a 12-row terminal, folding completed subtasks (`↑ N`) and waiting tasks (`… N`) while running._
+
+![Tall task list running from start to end](../../examples/screenshots/summary.gif)
+
+_The same tall list running to completion and persisting every task._
+
+### Indentation Guides {#markindentation}
+
+Set `markIndentation: true` to draw a bracket around expanded subtask groups, making deep hierarchies easier to scan at a glance.
+
+```typescript
+const tasks = new Listr(myTasks, {
+  rendererOptions: {
+    markIndentation: true
+  }
+})
 ```
 
-![A group with collapseSubtasks: false while it runs](../../examples/screenshots/group-running.png)
+![Subtask group with indentation guides enabled](../../examples/screenshots/bracket.gif)
 
-_A group with `collapseSubtasks: false` while it runs._
+_An expanded group with `markIndentation: true` from start to finish._
 
-![A group with collapseSubtasks: false from start to end](../../examples/screenshots/group.gif)
+![Nested subtask groups with indentation guides](../../examples/screenshots/bracket-nested.png)
 
-_The same group from start to end._
+_Nested groups draw one bracket per level._
 
-The status is `❯` while the task runs, the spinner and `[RETRY:n]` while it retries, or a red spinner while it rolls back. Once the task finished, it is `✔`, `⚠` when some subtasks failed without failing the task, `←` when it rolled back, or a red `❯` when the task failed, followed by the time it took with the `timer` option.
+Tasks without a title, or runs with `indentation: 0`, do not draw brackets. On terminals without Unicode support, `┌`, `│`, and `└` fall back to `.`, `|`, and `` ` ``. You can customize the characters and colors via `ListrDefaultRendererLogLevels.INDENTATION_GUIDE_START`, `INDENTATION_GUIDE`, and `INDENTATION_GUIDE_END`.
 
-![A group with collapseSubtasks: false once it finished](../../examples/screenshots/group.png)
+![Indentation guides on a terminal without Unicode](../../examples/screenshots/ascii.png)
 
-_The same group once it finished._
+_ASCII fallback glyphs on a terminal without Unicode support._
 
-![Two groups that stay expanded because a subtask failed](../../examples/screenshots/failure.png)
+## Visual Options
 
-_Groups that stay expanded because a subtask failed. The first carries on past the failure and shows `⚠`, the second fails with its subtask and shows a red `❯`._
+Here is how the main layout and styling options look in practice. Each screenshot comes from [`renderer-cases.example.ts`](https://github.com/listr2/listr2/tree/master/examples/renderer-cases.example.ts).
 
-![A group with a changed title, and a group with a timer](../../examples/screenshots/title.png)
-
-_The first group changed its title while it ran. The second has the `timer` option, so it shows the time it took._
-
-![Nested groups while they run](../../examples/screenshots/nested-running.png)
-
-_Nested groups while they run._
-
-![Nested groups once they finished](../../examples/screenshots/nested.png)
-
-_The same groups once they finished._
-
-Set [`markIndentation: true`](#markindentation) to draw each group as a bracket.
-
-With `clearOutput: true` nothing is printed for good: the whole list stays at the bottom and is cleared at the end.
-
-Anything written to `process.stdout` or `process.stderr` while the renderer runs is printed above the task list as it arrives. See [_ProcessOutput_](./process-output.md).
-
-### Taller Than the Terminal
-
-When the running part of the list is taller than the terminal, it is shortened until it fits, in this order:
-
-1. The tasks that have not started yet are folded into a `… N` line at the end of their list, from the bottom of the list upwards: a list folds its waiting tasks only once every waiting task below it is folded.
-2. The finished subtasks of an open group are folded into a single `↑ N` line.
-3. If more tasks run than the terminal shows, the running tasks at the end of a list are counted in the `… N` line too, so the header of their group stays on the screen.
-
-A single task that fits in one row is shown instead of a summary of it. Output bars that are taller than the terminal on their own still push the top of the list off the screen.
-
-Every task is still printed in full once it finishes.
-
-![A list taller than the terminal while it runs](../../examples/screenshots/summary.png)
-
-_A list taller than a terminal of 12 rows while it runs._
-
-![A list taller than the terminal from start to end](../../examples/screenshots/summary.gif)
-
-_The same list from start to end._
-
-The summary lines use `↑` in green and a dimmed `…`, or `^` and `+` when the terminal does not support unicode. Change them through the `icon` and `color` renderer options with the `ListrDefaultRendererLogLevels.SUMMARY_COMPLETED` and `SUMMARY_WAITING` keys.
-
-### Known Limits
-
-- A child process spawned with `stdio: 'inherit'` writes over the task list. Pipe its output through [`task.stdout()`](../task/output.md) instead.
-- What you type while the tasks run is shown, and pressing `Enter` moves the cursor, which can leave a copy of the task list behind.
-- Resizing the terminal can leave a stray row of the task list behind, or erase a row above it, once per resize. Making it shorter leaves the rows that scrolled off the top in the scrollback, up to a whole copy of the task list. Making it narrower on a terminal that truncates lines instead of reflowing them, such as xterm, urxvt, st, GNU screen or the Linux console, can erase rows above the task list.
-- Stopping the run with `Ctrl+Z` leaves a copy of the running tasks where the shell took over. They are drawn again below once the run continues.
-- A group is printed once it closes. When the list goes on after it, such as with `exitOnError: false`, a subtask that still changes afterwards keeps the state it had when the group was printed.
-- When the terminal reports more rows than it shows, as some multiplexers and remote sessions do, the scrollback can fill with copies of the task list while it runs. The final output is still correct.
-
-## How the Options Look
-
-The renderer options below change how tasks are drawn. Each image shows a case of [`renderer-cases.example.ts`](https://github.com/listr2/listr2/tree/master/examples/renderer-cases.example.ts) in a real terminal.
-
-### `collapseSubtasks`
-
-A task collapses its subtasks into a single line once it finishes, by default. With `collapseSubtasks: false`, it keeps them under its title. See [When Tasks Are Persisted](#when-tasks-are-persisted) for both.
+- For subtask collapsing, see [Subtasks](../task/subtasks.md#defaultrenderer).
+- For error, skip, retry, and output bar display options, see [Error Handling](../task/error-handling.md#defaultrenderer), [Conditional Skip](../task/skip.md#defaultrenderer), [Retry](../task/retry.md#defaultrenderer), and [Output](../task/output.md#defaultrenderer).
 
 ### `showSubtasks`
 
-![A task with showSubtasks: false while it runs](../../examples/screenshots/show-subtasks.png)
+Set `showSubtasks: false` to hide subtasks even while they are running.
 
-_With `showSubtasks: false`, a task does not show its subtasks, even while they run._
+![Task with showSubtasks set to false](../../examples/screenshots/show-subtasks.png)
 
-### `collapseErrors`
-
-![collapseErrors true and false](../../examples/screenshots/collapse-errors.png)
-
-_With `collapseErrors: true`, the default, a failed subtask shows its error message in place of its title. With `collapseErrors: false`, it keeps its title and shows the error message below it._
-
-### `collapseSkips`
-
-![collapseSkips true and false](../../examples/screenshots/collapse-skips.png)
-
-_With `collapseSkips: true`, the default, a skipped subtask shows its skip message in place of its title. With `collapseSkips: false`, it keeps its title and shows the skip message below it._
-
-### `suffixRetries`
-
-![A task that retries](../../examples/screenshots/retry.png)
-
-_A task while it retries, with the `[RETRY:n]` suffix of `suffixRetries: true`, the default._
+_Subtasks stay hidden while the parent task runs when `showSubtasks: false`._
 
 ### `formatOutput`
 
-![A title longer than the terminal with formatOutput: truncate](../../examples/screenshots/truncate.png)
+Long titles and output lines wrap onto the next line by default (`'wrap'`). Set `formatOutput: 'truncate'` to clip them to the terminal width instead.
 
-_With `formatOutput: 'truncate'`, a line longer than the terminal is cut at its width. With `'wrap'`, the default, it continues on the next row._
+![Long title truncated with formatOutput set to truncate](../../examples/screenshots/truncate.png)
+
+_A line wider than the terminal clipped with `formatOutput: 'truncate'`._
 
 ### `indentation`
 
-![Nested groups with indentation: 4](../../examples/screenshots/indentation.png)
+Controls how many spaces each subtask level is indented (defaults to `2`).
 
-_Nested groups with `indentation: 4`._
+![Nested groups with indentation set to 4](../../examples/screenshots/indentation.png)
 
-### `outputBar`, `bottomBar` and `persistentOutput`
-
-![A task with outputBar: 3 while it runs](../../examples/screenshots/output-bar.png)
-
-_A task with `outputBar: 3` shows its last three lines of output under its title while it runs._
-
-![The output bar and the bottom bar from start to end](../../examples/screenshots/output.gif)
-
-_The output bar of the first task, and the bottom bar of the second, which has `bottomBar: 3`._
-
-![The persisted output of a task with persistentOutput](../../examples/screenshots/output.png)
-
-_Once they finished, the output of the second task stays below the list, since it has `persistentOutput: true`._
+_Nested groups rendered with `indentation: 4`._
 
 ### `icon` and `color`
 
-![A group with its icons changed](../../examples/screenshots/icons.png)
+Override any task state icon or color through `ListrDefaultRendererLogLevels`. See _ListrLogger_ for full styling options.
 
-_With `markIndentation: true`, the `icon` option replaces the icons of the bracket and of the tasks, here `INDENTATION_GUIDE_START`, `INDENTATION_GUIDE_END` and `COMPLETED`._
+![Subtask group with custom bracket and completion icons](../../examples/screenshots/icons.png)
 
-### `markIndentation`
+_Customizing `INDENTATION_GUIDE_START`, `INDENTATION_GUIDE_END`, and `COMPLETED` icons with `markIndentation: true`._
 
-With `markIndentation: true`, a task that shows its subtasks draws them as a bracket: a header with its status and title, and a dimmed indentation guide in front of its subtasks, which sit one indentation deeper than the status icon. The bracket closes on its last line.
+::: details Terminal Quirks & Known Limits
 
-```text
-┌ ❯ Running migrations
-│   ✔ Running migration 001.
-│   ✔ Running migration 002.
-└   ⠋ Running migration 003.
-```
+- **Child processes with `stdio: 'inherit'`:** Inherited stdio bypasses Node's streams and writes straight over the live list. Pipe child output through [`task.stdout()`](../task/output.md) instead.
+- **Typing while tasks run:** Keystrokes echo to the terminal, and pressing `Enter` advances the cursor, which can leave a duplicate copy of the active list in scrollback.
+- **Resizing the terminal:** Shrinking the height can leave scrolled rows in scrollback, and narrowing terminals that truncate instead of reflowing (such as `xterm`, `urxvt`, `st`, GNU `screen`, or the Linux console) can clip a row above the list.
+- **Suspending with `Ctrl+Z`:** Suspending leaves a snapshot of the running tasks above the shell prompt; resuming redraws the active list underneath.
+- **Multiplexers reporting extra rows:** If a multiplexer or remote session reports more rows than it displays, scrollback can accumulate extra redraws while running; the final output remains intact.
+- **Late subtask updates:** Once a subtask group finishes and persists, any subtask that keeps mutating afterwards (for example under `exitOnError: false`) keeps the state it had when persisted.
 
-![A group with markIndentation: true while it runs](../../examples/screenshots/bracket-running.png)
-
-_The group of [Groups](#groups) with `markIndentation: true` while it runs._
-
-![A group with markIndentation: true from start to end](../../examples/screenshots/bracket.gif)
-
-_The same group from start to end._
-
-![A group with markIndentation: true once it finished](../../examples/screenshots/bracket.png)
-
-_The same group once it finished. A failed group shows a red `✖` on its header._
-
-![Nested groups with markIndentation: true](../../examples/screenshots/bracket-nested.png)
-
-_Nested groups draw one bracket per level, each at the column of the subtasks of its parent._
-
-Tasks without a title draw no bracket, and neither does any task with `indentation: 0`. The indentation guide and the space after it take two columns whatever the indentation is.
-
-The bracket uses `┌`, `│` and `└`, or `.`, `|` and `` ` `` when the terminal does not support unicode. Change them through the `icon` and `color` renderer options with the `ListrDefaultRendererLogLevels.INDENTATION_GUIDE_START`, `INDENTATION_GUIDE` and `INDENTATION_GUIDE_END` keys.
-
-![The bracket on a terminal without unicode](../../examples/screenshots/ascii.png)
-
-_The fallback glyphs, on a terminal that does not support unicode._
+:::
 
 ## Renderer Options
 
