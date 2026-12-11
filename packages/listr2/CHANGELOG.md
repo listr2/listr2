@@ -1,3 +1,16 @@
+## listr2 [12.0.0-beta.37](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.36...listr2@12.0.0-beta.37) (2026-12-11)
+
+### ⚠ BREAKING CHANGES
+
+* listr2 and its packages require Node.js ^22.24.0,
+^24.24.0 or >=26.15.0.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a2002f-3f67-75ca-96d9-978c054b9eaa
+
+### Miscellaneous Chores
+
+* require the December 2026 security releases of Node.js 22, 24 and 26 ([aa5c15b](https://github.com/listr2/listr2/commit/aa5c15bdd02888e7add1667acb7ef405b8d1fa2d))
+
 ## listr2 [12.0.0-beta.36](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.35...listr2@12.0.0-beta.36) (2026-12-11)
 
 ### Code Refactoring
