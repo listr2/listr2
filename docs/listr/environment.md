@@ -9,15 +9,11 @@ order: 10
 
 <!-- more -->
 
-- `listr2` supports both `esm` and `cjs` modules **for now**. But is only bundled for `esm` modules going forward.
+- `listr2` is bundled only as `esm`, and `cjs` code loads it with `require()`.
 - You need an active `node.js` release line meeting the minimum version in `listr2`'s `package.json` `engines` field; end-of-life versions are not supported.
 
 ## Supporting Multiple Node Module Structures <Version version="v10.1.0" /><GithubIssue :issue="755" />
 
-`listr2` supports both `esm` and `cjs` module structures however with the recent changes on [node](https://nodejs.org/api/modules.html#loading-ecmascript-modules-using-require), we only bundle `esm` modules going forward. This will still support `cjs` module structure.
+`listr2` is bundled only as `esm`, which keeps the package small. Every supported `node.js` version can [load `esm` with `require()`](https://nodejs.org/api/modules.html#loading-ecmascript-modules-using-require), so `cjs` code uses it through `require('listr2')`.
 
-Thanks to [@hyperz111](https://github.com/hyperz111) for making me aware of this change, which cut our bundle distribution size in half.
-
-Recent changes to `ts-node`, `jest`, and `ts-jest` let us move the entire repository to `esm`. This enabled the repository starting from version <Version version="v6" /> to use dynamic imports for anything that is using an `esm` module. So from that version and upward, everything should be up to date with the upstream of the dependencies. So keeping the `cjs` version does not hinder us from updating the given packages.
-
-> The community is moving to pure `esm` modules. [sindresorhus](https://github.com/sindresorhus) who is the maintainer of many-core `npm` packages ([cheers!](https://github.com/sponsors/sindresorhus) ) has to lead the movement with the deprecated `node.js` `10` support. You can read more about it [here](https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c) in his post.
+Thanks to [@hyperz111](https://github.com/hyperz111) for suggesting the `esm`-only bundle.

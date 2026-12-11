@@ -51,9 +51,3 @@ task.output = null
 ```
 
 This emits a dedicated `TITLE_RESET` task event instead of a `TITLE` event, so the `TITLE` event always carries a string. Combined with resetting the output, this hides a _Task_ from view without changing the renderer options for the rest of the tasks.
-
-::: warning
-
-Prior to this, `task.title = undefined` used to render the literal string `"undefined"`.
-
-:::

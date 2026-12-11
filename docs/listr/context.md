@@ -25,7 +25,7 @@ Context type can be injected as a type parameter to Listr class to limit what is
 
 - A successful task will return the context for further operation.
 - Context can be injected from outside while creating the task list or running the task list.
-- If an error is encountered, the failed `task` is available on the collected `ListrError` for further debugging; the context itself is no longer attached.
+- If an error is encountered, the failed `task` is available on the collected `ListrError` for further debugging; the context itself is not attached.
 
 You can also manually inject a context variable default in multiple ways.
 

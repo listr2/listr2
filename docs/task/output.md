@@ -58,12 +58,6 @@ task.output = null
 
 For _DefaultRenderer_ this empties the output bar and the bottom bar for that _Task_, so a following `{ persistentOutput: true }` finalize keeps nothing. The append-only loggers, _SimpleRenderer_, _VerboseRenderer_, and _TestRenderer_, ignore it since their history can not be cleared.
 
-::: warning
-
-Prior to this, `task.output = null` used to render the literal string `"null"`.
-
-:::
-
 ## Render a WritableStream Directly
 
 <Version version="v2.1.0" /><GithubIssue :issue="31" />

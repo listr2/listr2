@@ -14,7 +14,7 @@ Prompts use adapters and optional peer dependencies to gather interactive input 
 
 <!-- more -->
 
-Since <Version version="v7.0.0" />, for the ability to support multiple prompt providers, signature of the function `task.prompt` has changed requiring a adapter first.
+`task.prompt` takes an adapter first, so any prompt provider can plug in.
 
 ## Adapters
 
@@ -70,7 +70,7 @@ Since _Task_ keeps track of the active prompt and this adapter exposes a `cancel
 
 [`enquirer`](https://www.npmjs.com/package/enquirer) is effectively unmaintained, with its last release in 2021, and is kept on **lifeline support only**. Prefer the [`inquirer`](#inquirer) adapter above for new code.
 
-A `readline` change introduced in Node.js 24+ (`ERR_USE_AFTER_CLOSE`) breaks `enquirer`'s internal teardown in non-interactive / piped-`stdin` scenarios. Since <Version version="v11.0.0" />, where Node.js 26 was added to the test and build matrix and this issue first surfaced, **the `enquirer` adapter is no longer guaranteed on Node.js 26 and above**. It is expected to keep working on Node.js 22 and 24.
+A `readline` change in Node.js 24 and above (`ERR_USE_AFTER_CLOSE`) breaks the teardown of `enquirer` when `stdin` is piped or not interactive. **The `enquirer` adapter is not guaranteed on Node.js 26 and above**, and is expected to work on Node.js 22 and 24.
 
 :::
 
