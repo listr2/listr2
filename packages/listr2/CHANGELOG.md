@@ -1,3 +1,9 @@
+## listr2 [12.0.0-beta.36](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.35...listr2@12.0.0-beta.36) (2026-12-11)
+
+### Code Refactoring
+
+* **renderer:** inline the prompt listeners of the simple renderer ([ba38768](https://github.com/listr2/listr2/commit/ba3876852734da3cb02a6355b88e092de320429c))
+
 ## listr2 [12.0.0-beta.35](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.34...listr2@12.0.0-beta.35) (2026-12-11)
 
 ### Code Refactoring
