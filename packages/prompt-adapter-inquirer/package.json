@@ -65,9 +65,9 @@
     "@inquirer/type": "^4.2.1"
   },
   "devDependencies": {
-    "@inquirer/core": "^12.1.0",
-    "@inquirer/input": "^5.2.0",
-    "@inquirer/prompts": "^8.8.0",
+    "@inquirer/core": "^12.1.1",
+    "@inquirer/input": "^5.2.1",
+    "@inquirer/prompts": "^8.8.1",
     "listr2": "^12.0.0-beta.1"
   },
   "peerDependencies": {

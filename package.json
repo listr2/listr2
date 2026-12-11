@@ -34,16 +34,16 @@
     "test:cov": "pnpm run --parallel -r test:cov"
   },
   "devDependencies": {
-    "@cenk1cenk2/cz-cc": "^3.0.13",
-    "@cenk1cenk2/eslint-config": "^3.4.8",
+    "@cenk1cenk2/cz-cc": "^3.0.14",
+    "@cenk1cenk2/eslint-config": "^3.4.9",
     "@tsconfig/node22": "^22.0.7",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.0",
-    "eslint": "^10.14.0",
+    "eslint": "^10.16.0",
     "execa": "^10.2.1",
-    "prettier": "^3.9.10",
+    "prettier": "^3.10.1",
     "rimraf": "^6.1.4",
-    "tsdown": "0.23.7",
+    "tsdown": "0.23.8",
     "typescript": "^6.0.3",
     "vitest": "^5.1.0"
   },
