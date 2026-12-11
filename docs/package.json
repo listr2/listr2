@@ -18,8 +18,8 @@
     "docs:typedoc": "typedoc",
     "predocs:build": "pnpm run docs:typedoc",
     "docs:build": "vitepress build",
-    "predev:start": "pnpm run docs:typedoc",
-    "dev:start": "vitepress dev --host 0.0.0.0",
+    "predocs:dev": "pnpm run docs:typedoc",
+    "docs:dev": "vitepress dev --host 0.0.0.0",
     "format": "prettier --log-level warn --write ./ && pnpm run lint --fix",
     "lint": "eslint"
   },

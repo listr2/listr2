@@ -25,6 +25,7 @@
     "predev:start": "pnpm run build",
     "dev:start": "pnpm run --parallel -r dev:start",
     "build": "pnpm run -r build",
+    "docs:dev": "pnpm run --filter @listr2/docs docs:dev",
     "docs:build": "pnpm run --filter @listr2/docs docs:build",
     "format": "pnpm run --parallel -r format",
     "lint": "pnpm run --parallel -r lint",
