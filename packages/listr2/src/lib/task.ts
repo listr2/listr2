@@ -55,8 +55,6 @@ export class Task<
   private enabled: boolean
   /** User provided Task callback function to run. */
   private taskFn: ListrTaskFn<Ctx, Renderer, FallbackRenderer>
-  /** Marks the task as closed. This is different from finalized since this is not really related to task itself. */
-  private closed = false
 
   constructor(
     public listr: Listr<Ctx, Renderer, FallbackRenderer>,
@@ -270,11 +268,6 @@ export class Task<
   /** Returns whether this task is currently paused. */
   public isPaused(): boolean {
     return this.state === ListrTaskState.PAUSED
-  }
-
-  /** Returns whether this task is closed. */
-  public isClosed(): boolean {
-    return this.closed
   }
 
   /** Pause the given task for certain time. */
@@ -507,8 +500,6 @@ export class Task<
   }
 
   private close(): void {
-    this.closed = true
-
     this.emit(ListrTaskEventType.CLOSED)
     this.listr.events.emit(ListrEventType.SHOULD_REFRESH_RENDER)
     this.complete()

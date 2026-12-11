@@ -37,36 +37,13 @@ describe('close a task', () => {
       ],
       { renderer: 'test', exitOnError: false }
     )
+    const closed = list.tasks.map(() => 0)
+
+    list.tasks.forEach((task, index) => task.on(ListrTaskEventType.CLOSED, () => closed[index]++))
 
     await list.run()
 
-    expect(list.tasks.map((task) => task.isClosed())).toEqual([true, true, true, false])
-  })
-
-  it('should keep the tasks closed when the list runs again', async() => {
-    const closed: boolean[][] = []
-
-    const list = new Listr(
-      [
-        {
-          title: 'first',
-          task: async(): Promise<void> => {
-            closed.push(list.tasks.map((task) => task.isClosed()))
-          }
-        },
-        { title: 'second', task: async(): Promise<void> => {} }
-      ],
-      { renderer: 'test' }
-    )
-
-    await list.run()
-    await list.run()
-
-    expect(closed).toEqual([
-      [false, false],
-      [true, true]
-    ])
-    expect(list.tasks.map((task) => task.isClosed())).toEqual([true, true])
+    expect(closed).toEqual([1, 1, 1, 0])
   })
 
   it('should cancel the unstarted subtasks before their interrupted parent closes', async() => {

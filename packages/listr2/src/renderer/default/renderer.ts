@@ -23,7 +23,7 @@ import { ListrRendererError } from '#interfaces'
 import type { ListrEventManager } from '#lib'
 import { PRESET_TIMER } from '#presets'
 import {
-  ListrLogLevels, ListrLogger, ProcessOutputBuffer, Spinner, assertFunctionOrSelf, validateLoggerOptions, validateOption, cleanseAnsi, color, indent
+  ListrLogLevels, ListrLogger, ProcessOutputBuffer, Spinner, TaskTracker, assertFunctionOrSelf, validateLoggerOptions, validateOption, cleanseAnsi, color, indent
 } from '#utils'
 
 export class DefaultRenderer implements ListrRenderer {
@@ -67,9 +67,7 @@ export class DefaultRenderer implements ListrRenderer {
     rendererTaskOptions: new Map()
   }
   private readonly frozen = new Set<string>()
-  // the tasks that closed in this render, since a list that runs again keeps the tasks of its last run
-  private readonly closed = new Set<string>()
-  private readonly watched = new Map<string, () => void>()
+  private readonly tracker = new TaskTracker()
   private hasPersisted = false
 
   constructor(
@@ -124,9 +122,8 @@ export class DefaultRenderer implements ListrRenderer {
   public render(): void {
     this.cache.render.clear()
     this.frozen.clear()
-    this.closed.clear()
     this.hasPersisted = false
-    this.watch(this.tasks)
+    this.tracker.track(this.tasks)
 
     this.logger.process.hijack()
     this.logger.process.events.on(ProcessOutputEventType.RESIZE, this.refresh)
@@ -189,8 +186,7 @@ export class DefaultRenderer implements ListrRenderer {
       this.logger.process.persist(persist.join(EOL), '')
     }
 
-    this.watched.forEach((off) => off())
-    this.watched.clear()
+    this.tracker.untrack()
     this.logger.process.events.off(ProcessOutputEventType.RESIZE, this.refresh)
     this.logger.process.release()
   }
@@ -298,28 +294,6 @@ export class DefaultRenderer implements ListrRenderer {
     const bottomBar = this.cache.rendererTaskOptions.get(task.id).bottomBar
 
     return (typeof bottomBar === 'number' && bottomBar !== 0) || (typeof bottomBar === 'boolean' && bottomBar !== false) || !task.hasTitle()
-  }
-
-  private watch(tasks: ListrDefaultRendererTask[]): void {
-    for (const task of tasks) {
-      this.closed.delete(task.id)
-      // a task that never closed still holds the listeners of the last run
-      this.watched.get(task.id)?.()
-
-      const onClosed = (): void => {
-        this.closed.add(task.id)
-      }
-      const onSubtask = (subtasks: ListrDefaultRendererTask[]): void => {
-        this.watch(subtasks)
-      }
-
-      task.on(ListrTaskEventType.CLOSED, onClosed)
-      task.on(ListrTaskEventType.SUBTASK, onSubtask)
-      this.watched.set(task.id, () => {
-        task.off(ListrTaskEventType.CLOSED, onClosed)
-        task.off(ListrTaskEventType.SUBTASK, onSubtask)
-      })
-    }
   }
 
   private summarize(height: number): string[] {
@@ -453,7 +427,7 @@ export class DefaultRenderer implements ListrRenderer {
       return this.renderProgressive(task, siblings, column, context)
     }
 
-    const commit = context.commit && (context.final || this.closed.has(task.id))
+    const commit = context.commit && (context.final || this.tracker.isClosed(task))
     const output = this.renderLines(task, siblings, column, commit ? undefined : context.summary)
 
     if (!commit) {
@@ -467,7 +441,7 @@ export class DefaultRenderer implements ListrRenderer {
 
   // a parent without a title writes its subtasks as they finish, like the tasks of the list it is in
   private renderProgressive(task: ListrDefaultRendererTask, siblings: ListrDefaultRendererTask[], column: number, context: ListrDefaultRendererContext): ListrDefaultRendererFrame {
-    const final = context.final || this.closed.has(task.id)
+    const final = context.final || this.tracker.isClosed(task)
     const { body, subtaskColumn } = this.renderTask(task, siblings, column)
     const children = this.renderer(task.subtasks, subtaskColumn, { ...context, final })
 
@@ -482,7 +456,7 @@ export class DefaultRenderer implements ListrRenderer {
 
   private renderLines(task: ListrDefaultRendererTask, siblings: ListrDefaultRendererTask[], column: number, summary?: ListrDefaultRendererSummary): string[] {
     // if this is already cached return the cache
-    if (this.closed.has(task.id) && this.cache.render.has(task.id)) {
+    if (this.tracker.isClosed(task) && this.cache.render.has(task.id)) {
       return this.cache.render.get(task.id)
     }
 
@@ -490,7 +464,7 @@ export class DefaultRenderer implements ListrRenderer {
     const lines = [...body]
 
     if (subtasks) {
-      const compact = summary !== undefined && !this.closed.has(task.id) && !this.isProgressive(task)
+      const compact = summary !== undefined && !this.tracker.isClosed(task) && !this.isProgressive(task)
 
       lines.push(...this.renderer(task.subtasks, subtaskColumn, { summary, compact }).live)
     }
@@ -498,7 +472,7 @@ export class DefaultRenderer implements ListrRenderer {
     const output = bracket ? this.close(task, column, header, lines, title) : [...header, ...lines]
 
     // a summarized render is not the final one
-    if (this.closed.has(task.id) && !summary) {
+    if (this.tracker.isClosed(task) && !summary) {
       this.cache.render.set(task.id, output)
       this.reset(task)
     }
