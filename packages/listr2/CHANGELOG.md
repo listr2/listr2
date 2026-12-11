@@ -1,3 +1,26 @@
+## listr2 [12.0.0-beta.32](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.31...listr2@12.0.0-beta.32) (2026-12-11)
+
+### ⚠ BREAKING CHANGES
+
+* **renderer:** Task.isClosed() is removed; listen for
+ListrTaskEventType.CLOSED or use TaskTracker.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a2002f-3f67-75ca-96d9-978c054b9eaa
+* **renderer:** the CONNECTOR, CONNECTOR_START and CONNECTOR_END log levels of the
+default renderer are renamed INDENTATION_GUIDE, INDENTATION_GUIDE_START and
+INDENTATION_GUIDE_END, and the static validateOptions of a renderer is renamed validate.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a2002f-3f67-75ca-96d9-978c054b9eaa
+
+### Bug Fixes
+
+* **renderer:** name the markIndentation lines indentation guides and the option check validate ([1b441b0](https://github.com/listr2/listr2/commit/1b441b0e388b12914f2795a0471c6b453e8dbd02))
+* **renderer:** track closed tasks in a TaskTracker and remove Task.isClosed() ([d8fd845](https://github.com/listr2/listr2/commit/d8fd845950c3ad9f753dbf38db612126e51fa10f))
+
+### Code Refactoring
+
+* **renderer:** keep the process output handlers in one map ([5d860d4](https://github.com/listr2/listr2/commit/5d860d450193c336071927c3dd3100b0da82fc82))
+
 ## listr2 [12.0.0-beta.31](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.30...listr2@12.0.0-beta.31) (2026-12-11)
 
 ### ⚠ BREAKING CHANGES
