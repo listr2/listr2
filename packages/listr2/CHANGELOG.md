@@ -1,3 +1,9 @@
+## listr2 [12.0.0-beta.35](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.34...listr2@12.0.0-beta.35) (2026-12-11)
+
+### Code Refactoring
+
+* **renderer:** let ProcessOutput track whether it printed above the live region ([a51f7b2](https://github.com/listr2/listr2/commit/a51f7b258f869765c1362eb9e4ef8d4735afb6dd))
+
 ## listr2 [12.0.0-beta.34](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.33...listr2@12.0.0-beta.34) (2026-12-11)
 
 ### Code Refactoring
