@@ -2,19 +2,29 @@ import { ListrTaskEventType } from '#constants'
 import type { Task } from '#lib'
 
 /**
- * Tracks which tasks closed since the last `track()`, since a list that runs again keeps its tasks from the last run.
+ * Tracks which tasks closed and which a renderer froze since the last `track()`, since a list that runs again keeps its tasks from the last run.
  */
 export class TaskTracker {
   private readonly closed = new Set<string>()
+  private readonly frozen = new Set<string>()
   private readonly watched = new Map<string, () => void>()
 
   public track(tasks: Task<any, any, any>[]): void {
     this.closed.clear()
+    this.frozen.clear()
     this.watch(tasks)
   }
 
   public isClosed(task: Task<any, any, any>): boolean {
     return this.closed.has(task.id)
+  }
+
+  public freeze(task: Task<any, any, any>): void {
+    this.frozen.add(task.id)
+  }
+
+  public isFrozen(task: Task<any, any, any>): boolean {
+    return this.frozen.has(task.id)
   }
 
   public untrack(): void {

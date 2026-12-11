@@ -66,7 +66,6 @@ export class DefaultRenderer implements ListrRenderer {
     rendererOptions: new Map(),
     rendererTaskOptions: new Map()
   }
-  private readonly frozen = new Set<string>()
   private readonly tracker = new TaskTracker()
   private hasPersisted = false
 
@@ -121,7 +120,6 @@ export class DefaultRenderer implements ListrRenderer {
 
   public render(): void {
     this.cache.render.clear()
-    this.frozen.clear()
     this.hasPersisted = false
     this.tracker.track(this.tasks)
 
@@ -396,7 +394,7 @@ export class DefaultRenderer implements ListrRenderer {
     let held = false
 
     for (const task of tasks) {
-      if (!task.isEnabled() || this.frozen.has(task.id)) {
+      if (!task.isEnabled() || this.tracker.isFrozen(task)) {
         continue
       }
 
@@ -412,7 +410,7 @@ export class DefaultRenderer implements ListrRenderer {
       )
 
       // a task of a sequential list is written only once the tasks before it are
-      if (!concurrent && !this.frozen.has(task.id)) {
+      if (!concurrent && !this.tracker.isFrozen(task)) {
         held = true
       }
     }
@@ -434,7 +432,7 @@ export class DefaultRenderer implements ListrRenderer {
       return { persist: [], live: output }
     }
 
-    this.frozen.add(task.id)
+    this.tracker.freeze(task)
 
     return { persist: output, live: [] }
   }
@@ -445,8 +443,8 @@ export class DefaultRenderer implements ListrRenderer {
     const { body, subtaskColumn } = this.renderTask(task, siblings, column)
     const children = this.renderer(task.subtasks, subtaskColumn, { ...context, final })
 
-    if (final && task.subtasks.every((subtask) => !subtask.isEnabled() || this.frozen.has(subtask.id))) {
-      this.frozen.add(task.id)
+    if (final && task.subtasks.every((subtask) => !subtask.isEnabled() || this.tracker.isFrozen(subtask))) {
+      this.tracker.freeze(task)
 
       return { persist: [...body, ...children.persist], live: [] }
     }
@@ -716,7 +714,7 @@ export class DefaultRenderer implements ListrRenderer {
 
       tail = false
 
-      if (task.hasSubtasks() && !this.frozen.has(task.id)) {
+      if (task.hasSubtasks() && !this.tracker.isFrozen(task)) {
         order.push(...this.getFoldOrder(task.subtasks))
       }
     }
