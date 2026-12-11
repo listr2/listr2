@@ -1,5 +1,3 @@
-import { stripVTControlCharacters } from 'node:util'
-
 import type { ListrSimpleRendererCache, ListrSimpleRendererOptions, ListrSimpleRendererTask, ListrSimpleRendererTaskOptions } from './renderer.interface'
 import { ListrTaskEventType, ListrTaskState } from '#constants'
 import type { ListrRenderer } from '#interfaces'
@@ -17,8 +15,6 @@ export class SimpleRenderer implements ListrRenderer {
   }
   public static rendererTaskOptions: ListrSimpleRendererTaskOptions = {}
 
-  private activePrompt: string
-  private prompt: string
   private readonly logger: ListrLogger
   private readonly cache: ListrSimpleRendererCache = {
     rendererOptions: new Map(),
@@ -99,29 +95,22 @@ export class SimpleRenderer implements ListrRenderer {
             }
           )
         } else if (state === ListrTaskState.PROMPT) {
-          this.activePrompt = task.id
           this.logger.process.hijack()
 
-          task.on(ListrTaskEventType.PROMPT, (prompt) => {
+          const onPrompt = (prompt: string): void => {
             this.logger.process.toStderr(prompt, false)
-
-            const text = stripVTControlCharacters(prompt)
-
-            if (text !== '') {
-              this.prompt = text
+          }
+          // a cancelled prompt reports that it failed twice, so the listener removes itself on the first report
+          const onPromptState = (state: ListrTaskState): void => {
+            if (state === ListrTaskState.PROMPT_COMPLETED || state === ListrTaskState.PROMPT_FAILED) {
+              task.off(ListrTaskEventType.PROMPT, onPrompt)
+              task.off(ListrTaskEventType.STATE, onPromptState)
+              this.logger.process.release()
             }
-          })
-        } else if (this.activePrompt === task.id && (state === ListrTaskState.PROMPT_COMPLETED || state === ListrTaskState.PROMPT_FAILED)) {
-          task.off(ListrTaskEventType.PROMPT)
-
-          // enquirer ends the line of the answer by the width of the terminal, which the stream of a prompt reports as infinite
-          if (this.prompt && !this.prompt.endsWith('\n')) {
-            this.logger.process.toStderr('')
           }
 
-          this.prompt = null
-          this.activePrompt = null
-          this.logger.process.release()
+          task.on(ListrTaskEventType.PROMPT, onPrompt)
+          task.on(ListrTaskEventType.STATE, onPromptState)
         } else if (state === ListrTaskState.CANCELLED) {
           this.logger.log(ListrLogLevels.CANCELLED, task.title)
         }

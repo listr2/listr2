@@ -1,5 +1,5 @@
 import type { ListrTask } from '#root'
-import { Listr, ListrLogger, PRESET_TIMER, PRESET_TIMESTAMP, ProcessOutput, delay } from '#root'
+import { Listr, ListrLogger, ListrValidationError, PRESET_TIMER, PRESET_TIMESTAMP, ProcessOutput, delay } from '#root'
 import type { MockProcessOutput } from '#tests/utils'
 import { VirtualTerminal, mockProcessOutput, unmockProcessOutput } from '#tests/utils'
 
@@ -29,14 +29,14 @@ describe('option validation', () => {
   describe('concurrent', () => {
     it.each([0, -1, NaN])('should throw when a list is created with concurrent: %s', (concurrent) => {
       expect(() => new Listr(tasks(), { concurrent, renderer: 'silent' })).toThrow(
-        new RangeError(`The concurrent option must be true, false or a number greater than 0, but it is ${concurrent}.`)
+        new ListrValidationError(`The concurrent option must be true, false or a number greater than 0, but it is ${concurrent}.`)
       )
     })
 
     it.each([0, -1, NaN])('should fail the parent when a subtask list is created with concurrent: %s', { timeout: 2000 }, async(concurrent) => {
       const run = new Listr([{ title: 'parent', task: (_, task): Listr => task.newListr(tasks(), { concurrent }) }], { renderer: 'silent' }).run()
 
-      await expect(run).rejects.toThrow(RangeError)
+      await expect(run).rejects.toThrow(ListrValidationError)
       expect(order).toEqual([])
     })
 
@@ -67,7 +67,7 @@ describe('option validation', () => {
             ],
             { renderer: 'silent' }
           )
-      ).toThrow(new RangeError(`The ${name} option must be a whole number, but it is ${tries}.`))
+      ).toThrow(new ListrValidationError(`The ${name} option must be a whole number, but it is ${tries}.`))
     })
 
     it.each([0, -1, NaN, 2, { tries: 1 }, { tries: -1 }])('should still retry a failing task with retry: %j', async(retry) => {
@@ -99,7 +99,7 @@ describe('option validation', () => {
       expect(() => new Listr(tasks(), {
         renderer: 'silent', fallbackRenderer: 'simple', fallbackRendererCondition: true, fallbackRendererOptions: { logger: {} as any }
       })).toThrow(
-        new RangeError('The logger option must be a ListrLogger, but it is [object Object].')
+        new ListrValidationError('The logger option must be a ListrLogger, but it is [object Object].')
       )
       expect(
         () => new Listr([{
@@ -107,7 +107,7 @@ describe('option validation', () => {
         }], {
           renderer: 'silent', fallbackRenderer: 'simple', fallbackRendererCondition: true
         })
-      ).toThrow(new RangeError('The timer option must be an object with a field, but it is true.'))
+      ).toThrow(new ListrValidationError('The timer option must be an object with a field, but it is true.'))
     })
 
     it('should not check the options of the renderer that is not picked', () => {
@@ -148,7 +148,7 @@ describe('option validation', () => {
       ['logger', {}, 'must be a ListrLogger, but it is [object Object]'],
       ['pausedTimer', true, 'must be an object with a field, but it is true']
     ])('should throw when a list is created with %s: %s', (name, value, message) => {
-      expect(() => new Listr(tasks(), options({ [name]: value }))).toThrow(new RangeError(`The ${name} option ${message}.`))
+      expect(() => new Listr(tasks(), options({ [name]: value }))).toThrow(new ListrValidationError(`The ${name} option ${message}.`))
       expect(vt.writes).toEqual([])
     })
 
@@ -168,7 +168,7 @@ describe('option validation', () => {
             ],
             options()
           )
-      ).toThrow(RangeError)
+      ).toThrow(ListrValidationError)
     })
 
     it('should still render with the edge values that are valid', { timeout: 2000 }, async() => {
@@ -217,7 +217,7 @@ describe('option validation', () => {
         ['logger', {}, 'must be a ListrLogger, but it is [object Object]'],
         ['logger', null, 'must be a ListrLogger, but it is null']
       ])('should throw when a list is created with %s: %j', (name, value, message) => {
-        expect(() => new Listr(tasks(), { renderer, rendererOptions: { [name]: value } as any })).toThrow(new RangeError(`The ${name} option ${message}.`))
+        expect(() => new Listr(tasks(), { renderer, rendererOptions: { [name]: value } as any })).toThrow(new ListrValidationError(`The ${name} option ${message}.`))
       })
 
       it('should still run the tasks with a ListrLogger', { timeout: 2000 }, async() => {
@@ -233,7 +233,7 @@ describe('option validation', () => {
         ['pausedTimer', true, 'true']
       ])('should throw when a list is created with %s: %s', (name, value, shown) => {
         expect(() => new Listr(tasks(), { renderer, rendererOptions: { [name]: value } as any })).toThrow(
-          new RangeError(`The ${name} option must be an object with a field, but it is ${shown}.`)
+          new ListrValidationError(`The ${name} option must be an object with a field, but it is ${shown}.`)
         )
       })
 
@@ -241,7 +241,7 @@ describe('option validation', () => {
         expect(() => new Listr([{
           title: 'task', task: (): void => {}, rendererOptions: { timer: true as any }
         }], { renderer })).toThrow(
-          new RangeError('The timer option must be an object with a field, but it is true.')
+          new ListrValidationError('The timer option must be an object with a field, but it is true.')
         )
       })
 
@@ -262,7 +262,7 @@ describe('option validation', () => {
         ['messagesToStderr', true, 'must be a list, but it is true'],
         ['task', true, 'must be false or a list, but it is true']
       ])('should throw when a list is created with %s: %s', (name, value, message) => {
-        expect(() => new Listr(tasks(), { renderer: 'test', rendererOptions: { [name]: value } as any })).toThrow(new RangeError(`The ${name} option ${message}.`))
+        expect(() => new Listr(tasks(), { renderer: 'test', rendererOptions: { [name]: value } as any })).toThrow(new ListrValidationError(`The ${name} option ${message}.`))
       })
 
       it('should still run the tasks with task: false', { timeout: 2000 }, async() => {

@@ -23,7 +23,7 @@ import { ListrRendererError } from '#interfaces'
 import type { ListrEventManager } from '#lib'
 import { PRESET_TIMER } from '#presets'
 import {
-  ListrLogLevels, ListrLogger, ProcessOutputBuffer, Spinner, TaskTracker, assertFunctionOrSelf, validateLoggerOptions, validateOption, cleanseAnsi, color, indent
+  ListrLogLevels, ListrLogger, ProcessOutputBuffer, Spinner, TaskTracker, assertFunctionOrSelf, validateLoggerOptions, validate, cleanseAnsi, color, indent
 } from '#utils'
 
 export class DefaultRenderer implements ListrRenderer {
@@ -99,13 +99,13 @@ export class DefaultRenderer implements ListrRenderer {
     validateLoggerOptions(options)
 
     if (options.indentation !== undefined) {
-      validateOption({
+      validate({
         name: 'indentation', value: options.indentation, valid: options.indentation >= 0 && Number.isFinite(options.indentation), expected: 'must be a number of 0 or more'
       })
     }
 
     if (options.formatOutput !== undefined) {
-      validateOption({
+      validate({
         name: 'formatOutput', value: options.formatOutput, valid: ['truncate', 'wrap'].includes(options.formatOutput), expected: 'must be \'truncate\' or \'wrap\''
       })
     }
@@ -113,7 +113,7 @@ export class DefaultRenderer implements ListrRenderer {
     for (const name of ['outputBar', 'bottomBar'] as const) {
       const value = options[name]
 
-      validateOption({
+      validate({
         name, value, valid: typeof value !== 'number' || value >= 0, expected: 'must be a boolean or a number of 0 or more'
       })
     }

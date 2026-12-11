@@ -2,7 +2,7 @@ import type { ListrTestRendererOptions, ListrTestRendererTask, ListrTestRenderer
 import { TestRendererSerializer } from './serializer'
 import { ListrTaskEventType, ListrTaskState } from '#constants'
 import type { ListrRenderer, ListrTaskMessage } from '#interfaces'
-import { ListrLogger, validateLoggerOptions, validateOption } from '#utils'
+import { ListrLogger, validateLoggerOptions, validate } from '#utils'
 
 export class TestRenderer implements ListrRenderer {
   public static nonTTY = true
@@ -56,14 +56,14 @@ export class TestRenderer implements ListrRenderer {
 
     for (const name of ['state', 'messages', 'messagesToStderr'] as const) {
       if (options[name] !== undefined) {
-        validateOption({
+        validate({
           name, value: options[name], valid: Array.isArray(options[name]), expected: 'must be a list'
         })
       }
     }
 
     if (options.task !== undefined) {
-      validateOption({
+      validate({
         name: 'task', value: options.task, valid: options.task === false || Array.isArray(options.task), expected: 'must be false or a list'
       })
     }

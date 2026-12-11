@@ -16,7 +16,7 @@ import type {
 } from '#interfaces'
 import { ListrTaskFailure, PromptError } from '#interfaces'
 import { Listr } from '#root'
-import { assertFunctionOrSelf, validateOption, cleanseAnsi, delay, getRendererClass, isObservable, isReadable, splat } from '#utils'
+import { assertFunctionOrSelf, validate, cleanseAnsi, delay, getRendererClass, isObservable, isReadable, splat } from '#utils'
 
 /**
  * Creates and handles a runnable instance of the Task.
@@ -79,7 +79,7 @@ export class Task<
     const tries = typeof task.retry === 'number' ? task.retry : task.retry?.tries
 
     if (typeof tries === 'number') {
-      validateOption({
+      validate({
         name: typeof task.retry === 'number' ? 'retry' : 'retry.tries', value: tries, valid: !(tries > 0) || Number.isInteger(tries), expected: 'must be a whole number'
       })
     }

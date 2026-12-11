@@ -17,7 +17,7 @@ export interface ListrDefaultRendererOptions
    *
    * - This is a global option that can only be changed through the main Listr class.
    *
-   * - Creating the list throws a `RangeError` when it is negative or `NaN`.
+   * - Creating the list throws a `ListrValidationError` when it is negative or `NaN`.
    *
    * @defaultValue `2`
    */
@@ -27,7 +27,7 @@ export interface ListrDefaultRendererOptions
    *
    * - This is a global option that can only be changed through the main Listr class.
    *
-   * - Creating the list throws a `RangeError` for any other value.
+   * - Creating the list throws a `ListrValidationError` for any other value.
    *
    * @defaultValue `'wrap'`
    */
@@ -171,7 +171,7 @@ export interface ListrDefaultRendererTaskOptions extends RendererPresetTimer {
    * - `Infinity` will keep all the lines.
    * - `number` will keep the defined amount of lines.
    * - `false` will not render output with this method.
-   * - Creating the task throws a `RangeError` for a negative number or `NaN`.
+   * - Creating the task throws a `ListrValidationError` for a negative number or `NaN`.
    *
    * @defaultValue `true`
    */
@@ -186,7 +186,7 @@ export interface ListrDefaultRendererTaskOptions extends RendererPresetTimer {
    * - `Infinity` will keep all the lines.
    * - `number` will keep the defined amount of lines.
    * - `false` will not render output with this method.
-   * - Creating the task throws a `RangeError` for a negative number or `NaN`.
+   * - Creating the task throws a `ListrValidationError` for a negative number or `NaN`.
    *
    * @defaultValue `false`
    */

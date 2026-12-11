@@ -16,7 +16,7 @@ import type {
   ListrTask
 } from '#interfaces'
 import { ListrEventManager, Task, TaskWrapper } from '#lib'
-import { Concurrency, getRenderer, validateOption } from '#utils'
+import { Concurrency, getRenderer, validate } from '#utils'
 
 /**
  * Create a new task list with Listr.
@@ -74,7 +74,7 @@ export class Listr<
       this.options.concurrent = 1
     }
 
-    validateOption({
+    validate({
       name: 'concurrent', value: this.options.concurrent, valid: this.options.concurrent > 0, expected: 'must be true, false or a number greater than 0'
     })
 
