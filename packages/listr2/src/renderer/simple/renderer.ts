@@ -96,21 +96,8 @@ export class SimpleRenderer implements ListrRenderer {
           )
         } else if (state === ListrTaskState.PROMPT) {
           this.logger.process.hijack()
-
-          const onPrompt = (prompt: string): void => {
-            this.logger.process.toStderr(prompt, false)
-          }
-          // a cancelled prompt reports that it failed twice, so the listener removes itself on the first report
-          const onPromptState = (state: ListrTaskState): void => {
-            if (state === ListrTaskState.PROMPT_COMPLETED || state === ListrTaskState.PROMPT_FAILED) {
-              task.off(ListrTaskEventType.PROMPT, onPrompt)
-              task.off(ListrTaskEventType.STATE, onPromptState)
-              this.logger.process.release()
-            }
-          }
-
-          task.on(ListrTaskEventType.PROMPT, onPrompt)
-          task.on(ListrTaskEventType.STATE, onPromptState)
+        } else if (state === ListrTaskState.PROMPT_COMPLETED || state === ListrTaskState.PROMPT_FAILED) {
+          this.logger.process.release()
         } else if (state === ListrTaskState.CANCELLED) {
           this.logger.log(ListrLogLevels.CANCELLED, task.title)
         }
@@ -118,6 +105,10 @@ export class SimpleRenderer implements ListrRenderer {
 
       task.on(ListrTaskEventType.OUTPUT, (output) => {
         this.logger.log(ListrLogLevels.OUTPUT, output)
+      })
+
+      task.on(ListrTaskEventType.PROMPT, (prompt) => {
+        this.logger.process.toStderr(prompt, false)
       })
 
       task.on(ListrTaskEventType.MESSAGE, (message) => {

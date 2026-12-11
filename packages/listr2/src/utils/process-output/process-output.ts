@@ -130,6 +130,10 @@ export class ProcessOutput {
   }
 
   public release(): void {
+    if (!this.active) {
+      return
+    }
+
     this.stdout.off('resize', this.handlers.resize)
     process.off('SIGTSTP', this.handlers.SIGTSTP)
     process.off('SIGCONT', this.handlers.SIGCONT)
