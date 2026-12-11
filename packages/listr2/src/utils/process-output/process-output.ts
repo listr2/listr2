@@ -16,10 +16,7 @@ import { cleanseAnsi } from '#utils'
  * @see {@link https://listr2.kilic.dev/renderer/process-output.html}
  */
 export class ProcessOutput {
-  // a job that was stopped once never changes the terminal mode again in this process, since stty from the background would stop it
-  private static suspended = false
   public readonly stream: ProcessOutputStreamMap
-  /** What happens to the terminal while the output is hijacked. */
   public readonly events = new ProcessOutputEventManager()
   protected active = false
   private readonly region: LiveRegion
@@ -27,6 +24,11 @@ export class ProcessOutput {
   private drawing = false
   private captured: ProcessOutputCapture[] = []
   private removeExitHook?: () => void
+  private readonly handlers = {
+    resize: this.onResize.bind(this),
+    stop: this.onStop.bind(this),
+    continue: this.onContinue.bind(this)
+  }
 
   constructor(
     stdout: NodeJS.WriteStream = process.stdout,
@@ -54,49 +56,36 @@ export class ProcessOutput {
     return this.stream.stderr.out
   }
 
-  /** Whether the output is hijacked. */
-  get hijacked(): boolean {
-    return this.active
-  }
-
-  /** Whether this process was stopped while an output was hijacked, after which the terminal mode must not change anymore. */
-  get suspended(): boolean {
-    return ProcessOutput.suspended
-  }
-
-  /** Captures the writes to `stdout` and `stderr`, and writes them above the live region. */
   public hijack(): void {
     if (this.active) {
       throw new Error('ProcessOutput has been already hijacked!')
     }
 
     this.stream.stdout.write(ANSI_ESCAPE_CODES.CURSOR_HIDE)
-    // after the other exit hooks, which may still write to the terminal, so the cursor and the echo come back last
-    this.removeExitHook = onExit(this.onExit, { alwaysLast: true })
+    // after the other exit hooks, which may still write to the terminal
+    this.removeExitHook = onExit(() => this.restore(), { alwaysLast: true })
 
     for (const name of Object.keys(this.stream) as (keyof ProcessOutputStreamMap)[]) {
       this.stream[name].hijack((entry) => this.capture(name, entry))
     }
 
-    this.stdout.on('resize', this.onResize)
+    this.stdout.on('resize', this.handlers.resize)
 
     // without a terminal there is no shell to give it back to, and windows has no job control
     if (process.platform !== 'win32' && this.stdout.isTTY) {
-      process.on('SIGTSTP', this.onStop)
-      process.on('SIGCONT', this.onContinue)
+      process.on('SIGTSTP', this.handlers.stop)
+      process.on('SIGCONT', this.handlers.continue)
     }
 
     this.active = true
   }
 
-  /** Draws the live region at the bottom of `stdout`, which captured writes are then printed above. */
   public update(live: string): void {
     this.live = live
 
     this.write(this.region.paint(live))
   }
 
-  /** Writes the text above the live region, where it stays, and redraws the live region below it. */
   public persist(text: string, live = this.live): void {
     this.live = live
 
@@ -105,16 +94,14 @@ export class ProcessOutput {
     this.write(above + this.region.paint(live))
   }
 
-  /** Erases the live region. */
   public clear(): void {
     this.update('')
   }
 
-  /** Writes what was captured and not written yet, and restores the streams. */
   public release(): void {
-    this.stdout.off('resize', this.onResize)
-    process.off('SIGTSTP', this.onStop)
-    process.off('SIGCONT', this.onContinue)
+    this.stdout.off('resize', this.handlers.resize)
+    process.off('SIGTSTP', this.handlers.stop)
+    process.off('SIGCONT', this.handlers.continue)
 
     this.region.reset()
     this.live = ''
@@ -146,16 +133,14 @@ export class ProcessOutput {
     return this.stream.stderr.write(buffer)
   }
 
-  /** Writes a frame as one synchronized update. */
   private write(frame: string): void {
     if (frame === '') {
       return
     }
 
-    // what was captured before the first frame is written above it
     if (!this.drawing) {
       this.drawing = true
-      queueMicrotask(this.flush)
+      queueMicrotask(() => this.flush())
     }
 
     this.stream.stdout.write(this.stdout.isTTY ? ANSI_ESCAPE_CODES.SYNC_START + frame + ANSI_ESCAPE_CODES.SYNC_END : frame)
@@ -169,11 +154,11 @@ export class ProcessOutput {
     this.captured.push({ name, entry })
 
     if (this.drawing) {
-      queueMicrotask(this.flush)
+      queueMicrotask(() => this.flush())
     }
   }
 
-  private readonly flush = (): void => {
+  private flush(): void {
     const captured = this.take()
 
     if (captured.length === 0) {
@@ -204,36 +189,25 @@ export class ProcessOutput {
     this.stream.stdout.write((this.stdout.isTTY ? ANSI_ESCAPE_CODES.SYNC_END : '') + ANSI_ESCAPE_CODES.CURSOR_SHOW)
   }
 
-  private readonly onExit = (): void => {
-    try {
-      this.events.emit(ProcessOutputEventType.EXIT)
-    } finally {
-      this.restore()
-    }
-  }
-
-  private readonly onResize = (): void => {
+  private onResize(): void {
     this.events.emit(ProcessOutputEventType.RESIZE)
     // nothing is left to draw when a listener drew for the new size
     this.update(this.live)
   }
 
   // a SIGTSTP listener keeps the process from stopping, and the shell writes below the live region, so it stays as it is
-  private readonly onStop = (): void => {
+  private onStop(): void {
     this.region.reset()
     this.restore()
 
-    process.off('SIGTSTP', this.onStop)
+    process.off('SIGTSTP', this.handlers.stop)
     process.kill(process.pid, 'SIGTSTP')
   }
 
-  // also reached after a SIGSTOP, which never went through onStop, so the live region is drawn again in place, over the shell's lines,
-  // rather than leaving a stale copy above them
-  private readonly onContinue = (): void => {
-    ProcessOutput.suspended = true
-
-    process.off('SIGTSTP', this.onStop)
-    process.on('SIGTSTP', this.onStop)
+  // also reached after a SIGSTOP, which never went through onStop, so the live region is drawn again in place over the shell's lines
+  private onContinue(): void {
+    process.off('SIGTSTP', this.handlers.stop)
+    process.on('SIGTSTP', this.handlers.stop)
 
     // a prompt that draws no live region, as with the simple renderer, keeps its cursor
     if (this.live !== '') {

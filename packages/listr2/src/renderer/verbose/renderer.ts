@@ -2,7 +2,7 @@ import type { ListrVerboseRendererCache, ListrVerboseRendererOptions, ListrVerbo
 import { ListrTaskEventType, ListrTaskState } from '#constants'
 import type { ListrRenderer } from '#interfaces'
 import { PRESET_TIMER } from '#presets'
-import { LISTR_LOGGER_STDERR_LEVELS, LISTR_LOGGER_STYLE, ListrLogLevels, ListrLogger, assertLoggerOptions, cleanseAnsi, color } from '#utils'
+import { LISTR_LOGGER_STDERR_LEVELS, LISTR_LOGGER_STYLE, ListrLogLevels, ListrLogger, validateLoggerOptions, cleanseAnsi, color } from '#utils'
 
 export class VerboseRenderer implements ListrRenderer {
   public static nonTTY = true
@@ -48,11 +48,8 @@ export class VerboseRenderer implements ListrRenderer {
     }
   }
 
-  /**
-   * Throws a `RangeError` for an invalid `logger`, `timer`, `timestamp` or `pausedTimer`, when a task list or a task is created.
-   */
-  public static assertOptions(options: ListrVerboseRendererOptions & ListrVerboseRendererTaskOptions = {}): void {
-    assertLoggerOptions(options)
+  public static validateOptions(options: ListrVerboseRendererOptions & ListrVerboseRendererTaskOptions = {}): void {
+    validateLoggerOptions(options)
   }
 
   public render(): void {

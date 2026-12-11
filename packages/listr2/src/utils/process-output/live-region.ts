@@ -7,18 +7,16 @@ import { ANSI_ESCAPE_CODES } from '#constants'
  */
 export class LiveRegion {
   private lines: string[] = []
-  // the width the lines were drawn at, which the terminal may have reflowed them from since
   private drawnColumns?: number
 
   constructor(private readonly stream: NodeJS.WriteStream) {}
 
-  /** Turns what is drawn into the text, and leaves the cursor on the row below it. An empty text erases what is drawn. */
   public paint(text: string): string {
     const columns = this.stream.columns ?? 80
     const lines = text === '' ? [] : this.fit(text, columns)
-    // the rows that the terminal laid out again cannot be compared with the lines they were drawn from
     let start = 0
 
+    // the rows that the terminal reflowed cannot be compared with the lines they were drawn from
     if (columns === this.drawnColumns) {
       while (start < lines.length && lines[start] === this.lines[start]) {
         start++
@@ -37,7 +35,6 @@ export class LiveRegion {
     return output
   }
 
-  /** Leaves what is drawn on the screen, so the next text is drawn below it. */
   public reset(): void {
     this.lines = []
   }
@@ -51,12 +48,8 @@ export class LiveRegion {
     return ANSI_ESCAPE_CODES.ERASE_LINE + (ANSI_ESCAPE_CODES.CURSOR_UP + ANSI_ESCAPE_CODES.ERASE_LINE).repeat(this.height(columns) - from) + ANSI_ESCAPE_CODES.CURSOR_LEFT
   }
 
-  // the rows that the lines take now, which is more than the lines once the terminal got narrower and reflowed them
+  // a terminal that got narrower reflowed the lines into more rows
   private height(columns: number): number {
-    if (columns === this.drawnColumns || !this.reflows()) {
-      return this.lines.length
-    }
-
     return this.lines.reduce((height, line) => height + this.wrap(line, columns).length, 0)
   }
 
@@ -74,21 +67,5 @@ export class LiveRegion {
       trim: false,
       wordWrap: false
     }).split('\n')
-  }
-
-  private reflows(): boolean {
-    // tmux reflows, and its panes inherit the environment of the terminal it was started from
-    if (process.env.TMUX) {
-      return true
-    }
-
-    // these terminals truncate lines instead of reflowing them
-    if (process.env.XTERM_VERSION || process.env.STY) {
-      return false
-    }
-
-    const term = process.env.TERM ?? ''
-
-    return term !== 'linux' && !/^(rxvt|st|screen)/.test(term)
   }
 }

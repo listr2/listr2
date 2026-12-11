@@ -1,9 +1,6 @@
-import { FakeStty, VirtualTerminal, range } from '#tests/utils'
+import { VirtualTerminal, range } from '#tests/utils'
 
 const exitHandlers: (() => void)[] = []
-const stty = new FakeStty()
-
-vi.mock('child_process', () => ({ spawnSync: stty.spawnSync }))
 
 // signal-exit would exit the test process, so capture what runs on exit instead
 vi.mock('signal-exit', () => ({
@@ -16,15 +13,13 @@ vi.mock('signal-exit', () => ({
   }
 }))
 
-const { ANSI_ESCAPE_CODES, ProcessInputLock, ProcessOutput } = await import('#root')
+const { ANSI_ESCAPE_CODES, ProcessOutput } = await import('#root')
 
 describe('process output', () => {
   let vt: VirtualTerminal
 
   afterEach(() => {
     vi.restoreAllMocks()
-    stty.uninstall()
-    Reflect.set(ProcessOutput, 'suspended', false)
     vt.dispose()
   })
 
@@ -248,35 +243,6 @@ describe('process output', () => {
     })
   })
 
-  describe('input lock', () => {
-    it('should restore the echo when the process exits while the input is locked', async() => {
-      vt = new VirtualTerminal({ columns: 40, rows: 10 })
-
-      stty.install()
-      const output = new ProcessOutput(vt as any, vt as any)
-
-      output.hijack()
-      new ProcessInputLock(output).lock()
-
-      expect(stty.echo).toBe(false)
-
-      exitHandlers.forEach((handler) => handler())
-
-      expect(stty.echo).toBe(true)
-
-      output.release()
-    })
-
-    it('should not lock the input before the output is hijacked', async() => {
-      vt = new VirtualTerminal({ columns: 40, rows: 10 })
-
-      stty.install()
-      new ProcessInputLock(new ProcessOutput(vt as any, vt as any)).lock()
-
-      expect(stty.calls).toEqual([])
-    })
-  })
-
   describe('job control', () => {
     const listeners = (): Record<string, number> => ({ SIGTSTP: process.listenerCount('SIGTSTP'), SIGCONT: process.listenerCount('SIGCONT') })
 
@@ -405,39 +371,8 @@ describe('process output', () => {
   })
 
   describe('resize', () => {
-    const keys = ['TERM', 'XTERM_VERSION', 'STY', 'TMUX'] as const
-    let saved: Partial<Record<(typeof keys)[number], string>>
-
-    beforeEach(() => {
-      saved = Object.fromEntries(keys.map((key) => [key, process.env[key]]))
-      keys.forEach((key) => delete process.env[key])
-    })
-
-    afterEach(() => {
-      keys.forEach((key) => (saved[key] === undefined ? delete process.env[key] : (process.env[key] = saved[key])))
-    })
-
-    it.each<[Record<string, string>, boolean]>([
-      [{ TERM: 'xterm-256color' }, true],
-      [{ TERM: 'tmux-256color', TMUX: '/tmp/tmux-1000/default,1,0' }, true],
-      [{ TERM: 'screen-256color', TMUX: '/tmp/tmux-1000/default,1,0' }, true],
-      [{ TERM: 'xterm', XTERM_VERSION: 'XTerm(390)' }, false],
-      [{
-        TERM: 'tmux-256color', TMUX: '/tmp/tmux-1000/default,1,0', XTERM_VERSION: 'XTerm(390)'
-      }, true],
-      [{ TERM: 'linux' }, false],
-      [{ TERM: 'rxvt-unicode-256color' }, false],
-      [{ TERM: 'st-256color' }, false],
-      [{ TERM: 'screen-256color' }, false],
-      [{ TERM: 'xterm-256color', STY: '1234.pts-0.host' }, false]
-    ])('should keep the persisted lines when %j gets narrower, which reflows: %s', async(env, reflow) => {
-      Object.assign(process.env, env)
-
-      vt = new VirtualTerminal({
-        columns: 40,
-        rows: 12,
-        reflow
-      })
+    it('should keep the persisted lines when the terminal gets narrower', async() => {
+      vt = new VirtualTerminal({ columns: 40, rows: 12 })
 
       const output = new ProcessOutput(vt as any, vt as any)
       const frozen = range(4, (index) => `frozen ${index}`)
@@ -447,7 +382,6 @@ describe('process output', () => {
 
       await vt.resize(25, 12)
 
-      // the live region is redrawn at the new width right away, also where the terminal truncated it
       expect(await vt.content()).toEqual([...frozen, 'live A ' + 'x'.repeat(18), 'x'.repeat(12), 'live B short'])
 
       output.update('live')

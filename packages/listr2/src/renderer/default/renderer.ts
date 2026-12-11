@@ -23,7 +23,7 @@ import { ListrRendererError } from '#interfaces'
 import type { ListrEventManager } from '#lib'
 import { PRESET_TIMER } from '#presets'
 import {
-  ListrLogLevels, ListrLogger, ProcessInputLock, ProcessOutputBuffer, Spinner, assertFunctionOrSelf, assertLoggerOptions, assertOption, cleanseAnsi, color, indent
+  ListrLogLevels, ListrLogger, ProcessOutputBuffer, Spinner, assertFunctionOrSelf, validateLoggerOptions, validateOption, cleanseAnsi, color, indent
 } from '#utils'
 
 export class DefaultRenderer implements ListrRenderer {
@@ -40,7 +40,6 @@ export class DefaultRenderer implements ListrRenderer {
     showErrorMessage: true,
     suffixRetries: true,
     lazy: false,
-    lockInput: false,
     markIndentation: false,
     removeEmptyLines: true,
     formatOutput: 'wrap',
@@ -57,7 +56,7 @@ export class DefaultRenderer implements ListrRenderer {
   private activePrompt: string
   private readonly spinner: Spinner
   private readonly logger: ListrLogger<ListrDefaultRendererLogLevels>
-  private readonly input?: ProcessInputLock
+  private readonly refresh = this.update.bind(this)
   private readonly buffer: ListrDefaultRendererOutputBuffer = {
     output: new Map(),
     bottom: new Map()
@@ -67,7 +66,6 @@ export class DefaultRenderer implements ListrRenderer {
     rendererOptions: new Map(),
     rendererTaskOptions: new Map()
   }
-  // the tasks that are written to the scrollback
   private readonly frozen = new Set<string>()
   // the tasks that closed in this render, since a list that runs again keeps the tasks of its last run
   private readonly closed = new Set<string>()
@@ -97,30 +95,29 @@ export class DefaultRenderer implements ListrRenderer {
     this.logger = this.options.logger ?? new ListrLogger<ListrDefaultRendererLogLevels>({ useIcons: true, toStderr: [] })
     this.logger.options.icon = this.options.icon
     this.logger.options.color = this.options.color
-
-    if (this.options.lockInput) {
-      this.input = new ProcessInputLock(this.logger.process)
-    }
   }
 
-  /**
-   * Throws a `RangeError` for an invalid `indentation`, `formatOutput`, `outputBar`, `bottomBar`, `logger`, `timer` or `pausedTimer`, when a task list or a task is created.
-   */
-  public static assertOptions(options: ListrDefaultRendererOptions & ListrDefaultRendererTaskOptions = {}): void {
-    assertLoggerOptions(options)
+  public static validateOptions(options: ListrDefaultRendererOptions & ListrDefaultRendererTaskOptions = {}): void {
+    validateLoggerOptions(options)
 
     if (options.indentation !== undefined) {
-      assertOption('indentation', options.indentation, options.indentation >= 0 && Number.isFinite(options.indentation), 'must be a number of 0 or more')
+      validateOption({
+        name: 'indentation', value: options.indentation, valid: options.indentation >= 0 && Number.isFinite(options.indentation), expected: 'must be a number of 0 or more'
+      })
     }
 
     if (options.formatOutput !== undefined) {
-      assertOption('formatOutput', options.formatOutput, ['truncate', 'wrap'].includes(options.formatOutput), 'must be \'truncate\' or \'wrap\'')
+      validateOption({
+        name: 'formatOutput', value: options.formatOutput, valid: ['truncate', 'wrap'].includes(options.formatOutput), expected: 'must be \'truncate\' or \'wrap\''
+      })
     }
 
     for (const name of ['outputBar', 'bottomBar'] as const) {
       const value = options[name]
 
-      assertOption(name, value, typeof value !== 'number' || value >= 0, 'must be a boolean or a number of 0 or more')
+      validateOption({
+        name, value, valid: typeof value !== 'number' || value >= 0, expected: 'must be a boolean or a number of 0 or more'
+      })
     }
   }
 
@@ -132,7 +129,6 @@ export class DefaultRenderer implements ListrRenderer {
     this.watch(this.tasks)
 
     this.logger.process.hijack()
-    // what the live region shows depends on the size of the terminal
     this.logger.process.events.on(ProcessOutputEventType.RESIZE, this.refresh)
 
     /* istanbul ignore if */
@@ -168,9 +164,6 @@ export class DefaultRenderer implements ListrRenderer {
     } else {
       this.logger.process.update(output)
     }
-
-    // rendering a prompt task sets the active prompt before the prompt takes over stdin
-    this.syncInputLock()
   }
 
   public end(): void {
@@ -199,7 +192,6 @@ export class DefaultRenderer implements ListrRenderer {
     this.watched.forEach((off) => off())
     this.watched.clear()
     this.logger.process.events.off(ProcessOutputEventType.RESIZE, this.refresh)
-    this.input?.unlock()
     this.logger.process.release()
   }
 
@@ -254,7 +246,6 @@ export class DefaultRenderer implements ListrRenderer {
     return this.logger.icon(ListrDefaultRendererLogLevels.WAITING)
   }
 
-  /** Formats a message with its icon into lines that start at the given column and fit the width of the terminal. */
   protected format(message: string, icon: string, column: number): string[] {
     // we dont like empty data around here
     if (message.trim() === '') {
@@ -309,15 +300,6 @@ export class DefaultRenderer implements ListrRenderer {
     return (typeof bottomBar === 'number' && bottomBar !== 0) || (typeof bottomBar === 'boolean' && bottomBar !== false) || !task.hasTitle()
   }
 
-  // locks the input while the renderer draws, and lifts the lock while a prompt reads the terminal
-  private syncInputLock(): void {
-    if (this.activePrompt) {
-      this.input?.unlock()
-    } else {
-      this.input?.lock()
-    }
-  }
-
   private watch(tasks: ListrDefaultRendererTask[]): void {
     for (const task of tasks) {
       this.closed.delete(task.id)
@@ -340,10 +322,6 @@ export class DefaultRenderer implements ListrRenderer {
     }
   }
 
-  private readonly refresh = (): void => {
-    this.update()
-  }
-
   private summarize(height: number): string[] {
     // the waiting tasks fold first, so the open groups keep their rows, and from the bottom up, so the tasks farthest from the running ones go first
     const order = this.getFoldOrder(this.tasks)
@@ -355,7 +333,6 @@ export class DefaultRenderer implements ListrRenderer {
     }
 
     const completed = this.fit(height, (keep) => ({ completed: keep, folded: fold(0) }))
-    // the rows that the completed tasks leave go back to the waiting tasks
     const both = this.fit(height, (keep) => ({ completed: completed.keep, folded: fold(keep) }))
 
     if (both.render.length <= height) {
@@ -419,7 +396,6 @@ export class DefaultRenderer implements ListrRenderer {
     }
   }
 
-  /** A summary of a single task that takes one row shows the task instead. */
   private unfold(
     folded: ListrDefaultRendererTask[],
     siblings: ListrDefaultRendererTask[],
@@ -589,7 +565,6 @@ export class DefaultRenderer implements ListrRenderer {
     const titleColumn = bracket ? column + 2 : column
     // a failed group shows the failed icon, since its own icon for failed subtasks reads like a running one
     const icon = bracket && task.hasFailed() ? this.logger.icon(ListrDefaultRendererLogLevels.FAILED) : this.style(task)
-    // the status line, after the corner of a bracket, or at the column of the task for a group without rows
     const status = (at: number): string[] => {
       const line = (message: string, icon: string): string[] => this.format(message, icon, at)
       const title: string[] = []
@@ -691,12 +666,10 @@ export class DefaultRenderer implements ListrRenderer {
     }
 
     return {
-      // the line of a group without rows, which draws no bracket
       title: bracket ? status(column) : title,
       header: bracket ? this.renderHeader(task, column, title) : title,
       body,
       subtasks,
-      // the rows of a group sit one indentation deeper than the column of its status icon
       subtaskColumn: (bracket ? column + 2 : column) + (task.hasTitle() ? this.options.indentation : 0),
       bracket
     }
@@ -705,7 +678,6 @@ export class DefaultRenderer implements ListrRenderer {
   private isProgressive(task: ListrDefaultRendererTask): boolean {
     const rendererOptions = this.cache.rendererOptions.get(task.id)
 
-    // a retrying task runs its subtasks again
     return task.hasSubtasks() && !task.hasTitle() && rendererOptions.showSubtasks !== false && !task.task?.retry
   }
 
@@ -714,12 +686,10 @@ export class DefaultRenderer implements ListrRenderer {
     return this.options.markIndentation && task.hasTitle() && this.options.indentation > 0
   }
 
-  /** The header carries the status line of the group. */
   private renderHeader(task: ListrDefaultRendererTask, column: number, [first, ...rest]: string[]): string[] {
     return [...this.connect(task, column, [first], this.logger.icon(ListrDefaultRendererLogLevels.CONNECTOR_START)), ...this.connect(task, column, rest)]
   }
 
-  /** Connects the lines of a bracket and closes it on its last line. A group without lines is its title. */
   private close(task: ListrDefaultRendererTask, column: number, header: string[], lines: string[], title: string[]): string[] {
     if (lines.length === 0) {
       return title
@@ -755,7 +725,6 @@ export class DefaultRenderer implements ListrRenderer {
     return completed.slice(0, Math.max(completed.length - keep, 0))
   }
 
-  /** The waiting tasks at the end of each list, from the bottom of the live region upwards. */
   private getFoldOrder(tasks: ListrDefaultRendererTask[]): ListrDefaultRendererTask[] {
     const order: ListrDefaultRendererTask[] = []
     let tail = true

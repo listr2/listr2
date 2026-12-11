@@ -16,7 +16,7 @@ import type {
   ListrTask
 } from '#interfaces'
 import { ListrEventManager, Task, TaskWrapper } from '#lib'
-import { Concurrency, assertOption, getRenderer, getRendererClass } from '#utils'
+import { Concurrency, getRenderer, validateOption } from '#utils'
 
 /**
  * Create a new task list with Listr.
@@ -74,8 +74,9 @@ export class Listr<
       this.options.concurrent = 1
     }
 
-    // no task would ever start, and the list would never settle
-    assertOption('concurrent', this.options.concurrent, this.options.concurrent > 0, 'must be true, false or a number greater than 0')
+    validateOption({
+      name: 'concurrent', value: this.options.concurrent, valid: this.options.concurrent > 0, expected: 'must be true, false or a number greater than 0'
+    })
 
     this.concurrency = new Concurrency({ concurrency: this.options.concurrent as number })
 
@@ -128,9 +129,7 @@ export class Listr<
     this.rendererClass = renderer.renderer
     this.rendererClassOptions = renderer.options as ListrGetRendererOptions<ListrGetRendererClassFromValue<Renderer> | ListrGetRendererClassFromValue<FallbackRenderer>>
     this.rendererSelection = renderer.selection
-    // the fallback renderer is picked where there is no TTY, so its options are checked too, not only where it runs
-    getRendererClass(this.options.renderer).assertOptions?.(this.options.rendererOptions ?? {})
-    getRendererClass(this.options.fallbackRenderer).assertOptions?.(this.options.fallbackRendererOptions ?? {})
+    this.rendererClass.validateOptions?.(this.rendererClassOptions ?? {})
 
     // parse and add tasks
     /* istanbul ignore next */
@@ -221,7 +220,7 @@ export class Listr<
       throw error ?? new Error('Interrupted.')
     }
 
-    this.renderer.end(failed ? error : undefined)
+    this.renderer.end(error)
 
     this.removeSignalHandler()
 
@@ -257,8 +256,7 @@ export class Listr<
         rendererTaskOptions = task.fallbackRendererOptions
       }
 
-      getRendererClass(this.options.renderer).assertOptions?.(task.rendererOptions ?? {})
-      getRendererClass(this.options.fallbackRenderer).assertOptions?.(task.fallbackRendererOptions ?? {})
+      this.rendererClass.validateOptions?.(rendererTaskOptions ?? {})
 
       return new Task<Ctx, ListrGetRendererClassFromValue<Renderer>, ListrGetRendererClassFromValue<FallbackRenderer>>(
         this as Listr<Ctx, any, any>,

@@ -1,6 +1,5 @@
 export interface ListrDefaultRendererSummary {
   completed?: number
-  /** The waiting tasks that fold into the summaries. */
   folded?: Set<string>
   running?: number
 }

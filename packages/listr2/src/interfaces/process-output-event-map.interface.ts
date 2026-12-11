@@ -10,5 +10,4 @@ import { ProcessOutputEventType } from '#constants'
  */
 export declare class ProcessOutputEventMap extends BaseEventMap implements EventMap<ProcessOutputEventType> {
   [ProcessOutputEventType.RESIZE]: never
-  [ProcessOutputEventType.EXIT]: never
 }

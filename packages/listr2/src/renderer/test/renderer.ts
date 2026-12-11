@@ -2,7 +2,7 @@ import type { ListrTestRendererOptions, ListrTestRendererTask, ListrTestRenderer
 import { TestRendererSerializer } from './serializer'
 import { ListrTaskEventType, ListrTaskState } from '#constants'
 import type { ListrRenderer, ListrTaskMessage } from '#interfaces'
-import { ListrLogger, assertLoggerOptions, assertOption } from '#utils'
+import { ListrLogger, validateLoggerOptions, validateOption } from '#utils'
 
 export class TestRenderer implements ListrRenderer {
   public static nonTTY = true
@@ -51,21 +51,21 @@ export class TestRenderer implements ListrRenderer {
     this.serializer = new TestRendererSerializer(this.options)
   }
 
-  /**
-   * Throws a `RangeError` for an invalid `logger`, a `state`, `messages` or `messagesToStderr` that is not a list,
-   * or a `task` that is neither `false` nor a list, when a task list is created.
-   */
-  public static assertOptions(options: ListrTestRendererOptions = {}): void {
-    assertLoggerOptions(options)
+  public static validateOptions(options: ListrTestRendererOptions = {}): void {
+    validateLoggerOptions(options)
 
     for (const name of ['state', 'messages', 'messagesToStderr'] as const) {
       if (options[name] !== undefined) {
-        assertOption(name, options[name], Array.isArray(options[name]), 'must be a list')
+        validateOption({
+          name, value: options[name], valid: Array.isArray(options[name]), expected: 'must be a list'
+        })
       }
     }
 
     if (options.task !== undefined) {
-      assertOption('task', options.task, options.task === false || Array.isArray(options.task), 'must be false or a list')
+      validateOption({
+        name: 'task', value: options.task, valid: options.task === false || Array.isArray(options.task), expected: 'must be false or a list'
+      })
     }
   }
 

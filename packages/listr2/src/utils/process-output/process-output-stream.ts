@@ -25,7 +25,6 @@ export class ProcessOutputStream {
     })
   }
 
-  /** Passes the writes to the stream to `onWrite` as text instead of writing them, until `release()`. */
   public hijack(onWrite: (entry: string) => void): void {
     this.stream.write = (data: Uint8Array | string, ...args: [(string | undefined)?, ((err?: Error) => void)?] | [((err?: Error) => void)?]): boolean => {
       const callback = args[args.length - 1]

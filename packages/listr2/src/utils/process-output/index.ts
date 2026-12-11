@@ -1,4 +1,3 @@
-export * from './process-input-lock'
 export type * from './process-output-buffer.interface'
 export * from './process-output-buffer'
 export * from './process-output-stream'

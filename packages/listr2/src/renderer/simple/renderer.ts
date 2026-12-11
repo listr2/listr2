@@ -4,7 +4,7 @@ import type { ListrSimpleRendererCache, ListrSimpleRendererOptions, ListrSimpleR
 import { ListrTaskEventType, ListrTaskState } from '#constants'
 import type { ListrRenderer } from '#interfaces'
 import { PRESET_TIMER } from '#presets'
-import { LISTR_LOGGER_STDERR_LEVELS, LISTR_LOGGER_STYLE, ListrLogLevels, ListrLogger, assertLoggerOptions, color } from '#utils'
+import { LISTR_LOGGER_STDERR_LEVELS, LISTR_LOGGER_STYLE, ListrLogLevels, ListrLogger, validateLoggerOptions, color } from '#utils'
 
 export class SimpleRenderer implements ListrRenderer {
   public static nonTTY = true
@@ -17,6 +17,8 @@ export class SimpleRenderer implements ListrRenderer {
   }
   public static rendererTaskOptions: ListrSimpleRendererTaskOptions = {}
 
+  private activePrompt: string
+  private prompt: string
   private readonly logger: ListrLogger
   private readonly cache: ListrSimpleRendererCache = {
     rendererOptions: new Map(),
@@ -50,11 +52,8 @@ export class SimpleRenderer implements ListrRenderer {
     }
   }
 
-  /**
-   * Throws a `RangeError` for an invalid `logger`, `timer`, `timestamp` or `pausedTimer`, when a task list or a task is created.
-   */
-  public static assertOptions(options: ListrSimpleRendererOptions & ListrSimpleRendererTaskOptions = {}): void {
-    assertLoggerOptions(options)
+  public static validateOptions(options: ListrSimpleRendererOptions & ListrSimpleRendererTaskOptions = {}): void {
+    validateLoggerOptions(options)
   }
 
   public end(): void {}
@@ -78,10 +77,6 @@ export class SimpleRenderer implements ListrRenderer {
         this.renderer(subtasks)
       })
 
-      let prompting = false
-      // whether the prompt left the cursor at the start of a line
-      let ended = true
-
       task.on(ListrTaskEventType.STATE, (state) => {
         if (!task.hasTitle()) {
           return
@@ -104,7 +99,7 @@ export class SimpleRenderer implements ListrRenderer {
             }
           )
         } else if (state === ListrTaskState.PROMPT) {
-          prompting = true
+          this.activePrompt = task.id
           this.logger.process.hijack()
 
           task.on(ListrTaskEventType.PROMPT, (prompt) => {
@@ -113,20 +108,19 @@ export class SimpleRenderer implements ListrRenderer {
             const text = stripVTControlCharacters(prompt)
 
             if (text !== '') {
-              ended = text.endsWith('\n')
+              this.prompt = text
             }
           })
-        } else if (prompting && (state === ListrTaskState.PROMPT_COMPLETED || state === ListrTaskState.PROMPT_FAILED)) {
-          // a cancelled prompt can report that it failed twice
-          prompting = false
+        } else if (this.activePrompt === task.id && (state === ListrTaskState.PROMPT_COMPLETED || state === ListrTaskState.PROMPT_FAILED)) {
           task.off(ListrTaskEventType.PROMPT)
 
           // enquirer ends the line of the answer by the width of the terminal, which the stream of a prompt reports as infinite
-          if (!ended) {
+          if (this.prompt && !this.prompt.endsWith('\n')) {
             this.logger.process.toStderr('')
-            ended = true
           }
 
+          this.prompt = null
+          this.activePrompt = null
           this.logger.process.release()
         } else if (state === ListrTaskState.CANCELLED) {
           this.logger.log(ListrLogLevels.CANCELLED, task.title)

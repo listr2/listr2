@@ -82,11 +82,11 @@ this.events.on(ListrEventType.SHOULD_REFRESH_RENDER, () => {
 
 ## Validating the Options
 
-A renderer can declare a static `assertOptions(options)` method. _Listr_ calls it with the renderer options when a task list is created, and with the renderer options of each task when the task is created, before anything renders. Throw from it to reject a value the renderer cannot use; the integrated renderers throw a `RangeError` that names the option and the value.
+A renderer can declare a static `validateOptions(options)` method. _Listr_ calls it with the renderer options when a task list is created, and with the renderer options of each task when the task is created, before anything renders. Throw from it to reject a value the renderer cannot use; the integrated renderers throw a `RangeError` that names the option and the value.
 
 ```typescript
 class MyRenderer implements ListrRenderer {
-  public static assertOptions(options: MyRendererOptions = {}): void {
+  public static validateOptions(options: MyRendererOptions = {}): void {
     if (options.width !== undefined && !(options.width > 0)) {
       throw new RangeError(`The width option must be greater than 0, but it is ${options.width}.`)
     }

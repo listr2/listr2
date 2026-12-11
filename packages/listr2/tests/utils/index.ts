@@ -1,4 +1,3 @@
-export * from './fake-stty'
 export * from './helpers'
 export * from './keys.constants'
 export type * from './mock.interface'

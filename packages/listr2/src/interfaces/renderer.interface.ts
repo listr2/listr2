@@ -132,7 +132,7 @@ export declare class ListrRenderer {
   /** designate whether this renderer can work in non-tty environments */
   public static nonTTY: boolean
   /** Throws when the options of a task list or of a task hold a value the renderer cannot use, before anything renders. */
-  public static assertOptions?: (options: Record<PropertyKey, any>) => void
+  public static validateOptions?: (options: Record<PropertyKey, any>) => void
   /** A function to what to do on render */
   public render: () => void | Promise<void>
   /** A function to what to do on end of the render */

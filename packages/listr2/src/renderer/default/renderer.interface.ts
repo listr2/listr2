@@ -50,16 +50,6 @@ export interface ListrDefaultRendererOptions
    */
   lazy?: boolean
   /**
-   * Hide keyboard input while the tasks run, so it cannot break the task list.
-   *
-   * - This is a global option that can only be changed through the main Listr class.
-   * - Leave it off when a task reads from the terminal, such as a child process spawned with `stdio: 'inherit'`, or when the run may start in the background.
-   *
-   * @see {@link https://listr2.kilic.dev/renderer/default.html#keyboard-input}
-   * @defaultValue `false`
-   */
-  lockInput?: boolean
-  /**
    * Draw an expanded task as a bracket: a header with its status and title, and a vertical line in front of its subtasks.
    *
    * - This is a global option that can only be changed through the main Listr class.
