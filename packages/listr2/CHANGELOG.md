@@ -1,3 +1,16 @@
+## listr2 [12.0.0-beta.31](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.30...listr2@12.0.0-beta.31) (2026-12-11)
+
+### ⚠ BREAKING CHANGES
+
+* **renderer:** the lockInput option of the default renderer and the
+static assertOptions of a renderer are removed; use validateOptions.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a2002f-3f67-75ca-96d9-978c054b9eaa
+
+### Bug Fixes
+
+* **renderer:** remove the input lock and validate only the selected renderer ([2bcdac2](https://github.com/listr2/listr2/commit/2bcdac24dda8b6e3e6e3a2d5ce35a2f9a50423b8))
+
 ## listr2 [12.0.0-beta.30](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.29...listr2@12.0.0-beta.30) (2026-12-04)
 
 ### Bug Fixes
