@@ -1,3 +1,10 @@
+## @listr2/prompt-adapter-enquirer [5.0.0-beta.30](https://github.com/listr2/listr2/compare/@listr2/prompt-adapter-enquirer@5.0.0-beta.29...@listr2/prompt-adapter-enquirer@5.0.0-beta.30) (2026-12-11)
+
+
+### Dependencies
+
+* **listr2:** upgraded to 12.0.0-beta.36
+
 ## @listr2/prompt-adapter-enquirer [5.0.0-beta.29](https://github.com/listr2/listr2/compare/@listr2/prompt-adapter-enquirer@5.0.0-beta.28...@listr2/prompt-adapter-enquirer@5.0.0-beta.29) (2026-12-11)
 
 ### ⚠ BREAKING CHANGES
