@@ -97,7 +97,7 @@ export class DefaultRenderer implements ListrRenderer {
     this.logger.options.color = this.options.color
   }
 
-  public static validateOptions(options: ListrDefaultRendererOptions & ListrDefaultRendererTaskOptions = {}): void {
+  public static validate(options: ListrDefaultRendererOptions & ListrDefaultRendererTaskOptions = {}): void {
     validateLoggerOptions(options)
 
     if (options.indentation !== undefined) {
@@ -561,7 +561,7 @@ export class DefaultRenderer implements ListrRenderer {
         task.subtasks.some((subtask) => subtask.isCancelled()))
 
     const bracket = subtasks && this.isConnected(task)
-    // the corner or connector and the space after it take two columns whatever the indentation is
+    // the corner or indentation guide and the space after it take two columns whatever the indentation is
     const titleColumn = bracket ? column + 2 : column
     // a failed group shows the failed icon, since its own icon for failed subtasks reads like a running one
     const icon = bracket && task.hasFailed() ? this.logger.icon(ListrDefaultRendererLogLevels.FAILED) : this.style(task)
@@ -687,7 +687,7 @@ export class DefaultRenderer implements ListrRenderer {
   }
 
   private renderHeader(task: ListrDefaultRendererTask, column: number, [first, ...rest]: string[]): string[] {
-    return [...this.connect(task, column, [first], this.logger.icon(ListrDefaultRendererLogLevels.CONNECTOR_START)), ...this.connect(task, column, rest)]
+    return [...this.guide(task, column, [first], this.logger.icon(ListrDefaultRendererLogLevels.INDENTATION_GUIDE_START)), ...this.guide(task, column, rest)]
   }
 
   private close(task: ListrDefaultRendererTask, column: number, header: string[], lines: string[], title: string[]): string[] {
@@ -697,21 +697,21 @@ export class DefaultRenderer implements ListrRenderer {
 
     return [
       ...header,
-      ...this.connect(task, column, lines.slice(0, -1)),
-      ...this.connect(task, column, lines.slice(-1), this.logger.icon(ListrDefaultRendererLogLevels.CONNECTOR_END))
+      ...this.guide(task, column, lines.slice(0, -1)),
+      ...this.guide(task, column, lines.slice(-1), this.logger.icon(ListrDefaultRendererLogLevels.INDENTATION_GUIDE_END))
     ]
   }
 
-  private connect(task: ListrDefaultRendererTask, column: number, lines: string[], connector = this.logger.icon(ListrDefaultRendererLogLevels.CONNECTOR)): string[] {
+  private guide(task: ListrDefaultRendererTask, column: number, lines: string[], figure = this.logger.icon(ListrDefaultRendererLogLevels.INDENTATION_GUIDE)): string[] {
     if (!this.isConnected(task)) {
       return lines
     }
 
-    // the column is part of the indentation of every subtask line, so the connector does not change the width
+    // the column is part of the indentation of every subtask line, so the indentation guide does not change the width
     return lines.map((line) => {
       const padded = line.padEnd(column + 1)
 
-      return padded.slice(0, column) + connector + padded.slice(column + 1)
+      return padded.slice(0, column) + figure + padded.slice(column + 1)
     })
   }
 

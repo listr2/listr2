@@ -52,7 +52,7 @@ export class SimpleRenderer implements ListrRenderer {
     }
   }
 
-  public static validateOptions(options: ListrSimpleRendererOptions & ListrSimpleRendererTaskOptions = {}): void {
+  public static validate(options: ListrSimpleRendererOptions & ListrSimpleRendererTaskOptions = {}): void {
     validateLoggerOptions(options)
   }
 

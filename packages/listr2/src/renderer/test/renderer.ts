@@ -51,7 +51,7 @@ export class TestRenderer implements ListrRenderer {
     this.serializer = new TestRendererSerializer(this.options)
   }
 
-  public static validateOptions(options: ListrTestRendererOptions = {}): void {
+  public static validate(options: ListrTestRendererOptions = {}): void {
     validateLoggerOptions(options)
 
     for (const name of ['state', 'messages', 'messagesToStderr'] as const) {

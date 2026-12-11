@@ -18,9 +18,9 @@ export enum ListrDefaultRendererLogLevels {
   WAITING = 'WAITING',
   PAUSED = 'PAUSED',
   CANCELLED = 'CANCELLED',
-  CONNECTOR = 'CONNECTOR',
-  CONNECTOR_START = 'CONNECTOR_START',
-  CONNECTOR_END = 'CONNECTOR_END',
+  INDENTATION_GUIDE = 'INDENTATION_GUIDE',
+  INDENTATION_GUIDE_START = 'INDENTATION_GUIDE_START',
+  INDENTATION_GUIDE_END = 'INDENTATION_GUIDE_END',
   SUMMARY_COMPLETED = 'SUMMARY_COMPLETED',
   SUMMARY_WAITING = 'SUMMARY_WAITING'
 }
@@ -43,9 +43,9 @@ export const LISTR_DEFAULT_RENDERER_STYLE: ListrLoggerStyleMap<ListrDefaultRende
     [ListrDefaultRendererLogLevels.WAITING]: figures.squareSmallFilled,
     [ListrDefaultRendererLogLevels.PAUSED]: figures.squareSmallFilled,
     [ListrDefaultRendererLogLevels.CANCELLED]: figures.circleSlash,
-    [ListrDefaultRendererLogLevels.CONNECTOR]: figures.lineVertical,
-    [ListrDefaultRendererLogLevels.CONNECTOR_START]: figures.lineDownRight,
-    [ListrDefaultRendererLogLevels.CONNECTOR_END]: figures.lineUpRight,
+    [ListrDefaultRendererLogLevels.INDENTATION_GUIDE]: figures.lineVertical,
+    [ListrDefaultRendererLogLevels.INDENTATION_GUIDE_START]: figures.lineDownRight,
+    [ListrDefaultRendererLogLevels.INDENTATION_GUIDE_END]: figures.lineUpRight,
     [ListrDefaultRendererLogLevels.SUMMARY_COMPLETED]: figures.arrowUp,
     [ListrDefaultRendererLogLevels.SUMMARY_WAITING]: figures.ellipsis
   },
@@ -64,9 +64,9 @@ export const LISTR_DEFAULT_RENDERER_STYLE: ListrLoggerStyleMap<ListrDefaultRende
     [ListrDefaultRendererLogLevels.WAITING]: color.dim,
     [ListrDefaultRendererLogLevels.PAUSED]: color.yellowBright,
     [ListrDefaultRendererLogLevels.CANCELLED]: color.red,
-    [ListrDefaultRendererLogLevels.CONNECTOR]: color.dim,
-    [ListrDefaultRendererLogLevels.CONNECTOR_START]: color.dim,
-    [ListrDefaultRendererLogLevels.CONNECTOR_END]: color.dim,
+    [ListrDefaultRendererLogLevels.INDENTATION_GUIDE]: color.dim,
+    [ListrDefaultRendererLogLevels.INDENTATION_GUIDE_START]: color.dim,
+    [ListrDefaultRendererLogLevels.INDENTATION_GUIDE_END]: color.dim,
     [ListrDefaultRendererLogLevels.SUMMARY_COMPLETED]: color.green,
     [ListrDefaultRendererLogLevels.SUMMARY_WAITING]: color.dim
   }

@@ -185,7 +185,7 @@ describe('default renderer: terminal', () => {
     expect(await vt.content()).toEqual(['✔ parent', ...range(14, (index) => `  ✔ task ${index}`), '  ✔ task 14', '✔ after'])
   })
 
-  it('should draw a connector for each open non-collapsing parent', async() => {
+  it('should draw a indentation guide for each open non-collapsing parent', async() => {
     vt = new VirtualTerminal({ columns: 80, rows: 10 })
 
     let seen: string[]
@@ -223,7 +223,7 @@ describe('default renderer: terminal', () => {
     expect(await vt.content()).toEqual(['┌ ✔ outer', '│   ✔ first', '│   ┌ ✔ inner', '│   │   ✔ inner first', '│   │   ✔ inner second', '│   └     › some output', '└   ✔ last'])
   })
 
-  it('should keep the wrapping of subtask titles under a connector', async() => {
+  it('should keep the wrapping of subtask titles under a indentation guide', async() => {
     vt = new VirtualTerminal({ columns: 32, rows: 10 })
 
     await new Listr(
@@ -350,7 +350,7 @@ describe('default renderer: terminal', () => {
     expect(await vt.content()).toEqual(['┌ ✖ parent', '│   ✔ first', '│   ✖ second failed', '└   ◼ never runs'])
   })
 
-  it('should keep the connector on the summaries of an open non-collapsing parent taller than the terminal', async() => {
+  it('should keep the indentation guide on the summaries of an open non-collapsing parent taller than the terminal', async() => {
     vt = new VirtualTerminal({ columns: 80, rows: 10 })
 
     let seen: string[]
@@ -378,7 +378,7 @@ describe('default renderer: terminal', () => {
     expect(seen).toEqual(['┌ ❯ parent', ...range(5, (index) => `│   ✔ task ${index}`), '│   ❯ task 5', '│   ◼ task 6', '└   … 13'])
   })
 
-  it('should draw the connector when the output is cleared', async() => {
+  it('should draw the indentation guide when the output is cleared', async() => {
     vt = new VirtualTerminal({ columns: 80, rows: 10 })
 
     let seen: string[]
@@ -646,7 +646,7 @@ describe('default renderer: terminal', () => {
     ])
   })
 
-  it('should draw the connector with the fallback figure when unicode is not supported', async() => {
+  it('should draw the indentation guide with the fallback figure when unicode is not supported', async() => {
     vt = new VirtualTerminal({ columns: 80, rows: 10 })
 
     const small = new VirtualTerminal({ columns: 80, rows: 5 })
@@ -755,7 +755,7 @@ describe('default renderer: terminal', () => {
     expect(await vt.content()).toEqual(['⚠ parent', '  ✔ first', '  ✖ second failed', '  ✔ third'])
   })
 
-  it('should draw no connector when markIndentation is disabled', async() => {
+  it('should draw no indentation guide when markIndentation is disabled', async() => {
     vt = new VirtualTerminal({ columns: 80, rows: 10 })
 
     let seen: string[]
@@ -874,7 +874,7 @@ describe('default renderer: terminal', () => {
         },
         ...range(10, (index) => ({ title: `after ${index}`, task: async(): Promise<void> => {} }))
       ],
-      options({ markIndentation: true, icon: { CONNECTOR_START: '╭', SUMMARY_WAITING: '~' } })
+      options({ markIndentation: true, icon: { INDENTATION_GUIDE_START: '╭', SUMMARY_WAITING: '~' } })
     ).run()
 
     expect(seen).toEqual(['╭ ❯ parent', '│   ✔ task 0', '│   ❯ task 1', '│   ◼ task 2', '│   ◼ task 3', '│   ◼ task 4', '└   ◼ task 5', '◼ after 0', '~ 9'])

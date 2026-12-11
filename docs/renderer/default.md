@@ -192,11 +192,11 @@ _Once they finished, the output of the second task stays below the list, since i
 
 ![A group with its icons changed](../../examples/screenshots/icons.png)
 
-_With `markIndentation: true`, the `icon` option replaces the icons of the bracket and of the tasks, here `CONNECTOR_START`, `CONNECTOR_END` and `COMPLETED`._
+_With `markIndentation: true`, the `icon` option replaces the icons of the bracket and of the tasks, here `INDENTATION_GUIDE_START`, `INDENTATION_GUIDE_END` and `COMPLETED`._
 
 ### `markIndentation`
 
-With `markIndentation: true`, a task that shows its subtasks draws them as a bracket: a header with its status and title, and a dimmed connector in front of its subtasks, which sit one indentation deeper than the status icon. The bracket closes on its last line.
+With `markIndentation: true`, a task that shows its subtasks draws them as a bracket: a header with its status and title, and a dimmed indentation guide in front of its subtasks, which sit one indentation deeper than the status icon. The bracket closes on its last line.
 
 ```text
 ┌ ❯ Running migrations
@@ -221,9 +221,9 @@ _The same group once it finished. A failed group shows a red `✖` on its header
 
 _Nested groups draw one bracket per level, each at the column of the subtasks of its parent._
 
-Tasks without a title draw no bracket, and neither does any task with `indentation: 0`. The connector and the space after it take two columns whatever the indentation is.
+Tasks without a title draw no bracket, and neither does any task with `indentation: 0`. The indentation guide and the space after it take two columns whatever the indentation is.
 
-The bracket uses `┌`, `│` and `└`, or `.`, `|` and `` ` `` when the terminal does not support unicode. Change them through the `icon` and `color` renderer options with the `ListrDefaultRendererLogLevels.CONNECTOR_START`, `CONNECTOR` and `CONNECTOR_END` keys.
+The bracket uses `┌`, `│` and `└`, or `.`, `|` and `` ` `` when the terminal does not support unicode. Change them through the `icon` and `color` renderer options with the `ListrDefaultRendererLogLevels.INDENTATION_GUIDE_START`, `INDENTATION_GUIDE` and `INDENTATION_GUIDE_END` keys.
 
 ![The bracket on a terminal without unicode](../../examples/screenshots/ascii.png)
 

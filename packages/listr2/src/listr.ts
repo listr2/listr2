@@ -129,7 +129,7 @@ export class Listr<
     this.rendererClass = renderer.renderer
     this.rendererClassOptions = renderer.options as ListrGetRendererOptions<ListrGetRendererClassFromValue<Renderer> | ListrGetRendererClassFromValue<FallbackRenderer>>
     this.rendererSelection = renderer.selection
-    this.rendererClass.validateOptions?.(this.rendererClassOptions ?? {})
+    this.rendererClass.validate?.(this.rendererClassOptions ?? {})
 
     // parse and add tasks
     /* istanbul ignore next */
@@ -256,7 +256,7 @@ export class Listr<
         rendererTaskOptions = task.fallbackRendererOptions
       }
 
-      this.rendererClass.validateOptions?.(rendererTaskOptions ?? {})
+      this.rendererClass.validate?.(rendererTaskOptions ?? {})
 
       return new Task<Ctx, ListrGetRendererClassFromValue<Renderer>, ListrGetRendererClassFromValue<FallbackRenderer>>(
         this as Listr<Ctx, any, any>,

@@ -48,7 +48,7 @@ export class VerboseRenderer implements ListrRenderer {
     }
   }
 
-  public static validateOptions(options: ListrVerboseRendererOptions & ListrVerboseRendererTaskOptions = {}): void {
+  public static validate(options: ListrVerboseRendererOptions & ListrVerboseRendererTaskOptions = {}): void {
     validateLoggerOptions(options)
   }
 

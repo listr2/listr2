@@ -245,8 +245,8 @@ const cases: Record<string, () => Promise<unknown>> = {
       rendererOptions: {
         markIndentation: true,
         icon: {
-          [ListrDefaultRendererLogLevels.CONNECTOR_START]: '╭',
-          [ListrDefaultRendererLogLevels.CONNECTOR_END]: '╰',
+          [ListrDefaultRendererLogLevels.INDENTATION_GUIDE_START]: '╭',
+          [ListrDefaultRendererLogLevels.INDENTATION_GUIDE_END]: '╰',
           [ListrDefaultRendererLogLevels.COMPLETED]: '✓'
         }
       }
