@@ -1,3 +1,9 @@
+## listr2 [12.0.0-beta.38](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.37...listr2@12.0.0-beta.38) (2026-12-12)
+
+### Features
+
+* **renderer:** add progress bars to tasks ([38f7116](https://github.com/listr2/listr2/commit/38f711661a40adab0a6bcb11d31e4b9afd63a7d7))
+
 ## listr2 [12.0.0-beta.37](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.36...listr2@12.0.0-beta.37) (2026-12-11)
 
 ### ⚠ BREAKING CHANGES
