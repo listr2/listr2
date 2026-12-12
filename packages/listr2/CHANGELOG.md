@@ -1,3 +1,9 @@
+## listr2 [12.0.0-beta.40](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.39...listr2@12.0.0-beta.40) (2026-12-12)
+
+### Bug Fixes
+
+* **renderer:** show the time left of a progress bar in brackets and line up the bottom bars ([cc7fcc5](https://github.com/listr2/listr2/commit/cc7fcc567762e8e61dc741558fa1518e347171ca))
+
 ## listr2 [12.0.0-beta.39](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.38...listr2@12.0.0-beta.39) (2026-12-12)
 
 ### Features
