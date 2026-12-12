@@ -14,6 +14,12 @@ _Task_ can show progress bars for long-running work, with an estimate of the tim
 
 <!-- more -->
 
+::: info Example
+
+You can find the related examples [here](https://github.com/listr2/listr2/tree/master/examples/task-progress.example.ts).
+
+:::
+
 ## Usage
 
 `task.progress()` adds a bar to the _Task_ and returns it. A _Task_ can have more than one bar, and fills every bar when it completes.

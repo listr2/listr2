@@ -1,5 +1,6 @@
 import truncate from 'cli-truncate'
 import { EOL } from 'os'
+import { stripVTControlCharacters } from 'util'
 import wrap from 'wrap-ansi'
 
 import { LISTR_DEFAULT_RENDERER_STYLE, ListrDefaultRendererLogLevels } from './renderer.constants'
@@ -21,7 +22,7 @@ import { ListrEventType, ListrTaskEventType, ListrTaskState, ProcessOutputEventT
 import type { ListrRenderer, ListrTaskEventMap } from '#interfaces'
 import { ListrRendererError } from '#interfaces'
 import type { ListrEventManager } from '#lib'
-import { PRESET_TIMER, parseTimer } from '#presets'
+import { PRESET_TIMER } from '#presets'
 import {
   ListrLogLevels, ListrLogger, ProcessOutputBuffer, Spinner, TaskTracker, assertFunctionOrSelf, validateLoggerOptions, validate, cleanseAnsi, color, indent
 } from '#utils'
@@ -631,7 +632,7 @@ export class DefaultRenderer implements ListrRenderer {
       body.push(...this.renderOutputBar(task, titleColumn + this.options.indentation))
 
       if (rendererTaskOptions.progressBar === 'task' && task.hasTitle()) {
-        body.push(...this.renderProgressBars(task, titleColumn + this.options.indentation))
+        body.push(...this.renderProgressBars([task], titleColumn + this.options.indentation))
       } else if (rendererTaskOptions.progressBar !== false) {
         this.buffer.progress.set(task.id, task)
       }
@@ -778,17 +779,18 @@ export class DefaultRenderer implements ListrRenderer {
         .flatMap((output) => output.all)
         .sort((a, b) => a.time - b.time)
         .map((output) => output.entry),
-      ...Array.from(this.buffer.progress.values()).flatMap((task) => this.renderProgressBars(task, 0, task.title))
+      ...this.renderProgressBars(Array.from(this.buffer.progress.values()), 0, true)
     ]
   }
 
-  private renderProgressBars(task: ListrDefaultRendererTask, column: number, label?: string): string[] {
-    const titles = task.progressBars.map((bar) => [label, bar.title].filter(Boolean).join(' '))
-    const width = Math.max(0, ...titles.map((title) => title.length))
+  // the bars are drawn in one block, so their titles are padded to the longest one of the block
+  private renderProgressBars(tasks: ListrDefaultRendererTask[], column: number, label = false): string[] {
+    const bars = tasks.flatMap((task) => task.progressBars.map((bar) => ({ bar, title: [label && task.title, bar.title].filter(Boolean).join(' ') })))
+    const width = Math.max(0, ...bars.map(({ title }) => title.length))
     const columns = (this.logger.process.stdout.columns ?? 80) - column - 2
 
-    return task.progressBars.map((bar, i) => {
-      const title = width > 0 ? titles[i].padEnd(width) + ' ' : ''
+    return bars.map(({ bar, title: text }) => {
+      const title = width > 0 ? text.padEnd(width) + ' ' : ''
 
       if (bar.total === undefined) {
         return indent(truncate(title + bar.current, columns), column)
@@ -796,9 +798,10 @@ export class DefaultRenderer implements ListrRenderer {
 
       const ratio = bar.total === 0 ? 1 : Math.min(Math.max(bar.current / bar.total, 0), 1)
       const eta = bar.eta
-      const counter = ` ${String(Math.floor(ratio * 100)).padStart(3)}% ${bar.current}/${bar.total}` + (eta === undefined ? '' : ` ETA ${parseTimer(eta)}`)
+      // the time left is a suffix like the paused timer, so it reads as [1s] without words to translate
+      const counter = this.logger.suffix(` ${String(Math.floor(ratio * 100)).padStart(3)}% ${bar.current}/${bar.total}`, eta !== undefined && { ...PRESET_TIMER, args: [eta] })
       const size = bar.width ?? 40
-      const cells = Math.floor(Math.max(Math.min(size, columns - title.length - counter.length), Math.min(size, 10)))
+      const cells = Math.floor(Math.max(Math.min(size, columns - title.length - stripVTControlCharacters(counter).length), Math.min(size, 10)))
       const filled = Math.round(cells * ratio)
       const line = (level: ListrDefaultRendererLogLevels, length: number): string => {
         const icon = this.logger.options.icon?.[level]

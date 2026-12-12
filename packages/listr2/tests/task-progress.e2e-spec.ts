@@ -161,6 +161,50 @@ describe('task: progress', () => {
       expect(frame[2].trimEnd()).toBe(`  images ${'━'.repeat(5)}${'─'.repeat(5)}  50% 2/4`)
     })
 
+    it('should show the time left in brackets after the counter', async() => {
+      await new Listr(
+        [
+          {
+            title: 'download',
+            task: async(_, task): Promise<void> => {
+              task.progress({ total: 4 }).update(1, { eta: 12000 })
+              await vt.flush()
+            }
+          }
+        ],
+        {
+          renderer: 'default',
+          rendererOptions: { lazy: true, logger: new ListrLogger({ useIcons: true, processOutput: new ProcessOutput(vt as any, vt as any) }) }
+        }
+      ).run()
+      await vt.flush()
+
+      expect(vt.frames.flat().find((line) => line.includes('1/4'))?.trimEnd()).toMatch(/^ {2}━+─+ {2}25% 1\/4 \[1[12]s\]$/)
+    })
+
+    it('should line up the bars of different tasks in the bottom bar', async() => {
+      await new Listr(
+        ['compile', 'bundle the assets'].map((title) => ({
+          title,
+          task: async(_, task): Promise<void> => {
+            task.progress({ total: 4 }).update(2)
+            await vt.flush()
+          },
+          rendererOptions: { progressBar: 'bottom' as const }
+        })),
+        {
+          concurrent: true,
+          renderer: 'default',
+          rendererOptions: { lazy: true, logger: new ListrLogger({ useIcons: true, processOutput: new ProcessOutput(vt as any, vt as any) }) }
+        }
+      ).run()
+      await vt.flush()
+
+      const frame = vt.frames.find((lines) => lines.some((line) => line.startsWith('compile')) && lines.some((line) => line.startsWith('bundle')))
+
+      expect([frame.find((line) => line.startsWith('compile')).search(/[━─]/), frame.find((line) => line.startsWith('bundle')).search(/[━─]/)]).toEqual([18, 18])
+    })
+
     it('should remove the bars when the task completes', async() => {
       await run({})
 
