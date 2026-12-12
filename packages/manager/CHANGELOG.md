@@ -1,3 +1,10 @@
+## @listr2/manager [5.0.0-beta.33](https://github.com/listr2/listr2/compare/@listr2/manager@5.0.0-beta.32...@listr2/manager@5.0.0-beta.33) (2026-12-12)
+
+
+### Dependencies
+
+* **listr2:** upgraded to 12.0.0-beta.40
+
 ## @listr2/manager [5.0.0-beta.32](https://github.com/listr2/listr2/compare/@listr2/manager@5.0.0-beta.31...@listr2/manager@5.0.0-beta.32) (2026-12-12)
 
 
