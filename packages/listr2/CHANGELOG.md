@@ -1,3 +1,9 @@
+## listr2 [12.0.0-beta.41](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.40...listr2@12.0.0-beta.41) (2026-12-12)
+
+### Code Refactoring
+
+* **renderer:** build the progress event of a bar where it is emitted instead of in toJSON ([a762fda](https://github.com/listr2/listr2/commit/a762fdaf807f71791a8fd0ac53efc15066e7c37c))
+
 ## listr2 [12.0.0-beta.40](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.39...listr2@12.0.0-beta.40) (2026-12-12)
 
 ### Bug Fixes
