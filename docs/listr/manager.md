@@ -65,7 +65,7 @@ function TaskManagerFactory<Ctx = any>(override?: ListrBaseClassOptions<Ctx>): M
 
 ### Creating a List on Demand
 
-`manager.newListr(tasks, options?)` returns a normal [_Listr_](/listr/listr.html) instance built with the manager's preset options, which you then run yourself. Per-call `options` are merged over the preset.
+`manager.newListr(tasks, options?)` returns a normal _Listr_ instance built with the manager's preset options, which you then run yourself. Per-call `options` are merged over the preset.
 
 ```typescript
 const manager = TaskManagerFactory()

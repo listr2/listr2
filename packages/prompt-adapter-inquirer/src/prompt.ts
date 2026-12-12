@@ -54,8 +54,6 @@ export class ListrInquirerPromptAdapter extends ListrPromptAdapter {
       return
     }
 
-    this.reportFailed()
-
     this.signal.abort('Prompt was cancelled')
   }
 }

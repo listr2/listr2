@@ -1,23 +1,23 @@
 import type { DefaultRenderer } from './renderer'
 import type { ListrDefaultRendererLogLevels } from './renderer.constants'
-import type { ListrRendererCacheMap, ListrRendererTask } from '@interfaces'
-import type { PresetTimer, RendererPresetTimer } from '@presets'
-import type { ListrLoggerStyleMap, ProcessOutputBuffer, RendererLoggerOptions, Spinner } from '@utils'
+import type { ListrRendererCacheMap, ListrRendererTask } from '#interfaces'
+import type { PresetTimer, RendererPresetTimer } from '#presets'
+import type { ListrLoggerStyleMap, ProcessOutputBuffer, RendererLoggerOptions, Spinner } from '#utils'
 
 export type ListrDefaultRendererOptionsStyle = ListrLoggerStyleMap<ListrDefaultRendererLogLevels>
 
 export type ListrDefaultRendererTask = ListrRendererTask<typeof DefaultRenderer>
 
 export interface ListrDefaultRendererOptions
-  extends RendererPresetTimer,
-  RendererLoggerOptions<ListrDefaultRendererLogLevels>,
-  ListrLoggerStyleMap<ListrDefaultRendererLogLevels> {
+  extends RendererPresetTimer, RendererLoggerOptions<ListrDefaultRendererLogLevels>, ListrLoggerStyleMap<ListrDefaultRendererLogLevels> {
   // global
 
   /**
-   * Indentation per-level.
+   * Indentation per-level. With `markIndentation`, the rows of a group sit this many columns deeper than its status icon.
    *
    * - This is a global option that can only be changed through the main Listr class.
+   *
+   * - Creating the list throws a `ListrValidationError` when it is negative, `NaN`, or `Infinity`.
    *
    * @defaultValue `2`
    */
@@ -26,6 +26,8 @@ export interface ListrDefaultRendererOptions
    * Formats the output in to the given lines of `process.stdout.columns`.
    *
    * - This is a global option that can only be changed through the main Listr class.
+   *
+   * - Creating the list throws a `ListrValidationError` for any other value.
    *
    * @defaultValue `'wrap'`
    */
@@ -47,6 +49,16 @@ export interface ListrDefaultRendererOptions
    * @defaultValue `false`
    */
   lazy?: boolean
+  /**
+   * Draw an expanded task as a bracket: a header with its status and title, and a vertical line in front of its subtasks.
+   *
+   * - This is a global option that can only be changed through the main Listr class.
+   * - Tasks without a title, and every task when `indentation` is `0`, draw no bracket.
+   *
+   * @see {@link https://listr2.kilic.dev/renderer/default.html#markindentation}
+   * @defaultValue `false`
+   */
+  markIndentation?: boolean
   /**
    * Remove empty lines from the output section for decluterring multiple line output.
    *
@@ -71,6 +83,9 @@ export interface ListrDefaultRendererOptions
   /**
    * Collapse subtasks after current task completes its execution.
    *
+   * - With `false`, the subtasks stay expanded, and the task is written to the scrollback with them once it completes.
+   *
+   * @see {@link https://listr2.kilic.dev/renderer/default.html#when-tasks-are-persisted}
    * @defaultValue `true`
    */
   collapseSubtasks?: boolean
@@ -134,7 +149,7 @@ export interface ListrDefaultRendererOptions
    * - `true` will add `[RETRY:COUNT]` as a suffix.
    * - `false` will not add a suffix.
    *
-   * @defaultValue `false`
+   * @defaultValue `true`
    */
   suffixRetries?: boolean
 
@@ -156,6 +171,7 @@ export interface ListrDefaultRendererTaskOptions extends RendererPresetTimer {
    * - `Infinity` will keep all the lines.
    * - `number` will keep the defined amount of lines.
    * - `false` will not render output with this method.
+   * - Creating the task throws a `ListrValidationError` for a negative number or `NaN`.
    *
    * @defaultValue `true`
    */
@@ -170,14 +186,26 @@ export interface ListrDefaultRendererTaskOptions extends RendererPresetTimer {
    * - `Infinity` will keep all the lines.
    * - `number` will keep the defined amount of lines.
    * - `false` will not render output with this method.
+   * - Creating the task throws a `ListrValidationError` for a negative number or `NaN`.
    *
    * @defaultValue `false`
    */
   bottomBar?: boolean | number
   /**
+   * Where the progress bars of the task go.
+   *
+   * - `task` draws them under the output of the task.
+   * - `bottom` draws them in the bottom bar, after the title of the task, which is also where a task without a title draws them.
+   * - `false` does not draw them.
+   * - Creating the task throws a `ListrValidationError` for any other value.
+   *
+   * @defaultValue `'task'`
+   */
+  progressBar?: 'task' | 'bottom' | false
+  /**
    * Keep output of the task after task finishes.
    *
-   * - This can be enabled for both normal task output under the title and bottom bar.
+   * - This can be enabled for both normal task output under the title and bottom bar, and keeps the progress bars as well.
    *
    * @defaultValue false
    */
@@ -193,4 +221,5 @@ export interface ListrDefaultRendererCache {
 export interface ListrDefaultRendererOutputBuffer {
   output: ListrRendererCacheMap<ProcessOutputBuffer>
   bottom: ListrRendererCacheMap<ProcessOutputBuffer>
+  progress: ListrRendererCacheMap<ListrDefaultRendererTask>
 }

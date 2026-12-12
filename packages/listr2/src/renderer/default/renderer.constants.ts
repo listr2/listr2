@@ -1,5 +1,5 @@
-import type { ListrLoggerStyleMap } from '@utils'
-import { color, figures } from '@utils'
+import type { ListrLoggerStyleMap } from '#utils'
+import { color, figures } from '#utils'
 
 export enum ListrDefaultRendererLogLevels {
   SKIPPED_WITH_COLLAPSE = 'SKIPPED_WITH_COLLAPSE',
@@ -17,7 +17,14 @@ export enum ListrDefaultRendererLogLevels {
   FAILED_WITH_FAILED_SUBTASKS = 'FAILED_WITH_SUBTASKS',
   WAITING = 'WAITING',
   PAUSED = 'PAUSED',
-  CANCELLED = 'CANCELLED'
+  CANCELLED = 'CANCELLED',
+  INDENTATION_GUIDE = 'INDENTATION_GUIDE',
+  INDENTATION_GUIDE_START = 'INDENTATION_GUIDE_START',
+  INDENTATION_GUIDE_END = 'INDENTATION_GUIDE_END',
+  SUMMARY_COMPLETED = 'SUMMARY_COMPLETED',
+  SUMMARY_WAITING = 'SUMMARY_WAITING',
+  PROGRESS_FILLED = 'PROGRESS_FILLED',
+  PROGRESS_EMPTY = 'PROGRESS_EMPTY'
 }
 
 export const LISTR_DEFAULT_RENDERER_STYLE: ListrLoggerStyleMap<ListrDefaultRendererLogLevels> = {
@@ -37,7 +44,14 @@ export const LISTR_DEFAULT_RENDERER_STYLE: ListrLoggerStyleMap<ListrDefaultRende
     [ListrDefaultRendererLogLevels.FAILED_WITH_FAILED_SUBTASKS]: figures.pointer,
     [ListrDefaultRendererLogLevels.WAITING]: figures.squareSmallFilled,
     [ListrDefaultRendererLogLevels.PAUSED]: figures.squareSmallFilled,
-    [ListrDefaultRendererLogLevels.CANCELLED]: figures.circleSlash
+    [ListrDefaultRendererLogLevels.CANCELLED]: figures.circleSlash,
+    [ListrDefaultRendererLogLevels.INDENTATION_GUIDE]: figures.lineVertical,
+    [ListrDefaultRendererLogLevels.INDENTATION_GUIDE_START]: figures.lineDownRight,
+    [ListrDefaultRendererLogLevels.INDENTATION_GUIDE_END]: figures.lineUpRight,
+    [ListrDefaultRendererLogLevels.SUMMARY_COMPLETED]: figures.arrowUp,
+    [ListrDefaultRendererLogLevels.SUMMARY_WAITING]: figures.ellipsis,
+    [ListrDefaultRendererLogLevels.PROGRESS_FILLED]: figures.lineHorizontalBold,
+    [ListrDefaultRendererLogLevels.PROGRESS_EMPTY]: figures.lineHorizontal
   },
   color: {
     [ListrDefaultRendererLogLevels.SKIPPED_WITH_COLLAPSE]: color.yellow,
@@ -53,6 +67,13 @@ export const LISTR_DEFAULT_RENDERER_STYLE: ListrLoggerStyleMap<ListrDefaultRende
     [ListrDefaultRendererLogLevels.FAILED_WITH_FAILED_SUBTASKS]: color.red,
     [ListrDefaultRendererLogLevels.WAITING]: color.dim,
     [ListrDefaultRendererLogLevels.PAUSED]: color.yellowBright,
-    [ListrDefaultRendererLogLevels.CANCELLED]: color.red
+    [ListrDefaultRendererLogLevels.CANCELLED]: color.red,
+    [ListrDefaultRendererLogLevels.INDENTATION_GUIDE]: color.dim,
+    [ListrDefaultRendererLogLevels.INDENTATION_GUIDE_START]: color.dim,
+    [ListrDefaultRendererLogLevels.INDENTATION_GUIDE_END]: color.dim,
+    [ListrDefaultRendererLogLevels.SUMMARY_COMPLETED]: color.green,
+    [ListrDefaultRendererLogLevels.SUMMARY_WAITING]: color.dim,
+    [ListrDefaultRendererLogLevels.PROGRESS_FILLED]: color.cyan,
+    [ListrDefaultRendererLogLevels.PROGRESS_EMPTY]: color.dim
   }
 }

@@ -1,8 +1,8 @@
 import type { ListrVerboseRendererCache, ListrVerboseRendererOptions, ListrVerboseRendererTask, ListrVerboseRendererTaskOptions } from './renderer.interface'
-import { ListrTaskEventType, ListrTaskState } from '@constants'
-import type { ListrRenderer } from '@interfaces'
-import { PRESET_TIMER } from '@presets'
-import { LISTR_LOGGER_STDERR_LEVELS, LISTR_LOGGER_STYLE, ListrLogLevels, ListrLogger, cleanseAnsi, color } from '@utils'
+import { ListrTaskEventType, ListrTaskState } from '#constants'
+import type { ListrRenderer } from '#interfaces'
+import { PRESET_TIMER } from '#presets'
+import { LISTR_LOGGER_STDERR_LEVELS, LISTR_LOGGER_STYLE, ListrLogLevels, ListrLogger, validateLoggerOptions, cleanseAnsi, color } from '#utils'
 
 export class VerboseRenderer implements ListrRenderer {
   public static nonTTY = true
@@ -46,6 +46,10 @@ export class VerboseRenderer implements ListrRenderer {
     if (this.options.timestamp) {
       this.logger.options.fields.prefix.unshift(this.options.timestamp)
     }
+  }
+
+  public static validate(options: ListrVerboseRendererOptions & ListrVerboseRendererTaskOptions = {}): void {
+    validateLoggerOptions(options)
   }
 
   public render(): void {
@@ -97,6 +101,16 @@ export class VerboseRenderer implements ListrRenderer {
 
       task.on(ListrTaskEventType.OUTPUT, (data) => {
         this.logger.log(ListrLogLevels.OUTPUT, data)
+      })
+
+      // the lines are appended, so a bar is logged once it is done
+      task.on(ListrTaskEventType.PROGRESS, (progress) => {
+        if (progress.done) {
+          this.logger.log(
+            ListrLogLevels.PROGRESS,
+            [progress.title ?? task.title, progress.total === undefined ? progress.current : `${progress.current}/${progress.total}`].filter((part) => part !== undefined).join(' ')
+          )
+        }
       })
 
       task.on(ListrTaskEventType.PROMPT, (prompt) => {

@@ -2,7 +2,7 @@ import { randomUUID } from 'crypto'
 
 import { ListrTaskEventManager } from './listr-task-event-manager'
 import type { TaskWrapper } from './task-wrapper'
-import { ListrErrorTypes, ListrEventType, ListrTaskEventType, ListrTaskState } from '@constants'
+import { ListrErrorTypes, ListrEventType, ListrTaskEventType, ListrTaskState } from '#constants'
 import type {
   ListrGetRendererOptions,
   ListrGetRendererTaskOptions,
@@ -13,10 +13,11 @@ import type {
   ListrTaskMessage,
   ListrTaskPrompt,
   ListrTaskRetry
-} from '@interfaces'
-import { ListrTaskFailure, PromptError } from '@interfaces'
-import { Listr } from '@root'
-import { assertFunctionOrSelf, cleanseAnsi, delay, getRendererClass, isObservable, isReadable, splat } from '@utils'
+} from '#interfaces'
+import { ListrTaskFailure, PromptError } from '#interfaces'
+import { Listr } from '#root'
+import type { ListrProgress, ListrProgressBar } from '#utils'
+import { assertFunctionOrSelf, validate, cleanseAnsi, delay, getRendererClass, isObservable, isReadable, splat } from '#utils'
 
 /**
  * Creates and handles a runnable instance of the Task.
@@ -38,6 +39,8 @@ export class Task<
   public readonly initialTitle?: string
   /** Output channel for the task. */
   public output?: string
+  /** Progress bars of the task, in the order they were added. */
+  public progressBars: ListrProgressBar[] = []
   /** Current state of the retry process whenever the task is retrying. */
   public retry?: ListrTaskRetry
   /**
@@ -55,8 +58,6 @@ export class Task<
   private enabled: boolean
   /** User provided Task callback function to run. */
   private taskFn: ListrTaskFn<Ctx, Renderer, FallbackRenderer>
-  /** Marks the task as closed. This is different from finalized since this is not really related to task itself. */
-  private closed: boolean
 
   constructor(
     public listr: Listr<Ctx, Renderer, FallbackRenderer>,
@@ -77,6 +78,14 @@ export class Task<
 
     this.taskFn = task.task
     this.parent = listr.parentTask
+
+    const tries = typeof task.retry === 'number' ? task.retry : task.retry?.tries
+
+    if (typeof tries === 'number') {
+      validate({
+        name: typeof task.retry === 'number' ? 'retry' : 'retry.tries', value: tries, valid: !(tries > 0) || Number.isInteger(tries), expected: 'must be a whole number'
+      })
+    }
   }
 
   /**
@@ -116,6 +125,14 @@ export class Task<
     this.output = data
 
     this.emit(ListrTaskEventType.OUTPUT_RESET)
+    this.listr.events.emit(ListrEventType.SHOULD_REFRESH_RENDER)
+  }
+
+  /**
+   * Send the state of a progress bar and emit the neccassary events.
+   */
+  set progress$(progress: ListrProgress) {
+    this.emit(ListrTaskEventType.PROGRESS, progress)
     this.listr.events.emit(ListrEventType.SHOULD_REFRESH_RENDER)
   }
 
@@ -264,11 +281,6 @@ export class Task<
     return this.state === ListrTaskState.PAUSED
   }
 
-  /** Returns whether this task is closed. */
-  public isClosed(): boolean {
-    return this.closed
-  }
-
   /** Pause the given task for certain time. */
   public async pause(time: number): Promise<void> {
     const state = this.state
@@ -353,6 +365,8 @@ export class Task<
 
       this.state$ = ListrTaskState.SKIPPED
 
+      this.close()
+
       return
     }
 
@@ -417,6 +431,7 @@ export class Task<
             this.message$ = { retry: this.retry }
             this.title$ = this.initialTitle
             this.output = undefined
+            this.progressBars = []
 
             wrapper.report(err, ListrErrorTypes.WILL_RETRY)
 
@@ -432,6 +447,7 @@ export class Task<
       }
 
       if (this.isStarted() || this.isRetrying()) {
+        this.progressBars.forEach((bar) => bar.done())
         this.message$ = { duration: Date.now() - startTime }
         this.state$ = ListrTaskState.COMPLETED
       }

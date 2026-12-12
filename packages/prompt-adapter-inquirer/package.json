@@ -1,6 +1,6 @@
 {
   "name": "@listr2/prompt-adapter-inquirer",
-  "version": "4.3.4",
+  "version": "5.0.0-beta.35",
   "description": "Listr2 prompt adapter for inquirer.",
   "license": "MIT",
   "repository": "https://github.com/listr2/listr2",
@@ -30,7 +30,7 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=22.13.0"
+    "node": "^22.24.0 || ^24.24.0 || >=26.15.0"
   },
   "scripts": {
     "build": "tsdown",
@@ -38,9 +38,9 @@
     "format": "prettier --log-level warn --write src/ tests/ && pnpm run lint --fix",
     "lint": "eslint src/ tests/",
     "typecheck": "tsc --noEmit -p tests/tsconfig.json",
-    "test": "NODE_OPTIONS='--no-warnings --experimental-vm-modules' jest --config tests/jest.config.ts",
+    "test": "vitest run --config tests/vitest.config.ts",
     "test:cov": "pnpm run test --coverage",
-    "test:dev": "NODE_OPTIONS='--no-warnings --experimental-vm-modules --inspect=0.0.0.0:9229' pnpm run test --verbose --watchAll"
+    "test:dev": "vitest --config tests/vitest.config.ts --inspect=0.0.0.0:9229 --no-file-parallelism --reporter verbose"
   },
   "keywords": [
     "listr",
@@ -68,10 +68,10 @@
     "@inquirer/core": "^12.1.1",
     "@inquirer/input": "^5.2.1",
     "@inquirer/prompts": "^8.8.1",
-    "listr2": "^11.0.0"
+    "listr2": "^12.0.0-beta.1"
   },
   "peerDependencies": {
     "@inquirer/prompts": ">= 3 < 9",
-    "listr2": "^11.0.0"
+    "listr2": "^12.0.0-beta.1"
   }
 }

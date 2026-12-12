@@ -1,3 +1,485 @@
+## listr2 [12.0.0-beta.41](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.40...listr2@12.0.0-beta.41) (2026-12-12)
+
+### Code Refactoring
+
+* **renderer:** build the progress event of a bar where it is emitted instead of in toJSON ([a762fda](https://github.com/listr2/listr2/commit/a762fdaf807f71791a8fd0ac53efc15066e7c37c))
+
+## listr2 [12.0.0-beta.40](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.39...listr2@12.0.0-beta.40) (2026-12-12)
+
+### Bug Fixes
+
+* **renderer:** show the time left of a progress bar in brackets and line up the bottom bars ([cc7fcc5](https://github.com/listr2/listr2/commit/cc7fcc567762e8e61dc741558fa1518e347171ca))
+
+## listr2 [12.0.0-beta.39](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.38...listr2@12.0.0-beta.39) (2026-12-12)
+
+### Features
+
+* **renderer:** set the width of each progress bar and show the bars in screenshots ([08fe700](https://github.com/listr2/listr2/commit/08fe7006f82c98a163d84453a042231910f3d6e1))
+
+## listr2 [12.0.0-beta.38](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.37...listr2@12.0.0-beta.38) (2026-12-12)
+
+### Features
+
+* **renderer:** add progress bars to tasks ([38f7116](https://github.com/listr2/listr2/commit/38f711661a40adab0a6bcb11d31e4b9afd63a7d7))
+
+## listr2 [12.0.0-beta.37](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.36...listr2@12.0.0-beta.37) (2026-12-11)
+
+### ⚠ BREAKING CHANGES
+
+* listr2 and its packages require Node.js ^22.24.0,
+^24.24.0 or >=26.15.0.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a2002f-3f67-75ca-96d9-978c054b9eaa
+
+### Miscellaneous Chores
+
+* require the December 2026 security releases of Node.js 22, 24 and 26 ([aa5c15b](https://github.com/listr2/listr2/commit/aa5c15bdd02888e7add1667acb7ef405b8d1fa2d))
+
+## listr2 [12.0.0-beta.36](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.35...listr2@12.0.0-beta.36) (2026-12-11)
+
+### Code Refactoring
+
+* **renderer:** inline the prompt listeners of the simple renderer ([ba38768](https://github.com/listr2/listr2/commit/ba3876852734da3cb02a6355b88e092de320429c))
+
+## listr2 [12.0.0-beta.35](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.34...listr2@12.0.0-beta.35) (2026-12-11)
+
+### Code Refactoring
+
+* **renderer:** let ProcessOutput track whether it printed above the live region ([a51f7b2](https://github.com/listr2/listr2/commit/a51f7b258f869765c1362eb9e4ef8d4735afb6dd))
+
+## listr2 [12.0.0-beta.34](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.33...listr2@12.0.0-beta.34) (2026-12-11)
+
+### Code Refactoring
+
+* **renderer:** keep the frozen tasks of the default renderer in its TaskTracker ([fbe1d3d](https://github.com/listr2/listr2/commit/fbe1d3de6593e0cd29fac4ce0c2e6958280c8a15))
+
+## listr2 [12.0.0-beta.33](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.32...listr2@12.0.0-beta.33) (2026-12-11)
+
+### ⚠ BREAKING CHANGES
+
+* **renderer:** invalid options throw ListrValidationError instead of
+RangeError, and cancelling an inquirer prompt reports the failure once.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a2002f-3f67-75ca-96d9-978c054b9eaa
+
+### Bug Fixes
+
+* **renderer:** throw ListrValidationError and let prompts end their own line ([7251d52](https://github.com/listr2/listr2/commit/7251d52959f2ea1f4df80a1d34845a2198d77bc1))
+
+## listr2 [12.0.0-beta.32](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.31...listr2@12.0.0-beta.32) (2026-12-11)
+
+### ⚠ BREAKING CHANGES
+
+* **renderer:** Task.isClosed() is removed; listen for
+ListrTaskEventType.CLOSED or use TaskTracker.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a2002f-3f67-75ca-96d9-978c054b9eaa
+* **renderer:** the CONNECTOR, CONNECTOR_START and CONNECTOR_END log levels of the
+default renderer are renamed INDENTATION_GUIDE, INDENTATION_GUIDE_START and
+INDENTATION_GUIDE_END, and the static validateOptions of a renderer is renamed validate.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a2002f-3f67-75ca-96d9-978c054b9eaa
+
+### Bug Fixes
+
+* **renderer:** name the markIndentation lines indentation guides and the option check validate ([1b441b0](https://github.com/listr2/listr2/commit/1b441b0e388b12914f2795a0471c6b453e8dbd02))
+* **renderer:** track closed tasks in a TaskTracker and remove Task.isClosed() ([d8fd845](https://github.com/listr2/listr2/commit/d8fd845950c3ad9f753dbf38db612126e51fa10f))
+
+### Code Refactoring
+
+* **renderer:** keep the process output handlers in one map ([5d860d4](https://github.com/listr2/listr2/commit/5d860d450193c336071927c3dd3100b0da82fc82))
+
+## listr2 [12.0.0-beta.31](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.30...listr2@12.0.0-beta.31) (2026-12-11)
+
+### ⚠ BREAKING CHANGES
+
+* **renderer:** the lockInput option of the default renderer and the
+static assertOptions of a renderer are removed; use validateOptions.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a2002f-3f67-75ca-96d9-978c054b9eaa
+
+### Bug Fixes
+
+* **renderer:** remove the input lock and validate only the selected renderer ([2bcdac2](https://github.com/listr2/listr2/commit/2bcdac24dda8b6e3e6e3a2d5ce35a2f9a50423b8))
+
+## listr2 [12.0.0-beta.30](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.29...listr2@12.0.0-beta.30) (2026-12-04)
+
+### Bug Fixes
+
+* **renderer:** write early captured output first and keep sync markers out of pipes ([534e28b](https://github.com/listr2/listr2/commit/534e28bdefec89df954743459618a14f963d5eaf))
+
+## listr2 [12.0.0-beta.29](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.28...listr2@12.0.0-beta.29) (2026-12-04)
+
+### Bug Fixes
+
+* **renderer:** trim the process output events to resize and exit ([87d3be2](https://github.com/listr2/listr2/commit/87d3be21a04def1bf7e54b381f85cde3a3c28c45))
+
+## listr2 [12.0.0-beta.28](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.27...listr2@12.0.0-beta.28) (2026-11-22)
+
+### Bug Fixes
+
+* **renderer:** draw the live region without log-update and move the input lock into ProcessInputLock ([71bf834](https://github.com/listr2/listr2/commit/71bf8341db40927a0836d08662c14875a7afcaa2))
+
+## listr2 [12.0.0-beta.27](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.26...listr2@12.0.0-beta.27) (2026-11-22)
+
+### Bug Fixes
+
+* **renderer:** turn the input lock off by default ([ae8ec2d](https://github.com/listr2/listr2/commit/ae8ec2d87e6a4a97e69a8ceab2f1f6dc8dc83939))
+
+## listr2 [12.0.0-beta.26](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.25...listr2@12.0.0-beta.26) (2026-11-22)
+
+### Bug Fixes
+
+* **lib:** validate the options of the fallback renderer too ([980e799](https://github.com/listr2/listr2/commit/980e7992a52ce4e70eaa15b12ceda7a812552885))
+* **renderer:** fit the bars and wrapped rows when the list is taller than the terminal ([d3da43d](https://github.com/listr2/listr2/commit/d3da43d2224bf57f43ffce91199e9f62350f6871))
+* **renderer:** keep the input lock off for the rest of the process after a stop ([3081079](https://github.com/listr2/listr2/commit/308107956615f8ac2a190550f7a6f033c0a26217))
+
+## listr2 [12.0.0-beta.25](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.24...listr2@12.0.0-beta.25) (2026-11-22)
+
+### Bug Fixes
+
+* **lib:** end the renderer when a list fails with exitOnError [secure] ([2d36451](https://github.com/listr2/listr2/commit/2d36451862509e61768c3ce55976b71397deeac0))
+* **renderer:** lock the input without probing the foreground through /proc or ps ([a97af49](https://github.com/listr2/listr2/commit/a97af49847f58cf795f914319ab060c33ce016f7))
+
+### Code Refactoring
+
+* **renderer:** track closed tasks in the default renderer instead of reopening them ([af55ed6](https://github.com/listr2/listr2/commit/af55ed6400e4246a9c5b0357c69a0fbd653080e5))
+
+## listr2 [12.0.0-beta.24](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.23...listr2@12.0.0-beta.24) (2026-11-21)
+
+### Features
+
+* **renderer:** validate the options of every integrated renderer ([d621cf6](https://github.com/listr2/listr2/commit/d621cf6bcb7b707bd394b42b09fffada473248d6))
+
+## listr2 [12.0.0-beta.23](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.22...listr2@12.0.0-beta.23) (2026-11-18)
+
+### Bug Fixes
+
+* **renderer:** fold the waiting tasks from the bottom of the live region upwards ([3062480](https://github.com/listr2/listr2/commit/30624800cbb1c72115a056fce9dbf78323663a4e))
+
+## listr2 [12.0.0-beta.22](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.21...listr2@12.0.0-beta.22) (2026-11-16)
+
+### ⚠ BREAKING CHANGES
+
+* **renderer:** markIndentation defaults to [secure]. Set markIndentation: true to keep the bracket of the earlier 12.0.0 betas.
+
+Co-authored-by: Cenk Kılıç <cenk1cenk2cenk3@gmail.com>
+Amp-Thread-ID: https://ampcode.com/threads/T-01a1e16d-a464-712e-905e-1e0f2483a34f
+
+### Features
+
+* **renderer:** draw the bracket only when markIndentation is set ([8bee564](https://github.com/listr2/listr2/commit/8bee564eee93098d58f5c0156f92c16da4c4b55c))
+
+### Bug Fixes
+
+* **renderer:** fold the waiting tasks before the finished subtasks ([35acd01](https://github.com/listr2/listr2/commit/35acd01ed616fff266e9942b81367ed5782735bf))
+
+## listr2 [12.0.0-beta.21](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.20...listr2@12.0.0-beta.21) (2026-11-16)
+
+### ⚠ BREAKING CHANGES
+
+* **renderer:** a collapseSubtasks: [secure] group is written once it closes, with its status on the header instead of a footer, and its subtasks in list order.
+
+Co-authored-by: Cenk Kılıç <cenk1cenk2cenk3@gmail.com>
+Amp-Thread-ID: https://ampcode.com/threads/T-01a1e16d-a464-712e-905e-1e0f2483a34f
+
+### Features
+
+* **renderer:** keep collapseSubtasks: [secure] groups live until they close ([5778fd2](https://github.com/listr2/listr2/commit/5778fd23b6a33c577d61f4173b171b44c64e2c5b))
+
+## listr2 [12.0.0-beta.20](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.19...listr2@12.0.0-beta.20) (2026-11-16)
+
+### ⚠ BREAKING CHANGES
+
+* **renderer:** DefaultRenderer.format() takes the column of the line
+instead of a level of indentation; pass level * indentation. With an
+indentation other than 2, the rows inside a bracket move by one or two
+columns.
+
+Co-authored-by: Cenk Kılıç <cenk1cenk2cenk3@gmail.com>
+Amp-Thread-ID: https://ampcode.com/threads/T-01a1e16d-a464-712e-905e-1e0f2483a34f
+
+### Bug Fixes
+
+* **renderer:** draw a bracket two columns wide whatever the indentation is ([4ec6f20](https://github.com/listr2/listr2/commit/4ec6f201144924cee342df21397b0ce283c8e282))
+
+## listr2 [12.0.0-beta.19](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.18...listr2@12.0.0-beta.19) (2026-11-16)
+
+### ⚠ BREAKING CHANGES
+
+* **renderer:** a collapseSubtasks: [secure] group shows "┌ title" and a status
+footer from its first frame. Snapshot tests of the output while it runs may
+need updating.
+
+Co-authored-by: Cenk Kılıç <cenk1cenk2cenk3@gmail.com>
+Amp-Thread-ID: https://ampcode.com/threads/T-01a1e16d-a464-712e-905e-1e0f2483a34f
+
+### Bug Fixes
+
+* **renderer:** show the status of a collapseSubtasks: [secure] group on its footer from the start ([4841ac8](https://github.com/listr2/listr2/commit/4841ac8e7a2786da228c88a4404b0e98dc9b712f))
+
+## listr2 [12.0.0-beta.18](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.17...listr2@12.0.0-beta.18) (2026-11-16)
+
+### ⚠ BREAKING CHANGES
+
+* **renderer:** a group whose running subtasks do not fit on the terminal
+keeps its header on the screen and counts the rest in "… N", instead of
+showing its status and title on a footer. ProcessOutput.overflow() is
+removed.
+
+Co-authored-by: Cenk Kılıç <cenk1cenk2cenk3@gmail.com>
+Amp-Thread-ID: https://ampcode.com/threads/T-01a1e16d-a464-712e-905e-1e0f2483a34f
+
+### Bug Fixes
+
+* **renderer:** count the running tasks that do not fit instead of cutting off the header ([5315f82](https://github.com/listr2/listr2/commit/5315f82d4fa136ff0106c1bc5a627cb97cf1c288))
+
+## listr2 [12.0.0-beta.17](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.16...listr2@12.0.0-beta.17) (2026-11-16)
+
+### Bug Fixes
+
+* **renderer:** keep the title off the footer after a resize or a stop while the header is on the screen ([89b3e7d](https://github.com/listr2/listr2/commit/89b3e7ded95fa01749d5da5bbf70173a9e5510c9))
+
+## listr2 [12.0.0-beta.16](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.15...listr2@12.0.0-beta.16) (2026-11-16)
+
+### Bug Fixes
+
+* **renderer:** render the live region again on a resize ([27514fc](https://github.com/listr2/listr2/commit/27514fc46230694ebd11b6dda061cd6fb59ac9c4))
+
+## listr2 [12.0.0-beta.15](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.14...listr2@12.0.0-beta.15) (2026-11-16)
+
+### Bug Fixes
+
+* **renderer:** end the line of a prompt under the simple renderer ([f675124](https://github.com/listr2/listr2/commit/f675124da95ed6dfe099ac0eb30c8219d5ae70b5))
+
+## listr2 [12.0.0-beta.14](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.13...listr2@12.0.0-beta.14) (2026-11-16)
+
+### ⚠ BREAKING CHANGES
+
+* **renderer:** the footer of a collapseSubtasks: [secure] group shows only the
+status, as "└ ✔", while its header is still on the screen. Snapshot tests of
+the output may need updating.
+
+Co-authored-by: Cenk Kılıç <cenk1cenk2cenk3@gmail.com>
+Amp-Thread-ID: https://ampcode.com/threads/T-01a1e16d-a464-712e-905e-1e0f2483a34f
+
+### Bug Fixes
+
+* **renderer:** show the title of a group on its footer only while the header is off the screen ([8350856](https://github.com/listr2/listr2/commit/835085675ddd4281707e5ae005bbdcc4cee1348d))
+
+## listr2 [12.0.0-beta.13](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.12...listr2@12.0.0-beta.13) (2026-11-16)
+
+### ⚠ BREAKING CHANGES
+
+* **renderer:** the rows inside a bracket are indented one level more, as
+"│   ✔ Running migration 001." instead of "│ ✔ Running migration 001.".
+Snapshot tests of the output may need updating.
+
+Co-authored-by: Cenk Kılıç <cenk1cenk2cenk3@gmail.com>
+Amp-Thread-ID: https://ampcode.com/threads/T-01a1e16d-a464-712e-905e-1e0f2483a34f
+
+### Features
+
+* **renderer:** indent the rows of a bracket one level deeper than its status ([25ac90a](https://github.com/listr2/listr2/commit/25ac90a25d065fecf6fc1488ea94324c1e2fd0bc))
+
+## listr2 [12.0.0-beta.12](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.11...listr2@12.0.0-beta.12) (2026-11-16)
+
+### ⚠ BREAKING CHANGES
+
+* **renderer:** a bracket that shows its status on its header closes on its
+last line instead of a footer row. The footer of a collapseSubtasks: [secure]
+group shows its title after the status, as "└ ✔ Running migrations".
+Snapshot tests of the output may need updating.
+
+Co-authored-by: Cenk Kılıç <cenk1cenk2cenk3@gmail.com>
+Amp-Thread-ID: https://ampcode.com/threads/T-01a1e16d-a464-712e-905e-1e0f2483a34f
+
+### Features
+
+* **renderer:** close a bracket on its last line and name the group on its footer ([2188fcf](https://github.com/listr2/listr2/commit/2188fcf1fabd6a2f821b13596d0266c65c53b4d7))
+
+## listr2 [12.0.0-beta.11](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.10...listr2@12.0.0-beta.11) (2026-11-16)
+
+### ⚠ BREAKING CHANGES
+
+* **renderer:** a bracket whose header is not persisted yet shows the
+status icon, the retry count and the timer on its header, as
+"┌ ✔ title", and closes with a bare "└". Only a collapseSubtasks: [secure]
+group whose header was persisted keeps them on its footer. Snapshot tests
+of the output may need updating.
+
+Co-authored-by: Cenk Kılıç <cenk1cenk2cenk3@gmail.com>
+Amp-Thread-ID: https://ampcode.com/threads/T-01a1e16d-a464-712e-905e-1e0f2483a34f
+
+### Features
+
+* **renderer:** show the status of a bracket on the line that can still change ([fe80863](https://github.com/listr2/listr2/commit/fe808634b6ae7377b4fcc02e289a346e14ac6ad0))
+
+## listr2 [12.0.0-beta.10](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.9...listr2@12.0.0-beta.10) (2026-11-16)
+
+### ⚠ BREAKING CHANGES
+
+* **process-output:** the leaveEmptyLine option of ProcessOutput is removed,
+and the output still captured on release is written without an empty
+line before it. ProcessOutputStream.take() is removed,
+ProcessOutputStream.hijack() takes a callback that receives each write
+as text, and ProcessOutputStream.release() returns nothing.
+ProcessOutputBuffer no longer takes the stream option, and its entries
+no longer carry a stream.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a1e16d-a464-712e-905e-1e0f2483a34f
+Co-authored-by: Cenk Kılıç <cenk1cenk2cenk3@gmail.com>
+
+### Features
+
+* **process-output:** stop buffering captured output for the release ([60b689e](https://github.com/listr2/listr2/commit/60b689e79dc3214324cb95ac94e364459fb1a39f))
+
+## listr2 [12.0.0-beta.9](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.8...listr2@12.0.0-beta.9) (2026-11-16)
+
+### ⚠ BREAKING CHANGES
+
+* **renderer:** the footer of a running bracketed group in the default
+renderer shows only its icon, `└ ❯` instead of `└ ❯ <title>`, unless the
+title changed after the header was persisted or the header no longer
+fits on the screen. A line with only an icon, such as `└ ✔`, ends on a
+space.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a1e16d-a464-712e-905e-1e0f2483a34f
+Co-authored-by: Cenk Kılıç <cenk1cenk2cenk3@gmail.com>
+
+### Features
+
+* **renderer:** show only the icon on the footer of a running group ([242a618](https://github.com/listr2/listr2/commit/242a6187426f1b73c554a02d2fe5c09c980dbf42))
+
+## listr2 [12.0.0-beta.8](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.7...listr2@12.0.0-beta.8) (2026-11-15)
+
+### ⚠ BREAKING CHANGES
+
+* **renderer:** the summary lines of the default renderer show only the icon
+and the count, `↑ 20` instead of `↑ 20 completed` and `… 27` instead of
+`… 27 waiting`, and the ASCII fallback for SUMMARY_WAITING is `+` instead of
+`:`.
+
+Co-authored-by: Cenk Kılıç <cenk1cenk2cenk3@gmail.com>
+Amp-Thread-ID: https://ampcode.com/threads/T-01a1d9bb-c4f0-74ab-a083-497dfc14f242
+
+### Features
+
+* **renderer:** show only the icon and the count on the summary lines ([f33dee6](https://github.com/listr2/listr2/commit/f33dee62f58f6601736146d476f877874a01837c))
+
+## listr2 [12.0.0-beta.7](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.6...listr2@12.0.0-beta.7) (2026-11-15)
+
+### Bug Fixes
+
+* **renderer:** write each frame as one synchronized update ([9883021](https://github.com/listr2/listr2/commit/9883021001d3f4177b3b604e7d7a083281d64e98))
+
+## listr2 [12.0.0-beta.6](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.5...listr2@12.0.0-beta.6) (2026-11-15)
+
+### ⚠ BREAKING CHANGES
+
+* **lib:** creating a list or a task now throws a RangeError for
+concurrent set to 0, a negative number or NaN, for retry or retry.tries set
+to a fraction greater than 0, and for the default renderer options
+indentation (negative or NaN), formatOutput (neither truncate nor wrap),
+outputBar and bottomBar (negative or NaN).
+
+### Bug Fixes
+
+* **lib:** throw on option values that hang or render nothing ([0c21bf9](https://github.com/listr2/listr2/commit/0c21bf963c3bd09bfd512efef1bb56b423af9180)), closes [listr2/listr2#796](https://github.com/listr2/listr2/issues/796)
+
+## listr2 [12.0.0-beta.5](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.4...listr2@12.0.0-beta.5) (2026-11-15)
+
+### Bug Fixes
+
+* **process-output:** give up the input lock when stty fails on resume ([020880f](https://github.com/listr2/listr2/commit/020880f10356e0b5e109129c04efb4658c3c49e5))
+* **renderer:** close a failed subtask group on the failed icon ([be8ea04](https://github.com/listr2/listr2/commit/be8ea04ba42c7cbe659c12fda6ddfb51a63b2480))
+
+### Performance Improvements
+
+* **process-output:** check the terminal once per frame and remember a missing /proc ([a0c39b9](https://github.com/listr2/listr2/commit/a0c39b943876e3ef293e38be77e9e5422f3f3594))
+
+### Code Refactoring
+
+* **renderer:** tidy the default renderer and the process output ([e0aea44](https://github.com/listr2/listr2/commit/e0aea443a42cf4c398da37f68a59754d02722d55))
+
+## listr2 [12.0.0-beta.4](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.3...listr2@12.0.0-beta.4) (2026-11-15)
+
+### ⚠ BREAKING CHANGES
+
+* **renderer:** the closing line of an expanded subtask group of the
+default renderer reads `└ ✔` instead of `└ ✔ <title>`, with the timer
+only when the `timer` option is on, and the title only when it changed
+after the header was persisted.
+
+### Features
+
+* **renderer:** show only the status on the closing line of a subtask group ([434fa4b](https://github.com/listr2/listr2/commit/434fa4bf14b1694ae75437c8718fe81ed6ad44b1))
+
+## listr2 [12.0.0-beta.3](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.2...listr2@12.0.0-beta.3) (2026-11-15)
+
+### ⚠ BREAKING CHANGES
+
+* **renderer:** expanded subtask groups of the default renderer are
+drawn with a `┌` header and a `└` footer in place of the parent's title
+line, and a `collapseSubtasks: false` parent's final line is the footer
+of its group. The overflow summaries read `↑ N completed` and
+`… N waiting` instead of `✔ N completed` and `◼ N waiting`. Set
+`markIndentation: false` to drop the bracket.
+
+### Features
+
+* **renderer:** draw non-collapsing subtask groups as a bracket ([4b9a151](https://github.com/listr2/listr2/commit/4b9a151299cdba4b8d61624235f592a8418b5503))
+
+## listr2 [12.0.0-beta.2](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.1...listr2@12.0.0-beta.2) (2026-11-15)
+
+### ⚠ BREAKING CHANGES
+
+* **renderer:** expanded subtasks of the default renderer are prefixed
+with a dimmed `│` (`|` without unicode) in place of the first space of
+their indentation. Set `markIndentation: false` to keep the previous
+layout.
+
+### Features
+
+* **renderer:** mark every expanded subtask group with a connector ([3a8697d](https://github.com/listr2/listr2/commit/3a8697d476f1a9f78dd45e4b8bc44690dc4da3de))
+
+## listr2 [12.0.0-beta.1](https://github.com/listr2/listr2/compare/listr2@11.4.1...listr2@12.0.0-beta.1) (2026-11-15)
+
+### ⚠ BREAKING CHANGES
+
+* listr2 and its companion packages require Node.js
+^22.23.5, ^24.22.3 or >=26.13.1.
+
+* **renderer:** the default renderer turns off the echo of the terminal
+while it runs, so keystrokes typed during the run are not shown and reach
+the shell after it. Set `rendererOptions.lockInput` to `false` to keep
+the echo on.
+
+* **renderer:** the default renderer persists finished tasks while it
+runs. Concurrent lists show their tasks in the order they finish, a
+parent with `collapseSubtasks: false` prints its final title line after
+its subtasks, and output captured from stdout and stderr is written above
+the task list as it arrives instead of after it. `DefaultRenderer.create()`,
+which rendered the whole task list into a string and was no longer used
+by the renderer, is removed.
+
+### Features
+
+* **renderer:** freeze finished tasks into the scrollback ([1f7b9b8](https://github.com/listr2/listr2/commit/1f7b9b868071a7c96943bd8a5cca829f25a69913))
+* **renderer:** turn off the keyboard echo while the default renderer runs ([eca5550](https://github.com/listr2/listr2/commit/eca55506d5ba997d2c31f1b60612b8400495dbb9))
+
+### Bug Fixes
+
+* **lib:** mark tasks as closed when they finish ([e0887e4](https://github.com/listr2/listr2/commit/e0887e4aaea760716dafc078a6ebc2f5fcffb2cc))
+
+### Miscellaneous Chores
+
+* require patched Node.js 22, 24 or 26 ([7d71530](https://github.com/listr2/listr2/commit/7d71530c3972e7d058ab726c73ec196ba5eba93c))
+
+### Code Refactoring
+
+* use subpath imports for internal aliases ([fc2a37b](https://github.com/listr2/listr2/commit/fc2a37b41aabbcb32b130ad960783f816e16a4ab))
+
 ## listr2 [11.4.1](https://github.com/listr2/listr2/compare/listr2@11.4.0...listr2@11.4.1) (2026-11-08)
 
 ### Bug Fixes
@@ -92,7 +574,7 @@
 ### BREAKING CHANGES
 
 * **lib:** Listr.errors is now `ListrError[] | null`. With the
-default `collectErrors: [secure]` it is `null` instead of an empty array;
+default `collectErrors: false` it is `null` instead of an empty array;
 guard reads with `listr.errors?.length` or an explicit null check.
 
 refs K-715
@@ -149,7 +631,7 @@ export and the rfdc dependency are removed.
 ### BREAKING CHANGES
 
 * **lib:** Listr.errors is now `ListrError[] | null`. With the
-default `collectErrors: [secure]` it is `null` instead of an empty array;
+default `collectErrors: false` it is `null` instead of an empty array;
 guard reads with `listr.errors?.length` or an explicit null check.
 
 refs K-715
@@ -1506,7 +1988,7 @@ This is a big change that might make the user checkout the new README.
 
 ### Bug Fixes
 
-- **default-renderer:** added some fixes to swallowing error output in collapseErrors: [secure] mode and showErrorMessage ([b0c2bb7](https://github.com/cenk1cenk2/listr2/commit/b0c2bb7d11cd3b3e9cdffdaa4a6a2dfab725a0c7))
+- **default-renderer:** added some fixes to swallowing error output in collapseErrors: false mode and showErrorMessage ([b0c2bb7](https://github.com/cenk1cenk2/listr2/commit/b0c2bb7d11cd3b3e9cdffdaa4a6a2dfab725a0c7))
 
 ## [3.0.0](https://github.com/cenk1cenk2/listr2/compare/v2.6.2...v3.0.0) (2020-09-04)
 
@@ -1909,7 +2391,7 @@ Overall there are no breaking changes introduced to the code directly but it mig
       persistentOutput: true
     }
   ], {
-    concurrent: [secure],
+    concurrent: false,
     collapse: true
   ```
   - After <v1.3.12:
@@ -1922,8 +2404,8 @@ Overall there are no breaking changes introduced to the code directly but it mig
       }
     ],
     {
-      concurrent: [secure],
-      rendererOptions: { collapse: [secure] }
+      concurrent: false,
+      rendererOptions: { collapse: false }
       // global renderer options moved to their own key
     }
   )

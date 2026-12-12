@@ -1,6 +1,6 @@
 {
   "name": "listr2",
-  "version": "11.4.1",
+  "version": "12.0.0-beta.41",
   "description": "Terminal task list reborn! Create beautiful CLI interfaces via easy and logical to implement task lists that feel alive and interactive.",
   "license": "MIT",
   "repository": "https://github.com/listr2/listr2",
@@ -30,7 +30,7 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=22.13.0"
+    "node": "^22.24.0 || ^24.24.0 || >=26.15.0"
   },
   "scripts": {
     "build": "tsdown",
@@ -38,9 +38,9 @@
     "format": "prettier --log-level warn --write src/ tests/ && pnpm run lint --fix",
     "lint": "eslint src/ tests/",
     "typecheck": "tsc --noEmit -p tests/tsconfig.json",
-    "test": "NODE_OPTIONS='--no-warnings --experimental-vm-modules' jest --config tests/jest.config.ts",
+    "test": "vitest run --config tests/vitest.config.ts",
     "test:cov": "pnpm run test --coverage",
-    "test:dev": "NODE_OPTIONS='--no-warnings --experimental-vm-modules --inspect=0.0.0.0:9229' pnpm run test --verbose --watchAll"
+    "test:dev": "vitest --config tests/vitest.config.ts --inspect=0.0.0.0:9229 --no-file-parallelism --reporter verbose"
   },
   "keywords": [
     "listr",
@@ -61,13 +61,24 @@
     "wait",
     "idle"
   ],
+  "imports": {
+    "#constants": "./src/constants/index.ts",
+    "#interfaces": "./src/interfaces/index.ts",
+    "#lib": "./src/lib/index.ts",
+    "#presets": "./src/presets/index.ts",
+    "#renderer": "./src/renderer/index.ts",
+    "#root": "./src/index.ts",
+    "#tests/utils": "./tests/utils/index.ts",
+    "#utils": "./src/utils/index.ts"
+  },
   "dependencies": {
     "cli-truncate": "^6.2.0",
-    "log-update": "^8.0.0",
+    "signal-exit": "^4.1.0",
     "wrap-ansi": "^10.0.2"
   },
   "devDependencies": {
     "@types/zen-observable": "^0.8.7",
+    "@xterm/headless": "^6.0.0",
     "rxjs": "^7.8.2",
     "zen-observable": "^0.10.0"
   }

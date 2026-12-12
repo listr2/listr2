@@ -1,6 +1,6 @@
-import { Listr } from '@root'
-import type { MockProcessOutput } from '@tests/utils'
-import { mockProcessOutput, unmockProcessOutput } from '@tests/utils'
+import { Listr } from '#root'
+import type { MockProcessOutput } from '#tests/utils'
+import { mockProcessOutput, unmockProcessOutput } from '#tests/utils'
 
 describe('fallback renderer', () => {
   const output: MockProcessOutput = {} as MockProcessOutput
@@ -11,7 +11,6 @@ describe('fallback renderer', () => {
 
   afterEach(async() => {
     unmockProcessOutput(output)
-    jest.clearAllMocks()
   })
 
   it('should fallback renderer with function', async() => {

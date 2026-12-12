@@ -1,6 +1,6 @@
 import { setMaxListeners } from 'node:events'
 
-import { ListrRendererSelection, ListrEnvironmentVariables, ListrTaskState } from '@constants'
+import { ListrRendererSelection, ListrEnvironmentVariables, ListrTaskState } from '#constants'
 import type {
   ListrBaseClassOptions,
   ListrContext,
@@ -14,9 +14,9 @@ import type {
   ListrRendererValue,
   ListrSecondaryRendererValue,
   ListrTask
-} from '@interfaces'
-import { ListrEventManager, Task, TaskWrapper } from '@lib'
-import { Concurrency, getRenderer } from '@utils'
+} from '#interfaces'
+import { ListrEventManager, Task, TaskWrapper } from '#lib'
+import { Concurrency, getRenderer, validate } from '#utils'
 
 /**
  * Create a new task list with Listr.
@@ -74,6 +74,10 @@ export class Listr<
       this.options.concurrent = 1
     }
 
+    validate({
+      name: 'concurrent', value: this.options.concurrent, valid: this.options.concurrent > 0, expected: 'must be true, false or a number greater than 0'
+    })
+
     this.concurrency = new Concurrency({ concurrency: this.options.concurrent as number })
 
     // Update currentPath
@@ -125,13 +129,14 @@ export class Listr<
     this.rendererClass = renderer.renderer
     this.rendererClassOptions = renderer.options as ListrGetRendererOptions<ListrGetRendererClassFromValue<Renderer> | ListrGetRendererClassFromValue<FallbackRenderer>>
     this.rendererSelection = renderer.selection
+    this.rendererClass.validate?.(this.rendererClassOptions ?? {})
 
     // parse and add tasks
     /* istanbul ignore next */
     this.add(task ?? [])
 
     // Register a persistent SIGINT listener on the root only. It stays until removeSignalHandler(), so it survives the
-    // SIGINT re-raise that signal-exit (pulled in by log-update's cursor handling) fires, giving the async rollbacks
+    // SIGINT re-raise that signal-exit (pulled in by the cursor handling of the process output) fires, giving the async rollbacks
     // time to settle before run() exits — a `once` listener would be gone by the re-raise and the process would die.
     /* istanbul ignore if */
     if (this.options.registerSignalListeners && this.isRoot()) {
@@ -197,10 +202,10 @@ export class Listr<
     if (this.signal.aborted) {
       await Promise.allSettled(this.startedTasks)
 
-      if (this.isRoot()) {
-        // cancel anything left unstarted or in progress so the renderer marks the whole tree as interrupted
-        this.cancelUnfinishedTasks()
+      // a sub-list cancels its own tasks before propagating, so its parent only closes once they are final
+      this.cancelUnfinishedTasks()
 
+      if (this.isRoot()) {
         this.renderer.end()
 
         this.removeSignalHandler()
@@ -215,19 +220,13 @@ export class Listr<
       throw error ?? new Error('Interrupted.')
     }
 
+    this.renderer.end(error)
+
+    this.removeSignalHandler()
+
     // Do not exit when explicitly set to `false`
     if (failed && this.options.exitOnError !== false) {
-      this.renderer.end(error)
-
-      this.removeSignalHandler()
-
       throw error
-    }
-
-    if (!failed) {
-      this.renderer.end()
-
-      this.removeSignalHandler()
     }
 
     return this.ctx
@@ -256,6 +255,8 @@ export class Listr<
       } else if (this.rendererSelection === ListrRendererSelection.SECONDARY) {
         rendererTaskOptions = task.fallbackRendererOptions
       }
+
+      this.rendererClass.validate?.(rendererTaskOptions ?? {})
 
       return new Task<Ctx, ListrGetRendererClassFromValue<Renderer>, ListrGetRendererClassFromValue<FallbackRenderer>>(
         this as Listr<Ctx, any, any>,

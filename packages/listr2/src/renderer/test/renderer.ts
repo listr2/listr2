@@ -1,8 +1,8 @@
 import type { ListrTestRendererOptions, ListrTestRendererTask, ListrTestRendererTaskOptions } from './renderer.interface'
 import { TestRendererSerializer } from './serializer'
-import { ListrTaskEventType, ListrTaskState } from '@constants'
-import type { ListrRenderer, ListrTaskMessage } from '@interfaces'
-import { ListrLogger } from '@utils'
+import { ListrTaskEventType, ListrTaskState } from '#constants'
+import type { ListrRenderer, ListrTaskMessage } from '#interfaces'
+import { ListrLogger, validateLoggerOptions, validate } from '#utils'
 
 export class TestRenderer implements ListrRenderer {
   public static nonTTY = true
@@ -10,6 +10,7 @@ export class TestRenderer implements ListrRenderer {
     subtasks: true,
     state: Object.values(ListrTaskState),
     output: true,
+    progress: true,
     prompt: true,
     title: true,
     messages: ['skip', 'error', 'retry', 'rollback', 'paused'],
@@ -51,6 +52,24 @@ export class TestRenderer implements ListrRenderer {
     this.serializer = new TestRendererSerializer(this.options)
   }
 
+  public static validate(options: ListrTestRendererOptions = {}): void {
+    validateLoggerOptions(options)
+
+    for (const name of ['state', 'messages', 'messagesToStderr'] as const) {
+      if (options[name] !== undefined) {
+        validate({
+          name, value: options[name], valid: Array.isArray(options[name]), expected: 'must be a list'
+        })
+      }
+    }
+
+    if (options.task !== undefined) {
+      validate({
+        name: 'task', value: options.task, valid: options.task === false || Array.isArray(options.task), expected: 'must be false or a list'
+      })
+    }
+  }
+
   public render(): void {
     this.renderer(this.tasks)
   }
@@ -75,6 +94,12 @@ export class TestRenderer implements ListrRenderer {
       if (this.options.output) {
         task.on(ListrTaskEventType.OUTPUT, (data) => {
           this.logger.toStdout(this.serializer.serialize(ListrTaskEventType.OUTPUT, data, task))
+        })
+      }
+
+      if (this.options.progress) {
+        task.on(ListrTaskEventType.PROGRESS, (progress) => {
+          this.logger.toStdout(this.serializer.serialize(ListrTaskEventType.PROGRESS, progress, task))
         })
       }
 

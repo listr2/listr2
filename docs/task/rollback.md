@@ -39,6 +39,18 @@ Besides task failures, `rollback` also runs when a run is interrupted with `Ctrl
 
 When rollback is activated the default renderer will change the spinner color to bright red, if the rollback successfully concludes then it will be a redback arrow, else it would be like a normal error where it will show the error from the rollback action itself.
 
+![Subtask actively rolling back](../../examples/screenshots/rollback-running.png)
+
+_A failed subtask running its rollback handler with a bright red spinner._
+
+![Subtask completed rollback](../../examples/screenshots/rollback.png)
+
+_After rollback completes (`←`), while the parent task fails (`❯`)._
+
 ### _SimpleRenderer_ & _VerboseRenderer_
 
 The non-TTY renderers cannot recolor a spinner, so they log a `ROLLBACK` entry carrying the rollback message instead.
+
+![Rollback output in SimpleRenderer](../../examples/screenshots/rollback-simple.png)
+
+_The same rollback sequence in SimpleRenderer._

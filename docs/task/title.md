@@ -22,6 +22,10 @@ This allows the user to change the title depending on the progress made througho
 
 <<< @../../examples/docs/task/title/task-title.ts{5,9,13}
 
+![Task updating its title dynamically](../../examples/screenshots/title.png)
+
+_The first task updates its title to `Compiled 3 packages.` while running; the second shows elapsed time via the `timer` option._
+
 ## Tasks without a Title
 
 The title of a _Task_ is an optional property.
@@ -47,9 +51,3 @@ task.output = null
 ```
 
 This emits a dedicated `TITLE_RESET` task event instead of a `TITLE` event, so the `TITLE` event always carries a string. Combined with resetting the output, this hides a _Task_ from view without changing the renderer options for the rest of the tasks.
-
-::: warning
-
-Prior to this, `task.title = undefined` used to render the literal string `"undefined"`.
-
-:::

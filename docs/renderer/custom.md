@@ -65,7 +65,7 @@ These `events` can be the third optional variable of a given renderer while usin
 ```typescript
 export class MyAmazingRenderer implements ListrRenderer {
   constructor(
-    private readonly tasks: ListrDefaultRendererTasks,
+    private readonly tasks: ListrDefaultRendererTask[],
     private readonly options: ListrDefaultRendererOptions,
     private readonly events: ListrEventManager
   ) {}
@@ -78,6 +78,22 @@ These events can be later listened to trigger an update.
 this.events.on(ListrEventType.SHOULD_REFRESH_RENDER, () => {
   this.update()
 })
+```
+
+## Validating the Options
+
+<Version version="v12.0.0" />
+
+You can add a static `validate(options)` method to your custom renderer to catch invalid configuration early. When your renderer is selected, _Listr_ calls `validate` with the list's `rendererOptions` and each task's `rendererOptions` before rendering starts. Throw a `ListrValidationError` (as the built-in renderers do) to reject unsupported values.
+
+```typescript
+class MyRenderer implements ListrRenderer {
+  public static validate(options: MyRendererOptions = {}): void {
+    if (options.width !== undefined && !(options.width > 0)) {
+      throw new ListrValidationError(`The width option must be greater than 0, but it is ${options.width}.`)
+    }
+  }
+}
 ```
 
 ## Using a Custom Renderer

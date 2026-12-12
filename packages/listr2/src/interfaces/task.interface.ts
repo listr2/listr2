@@ -2,9 +2,9 @@ import type { ObservableLike, ReadableLike } from './data.interface'
 import type { ListrContext } from './listr.interface'
 import type { ListrPrimaryRendererTaskOptions, ListrRendererFactory, ListrRendererValue, ListrSecondaryRendererTaskOptions } from './renderer.interface'
 import type { ListrTaskFailure } from './task-failure.interface'
-import type { Task, TaskWrapper } from '@lib'
-import type { Listr } from '@root'
-import type { ListrPromptAdapter } from '@utils'
+import type { Task, TaskWrapper } from '#lib'
+import type { Listr } from '#root'
+import type { ListrPromptAdapter } from '#utils'
 
 /**
  * Defines the task, conditions and options to run a specific task in the Listr.
@@ -53,6 +53,7 @@ export interface ListrTask<Ctx = ListrContext, Renderer extends ListrRendererFac
    * Retries a task with the given amounts whenever a task fails.
    *
    * - Returning `task.fail(error)` from the task fails it immediately without using the remaining retries.
+   * - Creating the task throws a `ListrValidationError` when the number of retries is a fraction greater than 0. `0`, a negative number or `NaN` does not retry.
    *
    * @see {@link https://listr2.kilic.dev/task/retry.html}
    */
@@ -104,7 +105,7 @@ export interface ListrTaskRetry {
  * @see {@link https://listr2.kilic.dev/task/retry.html}
  */
 export interface ListrTaskRetryOptions<Ctx = ListrContext> {
-  /** Amount of retries after the first failed attempt. */
+  /** Amount of retries after the first failed attempt, a whole number. */
   tries: number
   /**
    * Milliseconds to wait before each retry, or a callback that returns it.

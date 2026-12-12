@@ -1,13 +1,13 @@
 import type { Writable } from 'stream'
 
-import type { ListrErrorTypes } from '@constants'
-import { ListrTaskEventType, ListrTaskState } from '@constants'
-import type { ListrRendererFactory, ListrSubClassOptions, ListrTask } from '@interfaces'
-import { ListrError, ListrTaskFailure } from '@interfaces'
-import type { Task } from '@lib'
-import { Listr } from '@root'
-import type { ListrPromptAdapter } from '@utils'
-import { createWritable, splat } from '@utils'
+import type { ListrErrorTypes } from '#constants'
+import { ListrTaskEventType, ListrTaskState } from '#constants'
+import type { ListrRendererFactory, ListrSubClassOptions, ListrTask } from '#interfaces'
+import { ListrError, ListrTaskFailure } from '#interfaces'
+import type { Task } from '#lib'
+import { Listr } from '#root'
+import type { ListrProgressBarOptions, ListrPromptAdapter } from '#utils'
+import { ListrProgressBar, createWritable, splat } from '#utils'
 
 /**
  * The original Task that is defined by the user is wrapped with the TaskWrapper to provide additional functionality.
@@ -172,6 +172,20 @@ export class TaskWrapper<Ctx, Renderer extends ListrRendererFactory, FallbackRen
     }
 
     return new adapter(this.task, this)
+  }
+
+  /**
+   * Add a progress bar to the task, which the task fills when it completes. A task can have more than one.
+   *
+   * @see {@link https://listr2.kilic.dev/task/progress.html}
+   */
+  public progress(options?: ListrProgressBarOptions): ListrProgressBar {
+    const bar = new ListrProgressBar(this.task, options)
+
+    this.task.progressBars.push(bar)
+    bar.update(0)
+
+    return bar
   }
 
   /* istanbul ignore next */

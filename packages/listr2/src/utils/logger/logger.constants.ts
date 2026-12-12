@@ -1,5 +1,5 @@
 import type { ListrLoggerStyleMap } from './logger.interface'
-import { color, figures } from '@utils'
+import { color, figures } from '#utils'
 
 /** Default ListrLogLevels for the logger */
 export enum ListrLogLevels {
@@ -13,7 +13,8 @@ export enum ListrLogLevels {
   RETRY = 'RETRY',
   PROMPT = 'PROMPT',
   PAUSED = 'PAUSED',
-  CANCELLED = 'CANCELLED'
+  CANCELLED = 'CANCELLED',
+  PROGRESS = 'PROGRESS'
 }
 
 export const LISTR_LOGGER_STYLE: ListrLoggerStyleMap<ListrLogLevels> = {
@@ -27,7 +28,8 @@ export const LISTR_LOGGER_STYLE: ListrLoggerStyleMap<ListrLogLevels> = {
     [ListrLogLevels.RETRY]: figures.warning,
     [ListrLogLevels.ROLLBACK]: figures.arrowLeft,
     [ListrLogLevels.PAUSED]: figures.squareSmallFilled,
-    [ListrLogLevels.CANCELLED]: figures.circleSlash
+    [ListrLogLevels.CANCELLED]: figures.circleSlash,
+    [ListrLogLevels.PROGRESS]: figures.lineHorizontalBold
   },
   color: {
     [ListrLogLevels.STARTED]: color.yellow,
@@ -37,7 +39,8 @@ export const LISTR_LOGGER_STYLE: ListrLoggerStyleMap<ListrLogLevels> = {
     [ListrLogLevels.RETRY]: color.yellowBright,
     [ListrLogLevels.ROLLBACK]: color.redBright,
     [ListrLogLevels.PAUSED]: color.yellowBright,
-    [ListrLogLevels.CANCELLED]: color.red
+    [ListrLogLevels.CANCELLED]: color.red,
+    [ListrLogLevels.PROGRESS]: color.cyan
   }
 }
 

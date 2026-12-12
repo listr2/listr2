@@ -13,7 +13,9 @@ _VerboseRenderer_ was the default `non-TTY` renderer prior to <Version version="
 
 <!-- more -->
 
-![demo](../../examples/renderer-verbose.gif)
+![VerboseRenderer demo](../../examples/renderer-verbose.gif)
+
+_VerboseRenderer output with `timer`, `timestamp`, and `logTitleChange` enabled._
 
 ## Renderer Options
 

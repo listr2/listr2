@@ -26,11 +26,11 @@ Commits are usually scoped to the changes being done, so even though it is a hug
 
 `listr2` employs automated updates to all dependencies utilizing [renovate](https://github.com/renovatebot/renovate).
 
-After migrating `ts-node`, `jest`, `ts-jest` to `esm` as well in the repository itself, there is nothing holding us back to use the latest versions of the dependencies.
+The repository itself runs on `esm`, with Vitest for the tests and `tsx` for the examples, so nothing holds us back from using the latest versions of the dependencies.
 
 - A new version will be published whenever a production dependency is updated.
 - Major dependencies require accepting the pull requests manually.
-- Every CI rule that this repository employs will run before updating any dependency. So if something fails the tests, it will not be merged in. Till now it has never been an instance where garbage/unworking code has been published with this methodology, so it is not much of a worry.
+- Every CI rule that this repository employs runs before a dependency update is merged, so an update that fails the tests is not merged.
 - This is running on my Gitlab instance, so you can not directly see the changes/requests in Github. It can only be inspected further through the public pipelines or changelog after the fact.
 
 ## Hooks

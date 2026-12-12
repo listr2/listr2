@@ -71,7 +71,15 @@ export class ListrEnquirerPromptAdapter extends ListrPromptAdapter {
     let response: Record<PropertyKey, any>
 
     try {
-      response = (await enquirer.once('prompt', (prompt: EnquirerPromptInstance) => (this.prompt = prompt)).prompt(options as any)) as Record<PropertyKey, any>
+      response = (await enquirer
+        .once('prompt', (prompt: EnquirerPromptInstance) => (this.prompt = prompt))
+        .prompt(options as any)
+        .finally(() => {
+          // enquirer ends the answer with as many line breaks as it takes rows, and the stream of a task reports an infinite width
+          if (!settings?.stdout) {
+            this.wrapper.stdout(ListrTaskEventType.PROMPT).write('\n')
+          }
+        })) as Record<PropertyKey, any>
     } catch(e: any) {
       this.reportFailed()
 

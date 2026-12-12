@@ -39,7 +39,7 @@ You can find the related examples [here](https://github.com/listr2/listr2/tree/m
 
 ::: details
 
-<!-- @include: ../api/listr2/interfaces/ListrDefaultRendererOptions.md{124,148} -->
+<!-- @include: ../api/listr2/interfaces/ListrDefaultRendererOptions.md{151,182} -->
 
 :::
 

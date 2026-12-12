@@ -58,12 +58,6 @@ task.output = null
 
 For _DefaultRenderer_ this empties the output bar and the bottom bar for that _Task_, so a following `{ persistentOutput: true }` finalize keeps nothing. The append-only loggers, _SimpleRenderer_, _VerboseRenderer_, and _TestRenderer_, ignore it since their history can not be cleared.
 
-::: warning
-
-Prior to this, `task.output = null` used to render the literal string `"null"`.
-
-:::
-
 ## Render a WritableStream Directly
 
 <Version version="v2.1.0" /><GithubIssue :issue="31" />
@@ -81,6 +75,10 @@ Task output can be piped to the `task.stdout()` directly since it is a `Writable
 <<< @../../examples/docs/task/output/pass-stdout.ts
 
 :::
+
+![Command output piped into the output bar](../../examples/screenshots/command.png)
+
+_Child process output piped into `task.stdout()` with `outputBar: Infinity`._
 
 Whenever more control over the stream is required, temporary `WritableStream` can be created through helper function `createWritable` via passing it a callback to dictate the behavior of the `write` call.
 
@@ -111,6 +109,10 @@ Item count that is desired to be showed in the output bar can be set through the
 
 :::
 
+![Task showing three lines in the output bar](../../examples/screenshots/output-bar.png)
+
+_A running task showing its latest three output lines inline (`outputBar: 3`)._
+
 #### Use the Bottom Bar
 
 For _DefaultRenderer_, data can be outputted to a bar below all the render area, this is useful for fast moving logs. If the task has no title, last line of output will be rendered in the bottom bar by default.
@@ -130,6 +132,10 @@ Item count that is desired to be showed in the bottom bar can be set through the
 
 :::
 
+![Output bar and bottom bar animation](../../examples/screenshots/output.gif)
+
+_Inline `outputBar: 3` on the first task, followed by `bottomBar: 3` on the second._
+
 #### Persistent Output
 
 To keep the output after the task has been completed while using the default renderer, you can set `{ persistentOutput: true }` in the _Task_ or _Listr_ renderer options.
@@ -140,6 +146,14 @@ To keep the output after the task has been completed while using the default ren
 
 :::
 
+![Persisted task output remaining after completion](../../examples/screenshots/output.png)
+
+_With `persistentOutput: true`, the second task's output remains visible after the run finishes._
+
 ### _SimpleRenderer_ & _VerboseRenderer_
 
 The non-TTY renderers have no bars. Every line written to `task.output` is logged as an `OUTPUT` entry as it arrives, interleaved with the rest of the log, so the output is inherently persistent — the `outputBar`, `bottomBar` and `persistentOutput` options do not apply.
+
+![Task output logged in SimpleRenderer](../../examples/screenshots/output-simple.png)
+
+_The same two tasks rendered as append-only log entries in SimpleRenderer._

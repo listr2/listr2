@@ -69,11 +69,19 @@ Be aware that the execution will only stop after the error is thrown out. This c
 
 Default renderer has options where you can change how the errors are displayed.
 
+![Failed subtasks with exitOnError false and true](../../examples/screenshots/failure.png)
+
+_Both groups stay expanded when a subtask fails: the first continues with `exitOnError: false` (`⚠`), while the second fails along with its subtask (red `❯`)._
+
+![Comparing collapseErrors true and false](../../examples/screenshots/collapse-errors.png)
+
+_By default (`collapseErrors: true`), the error message replaces the failed task's title. Set `collapseErrors: false` to keep the title and show the error underneath._
+
 <llm-exclude>
 
 ::: details Interface
 
-<!-- @include: ../api/listr2/interfaces/ListrDefaultRendererOptions.md{203,233} -->
+<!-- @include: ../api/listr2/interfaces/ListrDefaultRendererOptions.md{236,267} -->
 
 :::
 
@@ -82,6 +90,10 @@ Default renderer has options where you can change how the errors are displayed.
 ### _SimpleRenderer_ & _VerboseRenderer_
 
 The non-TTY renderers log a `FAILED` entry carrying the error message.
+
+![Failed subtasks in SimpleRenderer](../../examples/screenshots/failure-simple.png)
+
+_The same failure behavior in SimpleRenderer._
 
 ## Collected Errors
 
@@ -95,7 +107,7 @@ Since there are options to ignore some errors on cases like `exitOnError`, or th
 
 Error collection is toggled per _Task_ through the _Listr_ options with the key `collectErrors`, which is a `boolean`. The default is `false` since this is the most-underused functionality, and it should be at least opt-in for saving some memory.
 
-Setting it to `true` will collect where the error has occurred, when it has been encountered and what the `error.message` is. The context is no longer cloned in to the `ListrError` to avoid potential memory leaks and issues with cloning non-serializable values.
+Setting it to `true` will collect where the error has occurred, when it has been encountered and what the `error.message` is. The context is not cloned into the `ListrError`, which avoids memory leaks and failures on values that can not be cloned.
 
 While collection is disabled, `Listr.errors` is `null` instead of an empty array. This way an empty array always means that collection is enabled and no errors have been encountered yet, while `null` means the errors were never collected. Guard reads with `listr.errors?.length` or an explicit `null` check.
 

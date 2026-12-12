@@ -24,6 +24,8 @@ export enum ListrTaskEventType {
   OUTPUT = 'OUTPUT',
   /** The current Task has reset its streamed output. */
   OUTPUT_RESET = 'OUTPUT_RESET',
+  /** A progress bar of the current Task has changed. */
+  PROGRESS = 'PROGRESS',
   /**
    * The current Task is now dumping a message.
    *

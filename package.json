@@ -12,7 +12,7 @@
     "url": "https://cenk.kilic.dev"
   },
   "engines": {
-    "node": ">=22.13.0",
+    "node": "^22.24.0 || ^24.24.0 || >=26.15.0",
     "pnpm": ">=10.0.0"
   },
   "workspaces": [
@@ -22,8 +22,10 @@
   ],
   "scripts": {
     "clean": "rimraf node_modules pnpm-lock.yaml packages/*/node_modules examples/node_modules docs/node_modules",
+    "predev:start": "pnpm run build",
     "dev:start": "pnpm run --parallel -r dev:start",
     "build": "pnpm run -r build",
+    "docs:dev": "pnpm run --filter @listr2/docs docs:dev",
     "docs:build": "pnpm run --filter @listr2/docs docs:build",
     "format": "pnpm run --parallel -r format",
     "lint": "pnpm run --parallel -r lint",
@@ -35,23 +37,16 @@
   "devDependencies": {
     "@cenk1cenk2/cz-cc": "^3.0.14",
     "@cenk1cenk2/eslint-config": "^3.4.9",
-    "@jest/globals": "^30.5.2",
-    "@swc/core": "^1.16.22",
     "@tsconfig/node22": "^22.0.7",
-    "@types/jest": "^30.0.0",
     "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.0",
     "eslint": "^10.16.0",
     "execa": "^10.2.1",
-    "jest": "^30.5.2",
-    "jest-junit": "^17.0.0",
-    "jest-mock-process": "^2.0.0",
     "prettier": "^3.10.1",
     "rimraf": "^6.1.4",
-    "ts-jest": "^29.4.15",
-    "ts-node": "^10.9.2",
-    "tsconfig-paths": "^4.2.0",
     "tsdown": "0.23.8",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.0"
   },
   "config": {
     "commitizen": {

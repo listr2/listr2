@@ -5,6 +5,8 @@ packages:
 
 linkWorkspacePackages: true
 
+enablePrePostScripts: true
+
 minimumReleaseAge: 1440
 
 minimumReleaseAgeExclude:
@@ -12,6 +14,5 @@ minimumReleaseAgeExclude:
 
 allowBuilds:
   '@parcel/watcher': true
-  '@swc/core': true
   esbuild: false
   unrs-resolver: true

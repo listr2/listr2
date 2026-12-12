@@ -1,6 +1,6 @@
-import { Listr } from '@root'
-import type { MockProcessOutput } from '@tests/utils'
-import { expectProcessOutputToMatchSnapshot, mockProcessOutput, unmockProcessOutput } from '@tests/utils'
+import { Listr } from '#root'
+import type { MockProcessOutput } from '#tests/utils'
+import { expectProcessOutputToMatchSnapshot, mockProcessOutput, unmockProcessOutput } from '#tests/utils'
 
 describe('default renderer: show subtasks', () => {
   const output: MockProcessOutput = {} as MockProcessOutput
@@ -13,10 +13,8 @@ describe('default renderer: show subtasks', () => {
 
   afterEach(async() => {
     unmockProcessOutput(output)
-    jest.clearAllMocks()
   })
 
-  // 8TNRrm8bI9ndz4jrhYC492luGNhtMTmZ
   it('should be able to change collapse settings', async() => {
     await new Listr(
       [
@@ -61,6 +59,6 @@ describe('default renderer: show subtasks', () => {
       }
     ).run()
 
-    expectProcessOutputToMatchSnapshot(output, '8TNRrm8bI9ndz4jrhYC492luGNhtMTmZ')
+    await expectProcessOutputToMatchSnapshot(output, 'default')
   })
 })

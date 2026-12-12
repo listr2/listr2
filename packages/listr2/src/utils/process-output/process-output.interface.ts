@@ -16,17 +16,16 @@ export interface ProcessOutputRendererOptions {
  */
 export interface ProcessOutputOptions {
   /**
-   * After the `ProcessOutput.release()` which streams should be dumped.
+   * Which captured streams are written. Writes to the other streams are dropped.
    *
    * @defaultValue `[ 'stdout', 'stderr' ]`
    */
   dump?: (keyof ProcessOutputStreamMap)[]
-  /**
-   * After the `ProcessOutput.release()` whether to leave empty line or not.
-   *
-   * @defaultValue `true`
-   */
-  leaveEmptyLine?: boolean
+}
+
+export interface ProcessOutputCapture {
+  name: keyof ProcessOutputStreamMap
+  entry: string
 }
 
 export type ProcessOutputStreamMap = Record<'stdout' | 'stderr', ProcessOutputStream>

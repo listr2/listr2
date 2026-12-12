@@ -60,7 +60,23 @@ You can access the parent task class from subtasks by passing the function signa
 
 ### _DefaultRenderer_
 
-Subtasks are rendered as an indented block under the parent task and can be collapsed once finished through the `collapseSubtasks` renderer option.
+Subtasks render as an indented block under their parent task and collapse into a single line once finished by default (`collapseSubtasks: true`). You can also enable `markIndentation: true` to draw visual brackets around expanded subtasks — see [Indentation Guides](../renderer/default.md#markindentation).
+
+![Subtasks expanding while their parent task runs](../../examples/screenshots/collapse-running.png)
+
+_Subtasks visible while the parent task is still running._
+
+![Parent task collapsed to one line once finished](../../examples/screenshots/collapse.png)
+
+_The same task collapsed into a single line once finished (`collapseSubtasks: true`)._
+
+![Nested subtasks kept expanded with collapseSubtasks false](../../examples/screenshots/nested.png)
+
+_Nested subtasks kept expanded with `collapseSubtasks: false`._
+
+![Subtask group framed with markIndentation true](../../examples/screenshots/bracket.png)
+
+_Expanded subtasks framed with an indentation bracket (`markIndentation: true`)._
 
 ### _SimpleRenderer_ & _VerboseRenderer_
 

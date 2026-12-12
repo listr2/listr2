@@ -78,11 +78,15 @@ Retrying is self-aware, and you can access the task if it is retrying via `task.
 
 ### _DefaultRenderer_
 
+![Task retrying with retry count suffix](../../examples/screenshots/retry.png)
+
+_A retrying task showing the `[RETRY:n]` suffix (enabled by default through `suffixRetries: true`)._
+
 <llm-exclude>
 
 ::: details
 
-<!-- @include: ../api/listr2/interfaces/ListrDefaultRendererOptions.md{237,264} -->
+<!-- @include: ../api/listr2/interfaces/ListrDefaultRendererOptions.md{270,298} -->
 
 :::
 
@@ -91,3 +95,7 @@ Retrying is self-aware, and you can access the task if it is retrying via `task.
 ### _SimpleRenderer_ & _VerboseRenderer_
 
 The non-TTY renderers log a `RETRY` entry with the current attempt count on each retry, rather than resetting an in-place title.
+
+![Task retrying in SimpleRenderer](../../examples/screenshots/retry-simple.png)
+
+_A task succeeding on its third attempt in SimpleRenderer._

@@ -1,8 +1,8 @@
 import type { ListrSimpleRendererCache, ListrSimpleRendererOptions, ListrSimpleRendererTask, ListrSimpleRendererTaskOptions } from './renderer.interface'
-import { ListrTaskEventType, ListrTaskState } from '@constants'
-import type { ListrRenderer } from '@interfaces'
-import { PRESET_TIMER } from '@presets'
-import { LISTR_LOGGER_STDERR_LEVELS, LISTR_LOGGER_STYLE, ListrLogLevels, ListrLogger, color } from '@utils'
+import { ListrTaskEventType, ListrTaskState } from '#constants'
+import type { ListrRenderer } from '#interfaces'
+import { PRESET_TIMER } from '#presets'
+import { LISTR_LOGGER_STDERR_LEVELS, LISTR_LOGGER_STYLE, ListrLogLevels, ListrLogger, validateLoggerOptions, color } from '#utils'
 
 export class SimpleRenderer implements ListrRenderer {
   public static nonTTY = true
@@ -46,6 +46,10 @@ export class SimpleRenderer implements ListrRenderer {
     if (this.options.timestamp) {
       this.logger.options.fields.prefix.unshift(this.options.timestamp)
     }
+  }
+
+  public static validate(options: ListrSimpleRendererOptions & ListrSimpleRendererTaskOptions = {}): void {
+    validateLoggerOptions(options)
   }
 
   public end(): void {}
@@ -92,13 +96,7 @@ export class SimpleRenderer implements ListrRenderer {
           )
         } else if (state === ListrTaskState.PROMPT) {
           this.logger.process.hijack()
-
-          task.on(ListrTaskEventType.PROMPT, (prompt) => {
-            this.logger.process.toStderr(prompt, false)
-          })
-        } else if (state === ListrTaskState.PROMPT_COMPLETED) {
-          task.off(ListrTaskEventType.PROMPT)
-
+        } else if (state === ListrTaskState.PROMPT_COMPLETED || state === ListrTaskState.PROMPT_FAILED) {
           this.logger.process.release()
         } else if (state === ListrTaskState.CANCELLED) {
           this.logger.log(ListrLogLevels.CANCELLED, task.title)
@@ -107,6 +105,20 @@ export class SimpleRenderer implements ListrRenderer {
 
       task.on(ListrTaskEventType.OUTPUT, (output) => {
         this.logger.log(ListrLogLevels.OUTPUT, output)
+      })
+
+      // the lines are appended, so a bar is logged once it is done
+      task.on(ListrTaskEventType.PROGRESS, (progress) => {
+        if (progress.done) {
+          this.logger.log(
+            ListrLogLevels.PROGRESS,
+            [progress.title ?? task.title, progress.total === undefined ? progress.current : `${progress.current}/${progress.total}`].filter((part) => part !== undefined).join(' ')
+          )
+        }
+      })
+
+      task.on(ListrTaskEventType.PROMPT, (prompt) => {
+        this.logger.process.toStderr(prompt, false)
       })
 
       task.on(ListrTaskEventType.MESSAGE, (message) => {
