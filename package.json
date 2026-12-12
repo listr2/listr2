@@ -36,7 +36,7 @@
   },
   "devDependencies": {
     "@cenk1cenk2/cz-cc": "^3.0.14",
-    "@cenk1cenk2/eslint-config": "^3.4.9",
+    "@cenk1cenk2/eslint-config": "^3.4.17",
     "@tsconfig/node22": "^22.0.7",
     "@types/node": "^26.6.11",
     "@vitest/coverage-v8": "^5.1.2",
