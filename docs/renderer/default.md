@@ -43,11 +43,19 @@ pnpm run --filter @listr2/examples start examples/renderer-default-long.example.
 
 ![Concurrent tasks persisting as they finish](../../examples/screenshots/concurrent.gif)
 
-_A concurrent list where each task persists to scrollback as soon as it finishes._
+<Caption>
+
+A concurrent list where each task persists to scrollback as soon as it finishes.
+
+</Caption>
 
 ![An expanded subtask group running from start to finish](../../examples/screenshots/group.gif)
 
-_A subtask group with `collapseSubtasks: false` staying expanded once finished._
+<Caption>
+
+A subtask group with `collapseSubtasks: false` staying expanded once finished.
+
+</Caption>
 
 Anything written to `process.stdout` or `process.stderr` while tasks run is printed above the active task list as it arrives. See _ProcessOutput_ for how output capture works.
 
@@ -62,11 +70,19 @@ Every task still prints in full once it finishes. On terminals without Unicode s
 
 ![Tall task list showing folded completed and waiting tasks](../../examples/screenshots/summary.png)
 
-_A list taller than a 12-row terminal, folding completed subtasks (`↑ N`) and waiting tasks (`… N`) while running._
+<Caption>
+
+A list taller than a 12-row terminal, folding completed subtasks (`↑ N`) and waiting tasks (`… N`) while running.
+
+</Caption>
 
 ![Tall task list running from start to end](../../examples/screenshots/summary.gif)
 
-_The same tall list running to completion and persisting every task._
+<Caption>
+
+The same tall list running to completion and persisting every task.
+
+</Caption>
 
 ### Indentation Guides {#markindentation}
 
@@ -82,17 +98,29 @@ const tasks = new Listr(myTasks, {
 
 ![Subtask group with indentation guides enabled](../../examples/screenshots/bracket.gif)
 
-_An expanded group with `markIndentation: true` from start to finish._
+<Caption>
+
+An expanded group with `markIndentation: true` from start to finish.
+
+</Caption>
 
 ![Nested subtask groups with indentation guides](../../examples/screenshots/bracket-nested.png)
 
-_Nested groups draw one bracket per level._
+<Caption>
+
+Nested groups draw one bracket per level.
+
+</Caption>
 
 Tasks without a title, or runs with `indentation: 0`, do not draw brackets. On terminals without Unicode support, `┌`, `│`, and `└` fall back to `.`, `|`, and `` ` ``. You can customize the characters and colors via `ListrDefaultRendererLogLevels.INDENTATION_GUIDE_START`, `INDENTATION_GUIDE`, and `INDENTATION_GUIDE_END`.
 
 ![Indentation guides on a terminal without Unicode](../../examples/screenshots/ascii.png)
 
-_ASCII fallback glyphs on a terminal without Unicode support._
+<Caption>
+
+ASCII fallback glyphs on a terminal without Unicode support.
+
+</Caption>
 
 ## Visual Options
 
@@ -107,7 +135,11 @@ Set `showSubtasks: false` to hide subtasks even while they are running.
 
 ![Task with showSubtasks set to false](../../examples/screenshots/show-subtasks.png)
 
-_Subtasks stay hidden while the parent task runs when `showSubtasks: false`._
+<Caption>
+
+Subtasks stay hidden while the parent task runs when `showSubtasks: false`.
+
+</Caption>
 
 ### `formatOutput`
 
@@ -115,7 +147,11 @@ Long titles and output lines wrap onto the next line by default (`'wrap'`). Set 
 
 ![Long title truncated with formatOutput set to truncate](../../examples/screenshots/truncate.png)
 
-_A line wider than the terminal clipped with `formatOutput: 'truncate'`._
+<Caption>
+
+A line wider than the terminal clipped with `formatOutput: 'truncate'`.
+
+</Caption>
 
 ### `indentation`
 
@@ -123,7 +159,11 @@ Controls how many spaces each subtask level is indented (defaults to `2`).
 
 ![Nested groups with indentation set to 4](../../examples/screenshots/indentation.png)
 
-_Nested groups rendered with `indentation: 4`._
+<Caption>
+
+Nested groups rendered with `indentation: 4`.
+
+</Caption>
 
 ### `icon` and `color`
 
@@ -131,7 +171,11 @@ Override any task state icon or color through `ListrDefaultRendererLogLevels`. S
 
 ![Subtask group with custom bracket and completion icons](../../examples/screenshots/icons.png)
 
-_Customizing `INDENTATION_GUIDE_START`, `INDENTATION_GUIDE_END`, and `COMPLETED` icons with `markIndentation: true`._
+<Caption>
+
+Customizing `INDENTATION_GUIDE_START`, `INDENTATION_GUIDE_END`, and `COMPLETED` icons with `markIndentation: true`.
+
+</Caption>
 
 ::: details Terminal Quirks & Known Limits
 

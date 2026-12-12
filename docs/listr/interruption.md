@@ -28,7 +28,11 @@ When a run is interrupted with `Ctrl+C` (`SIGINT`):
 
 ![Task run interrupted with Ctrl+C](../../examples/screenshots/interruption.png)
 
-_Interrupting `Switching the release.` triggers its rollback (`←`) while unstarted tasks are marked cancelled (`⊘`)._
+<Caption>
+
+Interrupting `Switching the release.` triggers its rollback (`←`) while unstarted tasks are marked cancelled (`⊘`).
+
+</Caption>
 
 ## The signal mechanism
 

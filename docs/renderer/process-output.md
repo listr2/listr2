@@ -26,7 +26,11 @@ When anything writes to `process.stdout` or `process.stderr` (such as `console.l
 
 ![Console output printed above the running task list](../../examples/screenshots/process-output.png)
 
-_Calls to `console.log` appear cleanly above the active task list as they arrive._
+<Caption>
+
+Calls to `console.log` appear cleanly above the active task list as they arrive.
+
+</Caption>
 
 ::: warning
 

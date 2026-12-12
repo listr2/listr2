@@ -1,4 +1,7 @@
-import { Listr, ListrLogger, ListrValidationError, ProcessOutput } from '#root'
+import { Readable } from 'node:stream'
+
+import type { ListrProgressBar } from '#root'
+import { Listr, ListrLogger, ListrValidationError, parseBytes, ProcessOutput } from '#root'
 import { VirtualTerminal } from '#tests/utils'
 
 describe('task: progress', () => {
@@ -65,6 +68,84 @@ describe('task: progress', () => {
     ).rejects.toThrow('failed')
 
     expect({ done, current }).toEqual({ done: false, current: 2 })
+  })
+
+  it.each([
+    [{}, '1500/4000'],
+    [{ unit: 'files', rate: true }, '1500/4000 files 750 files/s'],
+    [{ unit: parseBytes, rate: true }, '1.5 kB/4.0 kB 750 B/s'],
+    [{ total: undefined, rate: true }, '1500 750/s']
+  ])('should show the values of a bar with %o', async(options, counter) => {
+    let text: string
+
+    vi.spyOn(Date, 'now').mockReturnValue(0)
+
+    try {
+      await new Listr(
+        [
+          {
+            title: 'download',
+            task: (_, task): void => {
+              const bar = task.progress({ total: 4000, ...options })
+
+              vi.spyOn(Date, 'now').mockReturnValue(2000)
+              bar.update(1500)
+              text = bar.counter()
+            }
+          }
+        ],
+        { renderer: 'silent' }
+      ).run()
+    } finally {
+      vi.restoreAllMocks()
+    }
+
+    expect(text).toBe(counter)
+  })
+
+  it.each([
+    ['a response', (): Response => new Response('hello world', { headers: [['content-length', '11']] }), {
+      total: 11, current: 11, text: 'hello world'
+    }],
+    [
+      'a compressed response',
+      (): Response => new Response('hello world', { headers: [['content-length', '7'], ['content-encoding', 'gzip']] }),
+      {
+        total: undefined, current: 11, text: 'hello world'
+      }
+    ],
+    ['a web stream', (): ReadableStream => new Response('hello world').body, {
+      total: undefined, current: 11, text: 'hello world'
+    }],
+    ['a Node.js stream of objects', (): Readable => Readable.from([{ row: 1 }, { row: 2 }, 'é']), {
+      total: undefined, current: 4, text: '{"row":1}{"row":2}é'
+    }]
+  ])('should count what flows through %s', async(_, create, expected) => {
+    let bar: ListrProgressBar
+    let text: string
+
+    await new Listr(
+      [
+        {
+          title: 'download',
+          task: async(_, task): Promise<void> => {
+            bar = task.progress()
+
+            const tracked = bar.track(create() as any)
+
+            text =
+              tracked instanceof Response
+                ? await tracked.text()
+                : (await Array.fromAsync(tracked)).map((chunk) => (typeof chunk === 'string' || ArrayBuffer.isView(chunk) ? Buffer.from(chunk as any).toString() : JSON.stringify(chunk))).join('')
+          }
+        }
+      ],
+      { renderer: 'silent' }
+    ).run()
+
+    expect({
+      total: bar.total, current: bar.current, text
+    }).toEqual(expected)
   })
 
   it.each([

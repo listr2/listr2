@@ -71,11 +71,19 @@ Default renderer has options where you can change how the errors are displayed.
 
 ![Failed subtasks with exitOnError false and true](../../examples/screenshots/failure.png)
 
-_Both groups stay expanded when a subtask fails: the first continues with `exitOnError: false` (`⚠`), while the second fails along with its subtask (red `❯`)._
+<Caption>
+
+Both groups stay expanded when a subtask fails: the first continues with `exitOnError: false` (`⚠`), while the second fails along with its subtask (red `❯`).
+
+</Caption>
 
 ![Comparing collapseErrors true and false](../../examples/screenshots/collapse-errors.png)
 
-_By default (`collapseErrors: true`), the error message replaces the failed task's title. Set `collapseErrors: false` to keep the title and show the error underneath._
+<Caption>
+
+By default (`collapseErrors: true`), the error message replaces the failed task's title. Set `collapseErrors: false` to keep the title and show the error underneath.
+
+</Caption>
 
 <llm-exclude>
 
@@ -93,7 +101,11 @@ The non-TTY renderers log a `FAILED` entry carrying the error message.
 
 ![Failed subtasks in SimpleRenderer](../../examples/screenshots/failure-simple.png)
 
-_The same failure behavior in SimpleRenderer._
+<Caption>
+
+The same failure behavior in SimpleRenderer.
+
+</Caption>
 
 ## Collected Errors
 

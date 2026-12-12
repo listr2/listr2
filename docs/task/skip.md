@@ -46,7 +46,11 @@ The default renderer has options where you can change how the skip messages are 
 
 ![Comparing collapseSkips true and false](../../examples/screenshots/collapse-skips.png)
 
-_By default (`collapseSkips: true`), the skip message replaces the task title. Set `collapseSkips: false` to keep the title and display the skip reason underneath._
+<Caption>
+
+By default (`collapseSkips: true`), the skip message replaces the task title. Set `collapseSkips: false` to keep the title and display the skip reason underneath.
+
+</Caption>
 
 <llm-exclude>
 
@@ -64,4 +68,8 @@ The non-TTY renderers log a `SKIPPED` entry with the skip reason when a task is 
 
 ![Skipped subtask with SimpleRenderer](../../examples/screenshots/skip-simple.png)
 
-_Skipped subtask output in SimpleRenderer._
+<Caption>
+
+Skipped subtask output in SimpleRenderer.
+
+</Caption>

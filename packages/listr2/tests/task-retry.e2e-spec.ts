@@ -16,6 +16,25 @@ describe('task retry', () => {
     vi.restoreAllMocks()
   })
 
+  it('should log the time of the pause before a retry with the simple renderer', async() => {
+    await new Listr(
+      [
+        {
+          title: 'flaky',
+          task: (_, task): void => {
+            if (!task.isRetrying().count) {
+              throw new Error('not yet')
+            }
+          },
+          retry: { tries: 1, delay: 1100 }
+        }
+      ],
+      { renderer: 'simple' }
+    ).run()
+
+    expect(output.stdout.mock.calls.map(([chunk]) => String(chunk)).find((chunk) => chunk.includes('PAUSED'))).toMatch(/\[PAUSED:1s\]/)
+  })
+
   describe('fail', () => {
     it('should fail the task without using the remaining retries', async() => {
       const error = new Error('fatal')

@@ -1,17 +1,14 @@
-import { delay, Listr, ListrLogLevels, ListrLogger } from 'listr2'
+import { example } from './utils/example'
+import type { Listr } from 'listr2'
+import { delay } from 'listr2'
 
 interface Ctx {
   skip: boolean
 }
 
-const logger = new ListrLogger({ useIcons: false })
-
-let task: Listr<Ctx>
-
 // JeLYvYj1f4ddSjgwkUp7Nr8hICHLdEsU
-logger.log(ListrLogLevels.STARTED, 'Example for enabling a task by utilizing previous tasks and the general context.')
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Example for enabling a task by utilizing previous tasks and the general context.',
   [
     {
       title: 'This task will execute.',
@@ -32,17 +29,9 @@ task = new Listr<Ctx>(
   { concurrent: false }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
 // 2PeJ1GS5SrNdC7DXMv8nHAQNfire6UYB
-logger.log(ListrLogLevels.STARTED, 'A more complex enable example with subtasks.')
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'A more complex enable example with subtasks.',
   [
     {
       title: 'This task will execute.',
@@ -73,11 +62,3 @@ task = new Listr<Ctx>(
   ],
   { concurrent: false }
 )
-
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}

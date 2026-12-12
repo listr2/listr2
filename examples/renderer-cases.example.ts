@@ -1,3 +1,5 @@
+import { Readable } from 'node:stream'
+
 import type { ListrBaseClassOptions, ListrTask } from 'listr2'
 
 // The cases the renderer documentation shows in screenshots, one case per run:
@@ -11,7 +13,7 @@ if (name === 'ascii' || name === 'fallback') {
   Object.defineProperty(process, 'platform', { value: 'win32' })
 }
 
-const { delay, Listr, ListrDefaultRendererLogLevels, PRESET_TIMER, PRESET_TIMESTAMP } = await import('listr2')
+const { color, delay, Listr, ListrDefaultRendererLogLevels, ListrLogLevels, parseBytes, PRESET_TIMER, PRESET_TIMESTAMP } = await import('listr2')
 
 const steps = (titles: string[], time: (index: number) => number = (): number => 800): ListrTask[] =>
   titles.map((title, index) => ({
@@ -153,7 +155,40 @@ const deploying = (rollback?: boolean): ListrTask => ({
 })
 
 // the simple renderer, which a non-TTY environment falls back to
-const logged = (tasks: ListrTask[]): Promise<unknown> => new Listr(tasks, { exitOnError: false, renderer: 'simple' }).run()
+const logged = (tasks: ListrTask[], renderer: 'simple' | 'verbose' = 'simple', rendererOptions: Record<string, unknown> = {}): Promise<unknown> =>
+  new Listr(tasks, {
+    exitOnError: false, renderer, rendererOptions
+  }).run()
+
+const compiling: ListrTask = {
+  title: 'Compiling packages',
+  task: async(_, task): Promise<void> => {
+    await delay(800)
+    task.output = 'Compiled package-1.'
+    await delay(800)
+    task.title = 'Compiled 1 package.'
+  }
+}
+
+// a task that waits before its retry, which the log renderers show with the pausedTimer
+const limited: ListrTask = {
+  title: 'Calling a rate limited service.',
+  retry: { tries: 1, delay: 1000 },
+  task: async(_, task): Promise<void> => {
+    await delay(600)
+
+    if (!task.isRetrying().count) {
+      throw new Error('The service asked to wait.')
+    }
+  }
+}
+
+const logging = [compiling, limited]
+
+const styled = {
+  icon: { [ListrLogLevels.COMPLETED]: '✓', [ListrLogLevels.STARTED]: '▶' },
+  color: { [ListrLogLevels.COMPLETED]: color.cyan }
+}
 
 const downloading = (rendererOptions: Record<string, unknown> = {}): ListrTask => ({
   title: 'Downloading assets',
@@ -183,6 +218,46 @@ const importing: ListrTask = {
     for (let index = 0; index < 40; index++) {
       rows.increment(1371)
       await delay(100)
+    }
+  }
+}
+
+const fetching: ListrTask = {
+  title: 'Downloading the release',
+  task: async(_, task): Promise<void> => {
+    const archive = task.progress({
+      title: 'archive', total: 48_200_000, unit: parseBytes, rate: true
+    })
+    const files = task.progress({
+      title: 'files', total: 120, unit: 'files', rate: true, width: 20
+    })
+
+    for (let index = 1; index <= 40; index++) {
+      archive.increment(1_205_000)
+      files.increment(3)
+      await delay(100)
+    }
+  }
+}
+
+// a stream the bar tracks, which counts its bytes as the task reads them
+const streaming: ListrTask = {
+  title: 'Streaming the backup',
+  task: async(_, task): Promise<void> => {
+    const bar = task.progress({
+      title: 'backup', total: 24_000_000, unit: parseBytes, rate: true
+    })
+    const chunks = async function* (): AsyncGenerator<Buffer> {
+      for (let index = 0; index < 40; index++) {
+        await delay(100)
+        yield Buffer.alloc(600_000)
+      }
+    }
+
+    task.output = 'Writing backup-2026-12-12.tar.'
+
+    for await (const _ of bar.track(Readable.from(chunks()))) {
+      // the chunk goes to the archive here
     }
   }
 }
@@ -366,6 +441,8 @@ const cases: Record<string, () => Promise<unknown>> = {
   progress: () => run([downloading(), importing, steps(['Bundling the assets.'])[0]], { concurrent: true }),
   'progress-bottom': () => run([downloading({ progressBar: 'bottom' }), importing], { concurrent: true }),
   'progress-persistent': () => run([downloading({ persistentOutput: true })]),
+  'progress-units': () => run([fetching]),
+  'progress-track': () => run([streaming]),
   fallback: () => run([validating('Validating config'), skipping('Publishing')]),
 
   // the same features with the simple renderer
@@ -386,29 +463,22 @@ const cases: Record<string, () => Promise<unknown>> = {
       }
     }).run(),
   verbose: () =>
-    new Listr(
-      [
-        {
-          title: 'Compiling packages',
-          task: async(_, task): Promise<void> => {
-            await delay(800)
-            task.output = 'Compiled package-1.'
-            await delay(800)
-            task.title = 'Compiled 1 package.'
-          }
-        },
-        ...reporting
-      ],
-      {
-        exitOnError: false,
-        renderer: 'verbose',
-        rendererOptions: {
-          logTitleChange: true,
-          timer: PRESET_TIMER,
-          timestamp: PRESET_TIMESTAMP
-        }
-      }
-    ).run()
+    logged([compiling, ...reporting], 'verbose', {
+      logTitleChange: true,
+      timer: PRESET_TIMER,
+      timestamp: PRESET_TIMESTAMP
+    }),
+
+  // each option of the simple and the verbose renderer on its own
+  'simple-defaults': () => logged(logging),
+  'simple-timer': () => logged(logging, 'simple', { timer: PRESET_TIMER }),
+  'simple-timestamp': () => logged(logging, 'simple', { timestamp: PRESET_TIMESTAMP }),
+  'simple-icons': () => logged(logging, 'simple', styled),
+  'verbose-defaults': () => logged(logging, 'verbose'),
+  'verbose-timer': () => logged(logging, 'verbose', { timer: PRESET_TIMER }),
+  'verbose-timestamp': () => logged(logging, 'verbose', { timestamp: PRESET_TIMESTAMP }),
+  'verbose-title-change': () => logged(logging, 'verbose', { logTitleChange: true }),
+  'verbose-color': () => logged(logging, 'verbose', { color: styled.color })
 }
 
 if (!cases[name]) {

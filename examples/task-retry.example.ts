@@ -1,6 +1,8 @@
-import { delay, Listr } from 'listr2'
+import { example } from './utils/example'
+import { delay } from 'listr2'
 
-await new Listr(
+await example(
+  'Retrying a failing task up to three times.',
   [
     {
       title: 'Some type errors',
@@ -22,9 +24,10 @@ await new Listr(
     }
   ],
   { exitOnError: false }
-).run()
+)
 
-await new Listr(
+await example(
+  'Reading the error of the last try while retrying.',
   [
     {
       title: 'Some type errors',
@@ -46,9 +49,10 @@ await new Listr(
     }
   ],
   { exitOnError: false }
-).run()
+)
 
-await new Listr(
+await example(
+  'Retrying with a delay between the tries.',
   [
     {
       title: 'Some type errors',
@@ -73,4 +77,4 @@ await new Listr(
     }
   ],
   { exitOnError: false }
-).run()
+)

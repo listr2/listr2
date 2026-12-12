@@ -41,11 +41,19 @@ When rollback is activated the default renderer will change the spinner color to
 
 ![Subtask actively rolling back](../../examples/screenshots/rollback-running.png)
 
-_A failed subtask running its rollback handler with a bright red spinner._
+<Caption>
+
+A failed subtask running its rollback handler with a bright red spinner.
+
+</Caption>
 
 ![Subtask completed rollback](../../examples/screenshots/rollback.png)
 
-_After rollback completes (`←`), while the parent task fails (`❯`)._
+<Caption>
+
+After rollback completes (`←`), while the parent task fails (`❯`).
+
+</Caption>
 
 ### _SimpleRenderer_ & _VerboseRenderer_
 
@@ -53,4 +61,8 @@ The non-TTY renderers cannot recolor a spinner, so they log a `ROLLBACK` entry c
 
 ![Rollback output in SimpleRenderer](../../examples/screenshots/rollback-simple.png)
 
-_The same rollback sequence in SimpleRenderer._
+<Caption>
+
+The same rollback sequence in SimpleRenderer.
+
+</Caption>

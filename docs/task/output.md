@@ -78,7 +78,11 @@ Task output can be piped to the `task.stdout()` directly since it is a `Writable
 
 ![Command output piped into the output bar](../../examples/screenshots/command.png)
 
-_Child process output piped into `task.stdout()` with `outputBar: Infinity`._
+<Caption>
+
+Child process output piped into `task.stdout()` with `outputBar: Infinity`.
+
+</Caption>
 
 Whenever more control over the stream is required, temporary `WritableStream` can be created through helper function `createWritable` via passing it a callback to dictate the behavior of the `write` call.
 
@@ -111,7 +115,11 @@ Item count that is desired to be showed in the output bar can be set through the
 
 ![Task showing three lines in the output bar](../../examples/screenshots/output-bar.png)
 
-_A running task showing its latest three output lines inline (`outputBar: 3`)._
+<Caption>
+
+A running task showing its latest three output lines inline (`outputBar: 3`).
+
+</Caption>
 
 #### Use the Bottom Bar
 
@@ -134,7 +142,11 @@ Item count that is desired to be showed in the bottom bar can be set through the
 
 ![Output bar and bottom bar animation](../../examples/screenshots/output.gif)
 
-_Inline `outputBar: 3` on the first task, followed by `bottomBar: 3` on the second._
+<Caption>
+
+Inline `outputBar: 3` on the first task, followed by `bottomBar: 3` on the second.
+
+</Caption>
 
 #### Persistent Output
 
@@ -148,7 +160,11 @@ To keep the output after the task has been completed while using the default ren
 
 ![Persisted task output remaining after completion](../../examples/screenshots/output.png)
 
-_With `persistentOutput: true`, the second task's output remains visible after the run finishes._
+<Caption>
+
+With `persistentOutput: true`, the second task's output remains visible after the run finishes.
+
+</Caption>
 
 ### _SimpleRenderer_ & _VerboseRenderer_
 
@@ -156,4 +172,8 @@ The non-TTY renderers have no bars. Every line written to `task.output` is logge
 
 ![Task output logged in SimpleRenderer](../../examples/screenshots/output-simple.png)
 
-_The same two tasks rendered as append-only log entries in SimpleRenderer._
+<Caption>
+
+The same two tasks rendered as append-only log entries in SimpleRenderer.
+
+</Caption>

@@ -90,7 +90,11 @@ This preset is available for the _VerboseRenderer_, _SimpleRenderer_ on _Listr_ 
 
 ![Simple renderer with timer and timestamp presets](../../examples/screenshots/simple.png)
 
-_SimpleRenderer output using `PRESET_TIMER` and `PRESET_TIMESTAMP`._
+<Caption>
+
+SimpleRenderer output using `PRESET_TIMER` and `PRESET_TIMESTAMP`.
+
+</Caption>
 
 ## Custom Logger
 

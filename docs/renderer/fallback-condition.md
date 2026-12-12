@@ -39,7 +39,11 @@ Unicode characters like icons are not used whenever it is detected that your out
 
 ![DefaultRenderer ASCII fallback glyphs](../../examples/screenshots/fallback.png)
 
-_DefaultRenderer using ASCII fallback symbols on a terminal without Unicode support._
+<Caption>
+
+DefaultRenderer using ASCII fallback symbols on a terminal without Unicode support.
+
+</Caption>
 
 ::: warning
 

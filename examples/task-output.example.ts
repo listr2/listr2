@@ -1,20 +1,16 @@
 import { Observable } from 'rxjs'
 import ZenObservable from 'zen-observable'
 
-import { delay, Listr, ListrLogger, ListrLogLevels } from 'listr2'
+import { example } from './utils/example'
+import { delay } from 'listr2'
 
 interface Ctx {
   skip: boolean
 }
 
-const logger = new ListrLogger({ useIcons: false })
-
-let task: Listr<Ctx>
-
 // rMG224TBrLk3ocYtKidc1D4AyZtEHm11
-logger.log(ListrLogLevels.STARTED, 'Example output from a task.')
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Example output from a task.',
   [
     {
       title: 'This task will execute.',
@@ -33,18 +29,9 @@ task = new Listr<Ctx>(
   { concurrent: false }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
 // oYHBlOYGg8juKRkaqigY617eyLbGMuDd
-logger.log(ListrLogLevels.STARTED, 'Example output with task with persistent output.')
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Example output with task with persistent output.',
   [
     {
       title: 'This task will execute.',
@@ -64,18 +51,9 @@ task = new Listr<Ctx>(
   { concurrent: false }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
 // 767BkeBTfR1lrS2ANYYH7CLWPATxqyat
-logger.log(ListrLogLevels.STARTED, 'Example output to bottom bar from a task.')
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Example output to bottom bar from a task.',
   [
     {
       title: 'This task will execute.',
@@ -97,18 +75,9 @@ task = new Listr<Ctx>(
   { concurrent: false }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
 // JMCRBo4OtLm7JB3XbcYoRcCdQRiKfPdP
-logger.log(ListrLogLevels.STARTED, 'Example output from a task with no title.')
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Example output from a task with no title.',
   [
     {
       task: async(_, task): Promise<void> => {
@@ -126,18 +95,9 @@ task = new Listr<Ctx>(
   { concurrent: false }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
 // NpGb4ry8b6hlK7VkJ1YcXcVibx0k5Sus
-logger.log(ListrLogLevels.STARTED, 'Example persistent output from a task.')
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Example persistent output from a task.',
   [
     {
       title: 'Some task task with no persistent output to bottom bar.',
@@ -178,17 +138,8 @@ task = new Listr<Ctx>(
   { concurrent: false }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
-logger.log(ListrLogLevels.STARTED, 'Example resetting the streamed output of a task.')
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Example resetting the streamed output of a task.',
   [
     {
       title: 'This task will execute.',
@@ -211,18 +162,9 @@ task = new Listr<Ctx>(
   { concurrent: false }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
 // SM8IHVdptzrFs7Qk2bseYbdCwtTf03QT
-logger.log(ListrLogLevels.STARTED, 'Example output from a observable.')
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Example output from a observable.',
   [
     {
       // Task can also handle and observable
@@ -246,15 +188,8 @@ task = new Listr<Ctx>(
   { concurrent: false }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Example output from a zen-observable.',
   [
     {
       // Task can also handle and observable
@@ -278,18 +213,9 @@ task = new Listr<Ctx>(
   { concurrent: false }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
 // j7BqsosH97ffW1SQSdkADSm2HnSZQ9nn
-logger.log(ListrLogLevels.STARTED, 'Example long multiline output with task with persistent output.')
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Example long multiline output with task with persistent output.',
   [
     {
       title: 'This task will execute.',
@@ -307,17 +233,8 @@ task = new Listr<Ctx>(
   { concurrent: false }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
-logger.log(ListrLogLevels.STARTED, 'Example long multiline output with task with persistent output and wrap.')
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Example long multiline output with task with persistent output and wrap.',
   [
     {
       title: 'This task will execute.',
@@ -335,17 +252,8 @@ task = new Listr<Ctx>(
   { concurrent: false, rendererOptions: { formatOutput: 'wrap' } }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
-logger.log(ListrLogLevels.STARTED, 'Example long multiline output with task with persistent output and with skipping empty lines.')
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Example long multiline output with task with persistent output and with skipping empty lines.',
   [
     {
       title: 'This task will execute.',
@@ -363,17 +271,8 @@ task = new Listr<Ctx>(
   { concurrent: false, rendererOptions: { removeEmptyLines: true } }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
-logger.log(ListrLogLevels.STARTED, 'Example long multiline output with task with persistent output and without skipping empty lines.')
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Example long multiline output with task with persistent output and without skipping empty lines.',
   [
     {
       title: 'This task will execute.',
@@ -391,17 +290,8 @@ task = new Listr<Ctx>(
   { concurrent: false, rendererOptions: { removeEmptyLines: false } }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
-logger.log(ListrLogLevels.STARTED, 'Example long multiline output with truncating.')
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Example long multiline output with truncating.',
   [
     {
       title: 'This task will execute.',
@@ -419,17 +309,8 @@ task = new Listr<Ctx>(
   { concurrent: false, rendererOptions: { formatOutput: 'truncate' } }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
-logger.log(ListrLogLevels.STARTED, 'Keep multiple lines of outputs in normal output mode.')
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Keep multiple lines of outputs in normal output mode.',
   [
     {
       title: 'This task will execute.',
@@ -448,11 +329,3 @@ task = new Listr<Ctx>(
   ],
   { concurrent: false }
 )
-
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}

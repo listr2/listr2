@@ -1,12 +1,8 @@
-import { delay, Listr, PRESET_TIMER, ListrLogger, ListrLogLevels } from 'listr2'
+import { example } from './utils/example'
+import { delay, PRESET_TIMER } from 'listr2'
 
-const logger = new ListrLogger({ useIcons: false })
-
-let task: Listr<any>
-
-logger.log(ListrLogLevels.STARTED, 'Example for showing the timer per task.')
-
-task = new Listr<any>(
+await example<any>(
+  'Example for showing the timer per task.',
   [
     {
       title: 'This task will execute.',
@@ -31,17 +27,8 @@ task = new Listr<any>(
   { concurrent: false }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
-logger.log(ListrLogLevels.STARTED, 'Example for showing the timer per listr.')
-
-task = new Listr<any>(
+await example<any>(
+  'Example for showing the timer per listr.',
   [
     {
       title: 'This task will execute.',
@@ -61,17 +48,8 @@ task = new Listr<any>(
   { concurrent: false, rendererOptions: { timer: PRESET_TIMER } }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
-logger.log(ListrLogLevels.STARTED, 'Example for showing the timer per listr in verbose renderer when on fallback.')
-
-task = new Listr<any>(
+await example<any>(
+  'Example for showing the timer per listr in verbose renderer when on fallback.',
   [
     {
       title: 'This task will execute.',
@@ -95,11 +73,3 @@ task = new Listr<any>(
     fallbackRendererOptions: { timer: PRESET_TIMER }
   }
 )
-
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
