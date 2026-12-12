@@ -63,9 +63,9 @@
   ],
   "dependencies": {},
   "devDependencies": {
-    "listr2": "^12.0.0-beta.1"
+    "listr2": "^12.0.0"
   },
   "peerDependencies": {
-    "listr2": "^12.0.0-beta.1"
+    "listr2": "^12.0.0"
   }
 }

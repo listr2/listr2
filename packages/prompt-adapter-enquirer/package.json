@@ -62,11 +62,11 @@
     "idle"
   ],
   "devDependencies": {
-    "listr2": "^12.0.0-beta.1",
+    "listr2": "^12.0.0",
     "enquirer": "^2.4.1"
   },
   "peerDependencies": {
     "enquirer": ">= 2.3.0 < 3",
-    "listr2": "^12.0.0-beta.1"
+    "listr2": "^12.0.0"
   }
 }
