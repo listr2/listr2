@@ -1,3 +1,10 @@
+## @listr2/prompt-adapter-inquirer [5.0.2](https://github.com/listr2/listr2/compare/@listr2/prompt-adapter-inquirer@5.0.1...@listr2/prompt-adapter-inquirer@5.0.2) (2026-12-12)
+
+
+### Dependencies
+
+* **listr2:** upgraded to 12.1.0
+
 ## @listr2/prompt-adapter-inquirer [5.0.1](https://github.com/listr2/listr2/compare/@listr2/prompt-adapter-inquirer@5.0.0...@listr2/prompt-adapter-inquirer@5.0.1) (2026-12-12)
 
 ### Bug Fixes
