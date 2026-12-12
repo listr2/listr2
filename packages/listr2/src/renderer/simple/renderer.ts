@@ -1,7 +1,7 @@
 import type { ListrSimpleRendererCache, ListrSimpleRendererOptions, ListrSimpleRendererTask, ListrSimpleRendererTaskOptions } from './renderer.interface'
 import { ListrTaskEventType, ListrTaskState } from '#constants'
 import type { ListrRenderer } from '#interfaces'
-import { PRESET_TIMER } from '#presets'
+import { PRESET_TIMER, parseTimer } from '#presets'
 import { LISTR_LOGGER_STDERR_LEVELS, LISTR_LOGGER_STYLE, ListrLogLevels, ListrLogger, validateLoggerOptions, color } from '#utils'
 
 export class SimpleRenderer implements ListrRenderer {
@@ -9,7 +9,7 @@ export class SimpleRenderer implements ListrRenderer {
   public static rendererOptions: ListrSimpleRendererOptions = {
     pausedTimer: {
       ...PRESET_TIMER,
-      field: (time) => `${ListrLogLevels.PAUSED}:${time}`,
+      field: (time) => `${ListrLogLevels.PAUSED}:${parseTimer(time)}`,
       format: () => color.yellowBright
     }
   }
@@ -112,7 +112,7 @@ export class SimpleRenderer implements ListrRenderer {
         if (progress.done) {
           this.logger.log(
             ListrLogLevels.PROGRESS,
-            [progress.title ?? task.title, progress.total === undefined ? progress.current : `${progress.current}/${progress.total}`].filter((part) => part !== undefined).join(' ')
+            [progress.title ?? task.title, task.progressBars.find((bar) => bar.id === progress.id)?.counter()].filter((part) => part !== undefined).join(' ')
           )
         }
       })

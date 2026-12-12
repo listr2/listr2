@@ -24,7 +24,11 @@ This allows the user to change the title depending on the progress made througho
 
 ![Task updating its title dynamically](../../examples/screenshots/title.png)
 
-_The first task updates its title to `Compiled 3 packages.` while running; the second shows elapsed time via the `timer` option._
+<Caption>
+
+The first task updates its title to `Compiled 3 packages.` while running; the second shows elapsed time via the `timer` option.
+
+</Caption>
 
 ## Tasks without a Title
 

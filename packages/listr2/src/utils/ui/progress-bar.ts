@@ -1,4 +1,6 @@
 import { randomUUID } from 'crypto'
+import { Transform, pipeline } from 'node:stream'
+import type { Readable } from 'node:stream'
 
 import type { ListrProgressBarOptions, ListrProgressBarUpdateOptions } from './progress-bar.interface'
 import type { Task } from '#lib'
@@ -41,6 +43,14 @@ export class ListrProgressBar {
     }
   }
 
+  private static size(chunk: unknown): number {
+    if (ArrayBuffer.isView(chunk)) {
+      return chunk.byteLength
+    }
+
+    return typeof chunk === 'string' ? Buffer.byteLength(chunk) : 1
+  }
+
   get title(): string | undefined {
     return this.options.title
   }
@@ -69,26 +79,46 @@ export class ListrProgressBar {
       return
     }
 
-    const now = Date.now()
-
     if (this.estimate) {
-      return Math.max(this.estimate.eta - (now - this.estimate.time), 0)
+      return Math.max(this.estimate.eta - (Date.now() - this.estimate.time), 0)
     }
 
+    const rate = this.rate
+
+    if (rate === undefined) {
+      return
+    }
+
+    return Math.max(this.total - this.current, 0) / rate * 1000
+  }
+
+  /** Units per second in the last 10 seconds, or undefined once done, while there is too little progress to tell, or after 10 seconds without an update. */
+  get rate(): number | undefined {
+    const now = Date.now()
     const first = this.samples[0]
     const last = this.samples.at(-1)
 
-    if (!first || now - this.started < 1000 || now - last.time > 10000 || last.time === first.time) {
+    if (this.finished || !first || now - this.started < 1000 || now - last.time > 10000 || last.time === first.time) {
       return
     }
 
-    const rate = (last.current - first.current) / (last.time - first.time)
+    const rate = (last.current - first.current) / (last.time - first.time) * 1000
 
-    if (!(rate > 0)) {
-      return
+    return rate > 0 ? rate : undefined
+  }
+
+  /** The current value and the total in the unit of the bar, such as `12 MB/45 MB`, followed by the rate when the bar shows it and can tell. */
+  public counter(): string {
+    const { unit } = this.options
+    const label = typeof unit === 'string' ? ` ${unit}` : ''
+    const counter = [this.current, this.total].filter((value) => value !== undefined).map((value) => typeof unit === 'function' ? unit(value) : value).join('/') + label
+    const rate = this.options.rate ? this.rate : undefined
+
+    if (rate === undefined) {
+      return counter
     }
 
-    return Math.max(this.total - this.current, 0) / rate
+    return `${counter} ${typeof unit === 'function' ? unit(rate) : (rate < 10 ? rate.toFixed(1) : Math.round(rate)) + label}/s`
   }
 
   public increment(step = 1): void {
@@ -108,6 +138,50 @@ export class ListrProgressBar {
 
     this.estimate = options?.eta === undefined ? undefined : { time, eta: options.eta }
     this.emit()
+  }
+
+  /**
+   * Counts what flows through a `fetch` response, a web stream, or a Node.js stream, in bytes or in objects, and returns the same kind of source to read from.
+   * A response without a compressed body sets the total from its `Content-Length` when the bar has none.
+   */
+  public track(source: Response): Response
+  public track<T>(source: ReadableStream<T>): ReadableStream<T>
+  public track<T extends Readable>(source: T): Readable
+  public track(source: Response | ReadableStream | Readable): Response | ReadableStream | Readable {
+    switch (true) {
+      case source instanceof Response: {
+        const length = Number(source.headers.get('content-length'))
+
+        if (this.total === undefined && length > 0 && !source.headers.has('content-encoding')) {
+          this.total = length
+        }
+
+        return new Response(source.body && this.track(source.body), source)
+      }
+
+      case source instanceof ReadableStream:
+        return source.pipeThrough(
+          new TransformStream({
+            transform: (chunk, controller): void => {
+              this.increment(ListrProgressBar.size(chunk))
+              controller.enqueue(chunk)
+            }
+          })
+        )
+
+      default:
+        return pipeline(
+          source,
+          new Transform({
+            objectMode: source.readableObjectMode,
+            transform: (chunk, _, callback): void => {
+              this.increment(ListrProgressBar.size(chunk))
+              callback(null, chunk)
+            }
+          }),
+          () => {}
+        )
+    }
   }
 
   /** Fills the bar and marks it done, which the task does for its bars when it completes. */

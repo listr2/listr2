@@ -1,19 +1,15 @@
 import { input } from '@inquirer/prompts'
 
+import { example } from './utils/example'
 import { ListrInquirerPromptAdapter } from '@listr2/prompt-adapter-inquirer'
-import { delay, Listr, ListrLogger, ListrLogLevels } from 'listr2'
+import { delay } from 'listr2'
 
 interface Ctx {
   input: string
 }
 
-const logger = new ListrLogger({ useIcons: false })
-
-let task: Listr<Ctx>
-
-logger.log(ListrLogLevels.STARTED, 'Example for getting user input.')
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Example for getting user input.',
   [
     {
       title: 'This task will get your input.',
@@ -32,16 +28,8 @@ task = new Listr<Ctx>(
   { concurrent: false }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
-logger.log(ListrLogLevels.STARTED, 'Canceling a prompt.')
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Canceling a prompt.',
   [
     {
       title: 'This task will execute and cancel the prompts.',
@@ -60,11 +48,3 @@ task = new Listr<Ctx>(
     concurrent: false
   }
 )
-
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}

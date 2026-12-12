@@ -1,17 +1,13 @@
+import { example } from './utils/example'
 import { ListrEnquirerPromptAdapter } from '@listr2/prompt-adapter-enquirer'
-import { delay, Listr, ListrLogger, ListrLogLevels } from 'listr2'
+import { delay } from 'listr2'
 
 interface Ctx {
   input: boolean | Record<PropertyKey, boolean>
 }
 
-const logger = new ListrLogger({ useIcons: false })
-
-let task: Listr<Ctx>
-
-logger.log(ListrLogLevels.STARTED, 'Example for getting user input.')
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Example for getting user input.',
   [
     {
       title: 'This task will get your input.',
@@ -54,16 +50,8 @@ task = new Listr<Ctx>(
   { concurrent: false }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
-logger.log(ListrLogLevels.STARTED, 'You can go ahead with complicated functions with prompts as well.')
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'You can go ahead with complicated functions with prompts as well.',
   [
     {
       title: 'This task will get your input.',
@@ -80,16 +68,8 @@ task = new Listr<Ctx>(
   { concurrent: false }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
-logger.log(ListrLogLevels.STARTED, 'More complicated prompt.')
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'More complicated prompt.',
   [
     {
       title: 'This task will get your input.',
@@ -105,16 +85,8 @@ task = new Listr<Ctx>(
   { concurrent: false }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
-logger.log(ListrLogLevels.STARTED, 'Very complicated prompt.')
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Very complicated prompt.',
   [
     {
       title: 'This task will get your input.',
@@ -159,16 +131,8 @@ task = new Listr<Ctx>(
   { concurrent: false }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
-logger.log(ListrLogLevels.STARTED, 'Skipping a prompt.')
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Skipping a prompt.',
   [
     {
       title: 'This task will execute.',
@@ -194,16 +158,8 @@ task = new Listr<Ctx>(
   }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
-logger.log(ListrLogLevels.STARTED, 'Canceling a prompt.')
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Canceling a prompt.',
   [
     {
       title: 'This task will execute and cancel the prompts.',
@@ -256,11 +212,3 @@ task = new Listr<Ctx>(
     concurrent: false
   }
 )
-
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}

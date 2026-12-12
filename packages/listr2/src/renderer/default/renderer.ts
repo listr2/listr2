@@ -793,13 +793,13 @@ export class DefaultRenderer implements ListrRenderer {
       const title = width > 0 ? text.padEnd(width) + ' ' : ''
 
       if (bar.total === undefined) {
-        return indent(truncate(title + bar.current, columns), column)
+        return indent(truncate(title + bar.counter(), columns), column)
       }
 
       const ratio = bar.total === 0 ? 1 : Math.min(Math.max(bar.current / bar.total, 0), 1)
       const eta = bar.eta
       // the time left is a suffix like the paused timer, so it reads as [1s] without words to translate
-      const counter = this.logger.suffix(` ${String(Math.floor(ratio * 100)).padStart(3)}% ${bar.current}/${bar.total}`, eta !== undefined && { ...PRESET_TIMER, args: [eta] })
+      const counter = this.logger.suffix(` ${String(Math.floor(ratio * 100)).padStart(3)}% ${bar.counter()}`, eta !== undefined && { ...PRESET_TIMER, args: [eta] })
       const size = bar.width ?? 40
       const cells = Math.floor(Math.max(Math.min(size, columns - title.length - stripVTControlCharacters(counter).length), Math.min(size, 10)))
       const filled = Math.round(cells * ratio)

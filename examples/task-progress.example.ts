@@ -1,17 +1,7 @@
-import type { ListrBaseClassOptions, ListrTask } from 'listr2'
-import { delay, Listr, ListrLogger, ListrLogLevels } from 'listr2'
+import { Readable } from 'node:stream'
 
-const logger = new ListrLogger({ useIcons: false })
-
-const example = async(title: string, tasks: ListrTask[], options?: ListrBaseClassOptions<any, any, any>): Promise<void> => {
-  logger.log(ListrLogLevels.STARTED, title)
-
-  try {
-    await new Listr(tasks, { concurrent: true, ...options }).run()
-  } catch(e: any) {
-    logger.log(ListrLogLevels.FAILED, e.message)
-  }
-}
+import { example } from './utils/example'
+import { delay, parseBytes } from 'listr2'
 
 await example('A progress bar with a total, which shows the time left once it can tell.', [
   {
@@ -82,6 +72,47 @@ await example('A progress bar whose total grows while it runs, and whose task kn
   }
 ])
 
+await example('Progress bars in units, with the rate per second.', [
+  {
+    title: 'Downloading the release',
+    task: async(_, task): Promise<void> => {
+      const archive = task.progress({
+        title: 'archive', total: 48_200_000, unit: parseBytes, rate: true
+      })
+      const files = task.progress({
+        title: 'files', total: 120, unit: 'files', rate: true
+      })
+
+      for (let index = 1; index <= 40; index++) {
+        archive.increment(1_205_000)
+        files.increment(3)
+        await delay(100)
+      }
+    }
+  }
+])
+
+await example('A progress bar that counts the bytes of a stream it tracks, which works the same for a fetch response or a web stream.', [
+  {
+    title: 'Streaming the backup',
+    task: async(_, task): Promise<void> => {
+      const bar = task.progress({
+        title: 'backup', total: 24_000_000, unit: parseBytes, rate: true
+      })
+      const chunks = async function* (): AsyncGenerator<Buffer> {
+        for (let index = 0; index < 40; index++) {
+          await delay(100)
+          yield Buffer.alloc(600_000)
+        }
+      }
+
+      for await (const _ of bar.track(Readable.from(chunks()))) {
+        // write the chunk somewhere
+      }
+    }
+  }
+])
+
 await example('Progress bars in the bottom bar, labelled with the title of their task.', [
   {
     title: 'Compiling',
@@ -107,7 +138,7 @@ await example('Progress bars in the bottom bar, labelled with the title of their
     },
     rendererOptions: { progressBar: 'bottom' }
   }
-])
+], { concurrent: true })
 
 await example('Progress bars that stay filled after the task, with persistentOutput.', [
   {

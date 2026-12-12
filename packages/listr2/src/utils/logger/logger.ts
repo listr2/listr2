@@ -58,7 +58,7 @@ export class ListrLogger<Levels extends string = string> {
   public splat(...args: Parameters<typeof splat>): ReturnType<typeof splat> {
     const message: string = args.shift() ?? ''
 
-    return args.length === 0 ? message : splat(message, args)
+    return args.length === 0 ? message : splat(message, ...args)
   }
 
   public suffix(message: string, ...suffixes: LoggerField[]): string {

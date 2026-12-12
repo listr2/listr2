@@ -1,4 +1,6 @@
-import { delay, Listr, ListrLogger, ListrLogLevels } from 'listr2'
+import { example } from './utils/example'
+import type { Listr } from 'listr2'
+import { delay, ListrLogger, ListrLogLevels } from 'listr2'
 
 interface Ctx {
   skip: boolean
@@ -6,12 +8,9 @@ interface Ctx {
 
 const logger = new ListrLogger({ useIcons: false })
 
-let task: Listr<Ctx>
-
 // JQYWVb3x1scokQK2IzhwA4F0qxWbYzXR
-logger.log(ListrLogLevels.STARTED, 'Example for subtasks.')
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Example for subtasks.',
   [
     {
       title: 'This task will execute.',
@@ -29,19 +28,10 @@ task = new Listr<Ctx>(
   { concurrent: false }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
 // 3ygUxrTkCDLDfDrXzF1ocWR6626jaL0kA
 // 8TNRrm8bI9ndz4jrhYC492luGNhtMTmZ
-logger.log(ListrLogLevels.STARTED, 'Example for subtasks with different renderer options.')
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Example for subtasks with different renderer options.',
   [
     {
       title: 'This task will execute.',
@@ -90,17 +80,8 @@ task = new Listr<Ctx>(
   { concurrent: false }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
-logger.log(ListrLogLevels.STARTED, 'Example for subtasks with different disabled rendering from parent.')
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Example for subtasks with different disabled rendering from parent.',
   [
     {
       title: 'This task will execute but will not render subtasks.',
@@ -127,18 +108,9 @@ task = new Listr<Ctx>(
   { concurrent: false, rendererOptions: { showSubtasks: false } }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
 // 12ttDlnth5pr1YuJEnfXm3I2CzRbcFlY
-logger.log(ListrLogLevels.STARTED, 'Example for subtasks that change exit on error.')
-
-task = new Listr<Ctx>(
+const task = await example<Ctx>(
+  'Example for subtasks that change exit on error.',
   [
     {
       title: 'This task will execute and not quit on errors.',
@@ -178,14 +150,6 @@ task = new Listr<Ctx>(
     concurrent: false, exitOnError: true, collectErrors: true
   }
 )
-
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
 
 logger.log(ListrLogLevels.OUTPUT, 'You can also access all the errors spew out by the tasks by `task.err` which will return an array of errors.')
 logger.log(ListrLogLevels.FAILED, ['%o', task.errors])

@@ -203,4 +203,8 @@ Prompts can either have a title or not, but they will always be rendered at the 
 
 ![Interactive inquirer prompt below the task list](../../examples/screenshots/prompt.png)
 
-_An `inquirer` prompt rendered cleanly below the active task list._
+<Caption>
+
+An `inquirer` prompt rendered cleanly below the active task list.
+
+</Caption>

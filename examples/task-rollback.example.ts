@@ -1,17 +1,14 @@
-import { delay, Listr, ListrLogger, ListrLogLevels } from 'listr2'
+import { example } from './utils/example'
+import type { Listr } from 'listr2'
+import { delay } from 'listr2'
 
 interface Ctx {
   skip: boolean
 }
 
-const logger = new ListrLogger({ useIcons: false })
-
-let task: Listr<Ctx>
-
 // 4SIhMkI14b8s2hW1esiORoa1UINGHwAr
-logger.log(ListrLogLevels.STARTED, 'This would trigger the rollback functionality if the parent task fails.')
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'This would trigger the rollback functionality if the parent task fails.',
   [
     {
       title: 'Something with rollback.',
@@ -53,18 +50,9 @@ task = new Listr<Ctx>(
   }
 )
 
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}
-
 // vnT6mmZ5GtNqgXaPHqXxTIpDm5sltAZx
-logger.log(ListrLogLevels.STARTED, 'Rollback in normal task.')
-
-task = new Listr<Ctx>(
+await example<Ctx>(
+  'Rollback in normal task.',
   [
     {
       title: 'Something with rollback in the subtask itself.',
@@ -106,11 +94,3 @@ task = new Listr<Ctx>(
     exitOnError: true
   }
 )
-
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}

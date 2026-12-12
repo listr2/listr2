@@ -64,19 +64,35 @@ Subtasks render as an indented block under their parent task and collapse into a
 
 ![Subtasks expanding while their parent task runs](../../examples/screenshots/collapse-running.png)
 
-_Subtasks visible while the parent task is still running._
+<Caption>
+
+Subtasks visible while the parent task is still running.
+
+</Caption>
 
 ![Parent task collapsed to one line once finished](../../examples/screenshots/collapse.png)
 
-_The same task collapsed into a single line once finished (`collapseSubtasks: true`)._
+<Caption>
+
+The same task collapsed into a single line once finished (`collapseSubtasks: true`).
+
+</Caption>
 
 ![Nested subtasks kept expanded with collapseSubtasks false](../../examples/screenshots/nested.png)
 
-_Nested subtasks kept expanded with `collapseSubtasks: false`._
+<Caption>
+
+Nested subtasks kept expanded with `collapseSubtasks: false`.
+
+</Caption>
 
 ![Subtask group framed with markIndentation true](../../examples/screenshots/bracket.png)
 
-_Expanded subtasks framed with an indentation bracket (`markIndentation: true`)._
+<Caption>
+
+Expanded subtasks framed with an indentation bracket (`markIndentation: true`).
+
+</Caption>
 
 ### _SimpleRenderer_ & _VerboseRenderer_
 

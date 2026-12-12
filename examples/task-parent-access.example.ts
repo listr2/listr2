@@ -1,14 +1,13 @@
-import { delay, Listr, ListrLogger, ListrLogLevels } from 'listr2'
+import { example } from './utils/example'
+import type { Listr } from 'listr2'
+import { delay } from 'listr2'
 
 interface Ctx {
   skip: boolean
 }
 
-const logger = new ListrLogger({ useIcons: false })
-
-logger.log(ListrLogLevels.STARTED, 'Example for subtasks with different renderer options.')
-
-const task: Listr<Ctx> = new Listr<Ctx>(
+await example<Ctx>(
+  'Example for subtasks with different renderer options.',
   [
     {
       title: 'This task will execute.',
@@ -35,11 +34,3 @@ const task: Listr<Ctx> = new Listr<Ctx>(
   ],
   { concurrent: false }
 )
-
-try {
-  const context = await task.run()
-
-  logger.log(ListrLogLevels.COMPLETED, ['ctx: %o', context])
-} catch(e: any) {
-  logger.log(ListrLogLevels.FAILED, e)
-}

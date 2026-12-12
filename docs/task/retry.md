@@ -80,7 +80,11 @@ Retrying is self-aware, and you can access the task if it is retrying via `task.
 
 ![Task retrying with retry count suffix](../../examples/screenshots/retry.png)
 
-_A retrying task showing the `[RETRY:n]` suffix (enabled by default through `suffixRetries: true`)._
+<Caption>
+
+A retrying task showing the `[RETRY:n]` suffix (enabled by default through `suffixRetries: true`).
+
+</Caption>
 
 <llm-exclude>
 
@@ -98,4 +102,8 @@ The non-TTY renderers log a `RETRY` entry with the current attempt count on each
 
 ![Task retrying in SimpleRenderer](../../examples/screenshots/retry-simple.png)
 
-_A task succeeding on its third attempt in SimpleRenderer._
+<Caption>
+
+A task succeeding on its third attempt in SimpleRenderer.
+
+</Caption>

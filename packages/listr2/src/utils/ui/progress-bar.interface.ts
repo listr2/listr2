@@ -18,7 +18,22 @@ export interface ListrProgressBarOptions {
    * @defaultValue `40`
    */
   width?: number
+  /**
+   * Unit of the values the bar shows.
+   *
+   * - A string follows the values, such as `12/45 files`.
+   * - A function formats each value, such as `parseBytes` for `12 MB/45 MB`.
+   */
+  unit?: string | ListrProgressBarUnit
+  /**
+   * Shows the rate of the updates in the last 10 seconds per second, such as `3.4 MB/s`, while the bar runs.
+   *
+   * @defaultValue `false`
+   */
+  rate?: boolean
 }
+
+export type ListrProgressBarUnit = (value: number) => string
 
 export interface ListrProgressBarUpdateOptions {
   /** Milliseconds left, when the task knows it better than the rate of its updates. */
