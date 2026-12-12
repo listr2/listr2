@@ -135,9 +135,9 @@ export class Listr<
     /* istanbul ignore next */
     this.add(task ?? [])
 
-    // Register a persistent SIGINT listener on the root only. It stays until removeSignalHandler(), so it survives the
-    // SIGINT re-raise that signal-exit (pulled in by the cursor handling of the process output) fires, giving the async rollbacks
-    // time to settle before run() exits — a `once` listener would be gone by the re-raise and the process would die.
+    // Register a persistent SIGINT listener on the root only. It stays until removeSignalHandler(), and while it is there
+    // signal-exit, which restores the terminal for the process output, does not re-raise SIGINT, so the async rollbacks
+    // settle and run() exits with 127.
     /* istanbul ignore if */
     if (this.options.registerSignalListeners && this.isRoot()) {
       this.boundSignalHandler = this.signalHandler.bind(this)
