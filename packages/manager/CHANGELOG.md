@@ -1,3 +1,9 @@
+## @listr2/manager [5.0.1](https://github.com/listr2/listr2/compare/@listr2/manager@5.0.0...@listr2/manager@5.0.1) (2026-12-12)
+
+### Bug Fixes
+
+* require the stable listr2 12 instead of its first beta ([77f692b](https://github.com/listr2/listr2/commit/77f692bba8efe520221cf147cae5c5fc0b9a2e11))
+
 ## @listr2/manager [5.0.0](https://github.com/listr2/listr2/compare/@listr2/manager@4.3.4...@listr2/manager@5.0.0) (2026-12-12)
 
 ### ⚠ BREAKING CHANGES
