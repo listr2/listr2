@@ -1,3 +1,9 @@
+## listr2 [12.0.0-beta.39](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.38...listr2@12.0.0-beta.39) (2026-12-12)
+
+### Features
+
+* **renderer:** set the width of each progress bar and show the bars in screenshots ([08fe700](https://github.com/listr2/listr2/commit/08fe7006f82c98a163d84453a042231910f3d6e1))
+
 ## listr2 [12.0.0-beta.38](https://github.com/listr2/listr2/compare/listr2@12.0.0-beta.37...listr2@12.0.0-beta.38) (2026-12-12)
 
 ### Features
