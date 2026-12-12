@@ -1,3 +1,27 @@
+## @listr2/manager [5.0.0](https://github.com/listr2/listr2/compare/@listr2/manager@4.3.4...@listr2/manager@5.0.0) (2026-12-12)
+
+### ⚠ BREAKING CHANGES
+
+* listr2 and its packages require Node.js ^22.24.0,
+^24.24.0 or >=26.15.0.
+
+Amp-Thread-ID: https://ampcode.com/threads/T-01a2002f-3f67-75ca-96d9-978c054b9eaa
+* listr2 and its companion packages require Node.js
+^22.23.5, ^24.22.3 or >=26.13.1.
+
+Co-authored-by: Cenk Kılıç <cenk1cenk2cenk3@gmail.com>
+Amp-Thread-ID: https://ampcode.com/threads/T-01a1d9bb-c4f0-74ab-a083-497dfc14f242
+
+### Miscellaneous Chores
+
+* require patched Node.js 22, 24 or 26 ([7d71530](https://github.com/listr2/listr2/commit/7d71530c3972e7d058ab726c73ec196ba5eba93c))
+* require the December 2026 security releases of Node.js 22, 24 and 26 ([aa5c15b](https://github.com/listr2/listr2/commit/aa5c15bdd02888e7add1667acb7ef405b8d1fa2d))
+
+
+### Dependencies
+
+* **listr2:** upgraded to 12.0.0
+
 ## @listr2/manager [5.0.0-beta.34](https://github.com/listr2/listr2/compare/@listr2/manager@5.0.0-beta.33...@listr2/manager@5.0.0-beta.34) (2026-12-12)
 
 
