@@ -797,7 +797,8 @@ export class DefaultRenderer implements ListrRenderer {
       const ratio = bar.total === 0 ? 1 : Math.min(Math.max(bar.current / bar.total, 0), 1)
       const eta = bar.eta
       const counter = ` ${String(Math.floor(ratio * 100)).padStart(3)}% ${bar.current}/${bar.total}` + (eta === undefined ? '' : ` ETA ${parseTimer(eta)}`)
-      const cells = Math.max(columns - title.length - counter.length, 10)
+      const size = bar.width ?? 40
+      const cells = Math.floor(Math.max(Math.min(size, columns - title.length - counter.length), Math.min(size, 10)))
       const filled = Math.round(cells * ratio)
       const line = (level: ListrDefaultRendererLogLevels, length: number): string => {
         const icon = this.logger.options.icon?.[level]

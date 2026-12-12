@@ -39,14 +39,11 @@ new Listr(
 )
 ```
 
-```text
-❯ Downloading assets
-  images ━━━━━━━━━━━━━━━━━━━━━━━━────────────  62% 31/50 ETA 4s
-  fonts  ━━━━━━━━━━━━━━━━──────────────────── 48% 12/25
-```
+![Progress bars under the output of a task](../../examples/screenshots/progress.png)
 
 - `increment(step = 1)` adds to the current value, and `update(current)` sets it.
 - `total` can change while the task runs. Without a `total`, the bar shows only the current count.
+- `width` sets how many cells the bar takes, 40 by default. `Infinity` fills the rest of the line, and a narrow terminal shrinks the bar down to 10 cells.
 - `done()` fills the bar. A failed _Task_ keeps its bars where they stopped.
 - Creating a bar throws a `ListrValidationError` when `total` is negative or not finite.
 
@@ -68,6 +65,11 @@ _DefaultRenderer_ draws the bars under the output of the _Task_ and removes them
 - `bottom` draws them in the bottom bar, after the title of the _Task_. A _Task_ without a title also draws them there.
 - `false` does not draw them.
 
-With `persistentOutput: true` the filled bars stay after the _Task_ finishes. A terminal without Unicode support draws the bars with `=` and `-`.
+![Progress bars in the bottom bar](../../examples/screenshots/progress-bottom.png)
+
+With `persistentOutput: true` the filled bars stay after the _Task_ finishes.
+
+![Filled progress bars kept with persistentOutput](../../examples/screenshots/progress-persistent.png)
+ A terminal without Unicode support draws the bars with `=` and `-`.
 
 _SimpleRenderer_ and _VerboseRenderer_ append lines, so they log one `PROGRESS` line when a bar is done. _TestRenderer_ logs every `PROGRESS` event, which its `progress` option turns off.

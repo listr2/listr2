@@ -67,14 +67,23 @@ describe('task: progress', () => {
     expect({ done, current }).toEqual({ done: false, current: 2 })
   })
 
-  it('should throw for a negative total', async() => {
+  it.each([
+    [{ total: -1 }, 'The total option must be a number of 0 or more, but it is -1.'],
+    [{ width: 0 }, 'The width option must be a number greater than 0, but it is 0.']
+  ])('should throw when a bar is created with %o', async(options, message) => {
     await expect(
-      new Listr([{
-        title: 'download', task: (_, task): void => {
-          task.progress({ total: -1 })
-        }
-      }], { renderer: 'silent' }).run()
-    ).rejects.toThrow(new ListrValidationError('The total option must be a number of 0 or more, but it is -1.'))
+      new Listr(
+        [
+          {
+            title: 'download',
+            task: (_, task): void => {
+              task.progress(options)
+            }
+          }
+        ],
+        { renderer: 'silent' }
+      ).run()
+    ).rejects.toThrow(new ListrValidationError(message))
   })
 
   describe('default renderer', () => {
@@ -90,13 +99,15 @@ describe('task: progress', () => {
       vt.dispose()
     })
 
-    const run = async(rendererOptions: Record<string, unknown>, title = 'download'): Promise<void> => {
+    const run = async(rendererOptions: Record<string, unknown>, width?: number): Promise<void> => {
       await new Listr(
         [
           {
-            title,
+            title: 'download',
             task: async(_, task): Promise<void> => {
-              const images = task.progress({ title: 'images', total: 4 })
+              const images = task.progress({
+                title: 'images', total: 4, width
+              })
               const fonts = task.progress({ title: 'fonts' })
 
               task.output = 'fetching'
@@ -140,6 +151,14 @@ describe('task: progress', () => {
         expect.stringMatching(/^download images ━+─+ {2}50% 2\/4$/),
         'download fonts  7'
       ])
+    })
+
+    it('should draw a bar with the cells of its width', async() => {
+      await run({}, 10)
+
+      const frame = vt.frames.find((lines) => lines.some((line) => /fonts +7/.test(line)))
+
+      expect(frame[2].trimEnd()).toBe(`  images ${'━'.repeat(5)}${'─'.repeat(5)}  50% 2/4`)
     })
 
     it('should remove the bars when the task completes', async() => {

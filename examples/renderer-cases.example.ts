@@ -155,6 +155,38 @@ const deploying = (rollback?: boolean): ListrTask => ({
 // the simple renderer, which a non-TTY environment falls back to
 const logged = (tasks: ListrTask[]): Promise<unknown> => new Listr(tasks, { exitOnError: false, renderer: 'simple' }).run()
 
+const downloading = (rendererOptions: Record<string, unknown> = {}): ListrTask => ({
+  title: 'Downloading assets',
+  task: async(_, task): Promise<void> => {
+    const images = task.progress({ title: 'images', total: 50 })
+    const fonts = task.progress({ title: 'fonts', total: 25 })
+
+    for (let index = 1; index <= 50; index++) {
+      task.output = `Fetching images/${index}.png.`
+      images.increment()
+
+      if (index % 2 === 0) {
+        fonts.increment()
+      }
+
+      await delay(100)
+    }
+  },
+  rendererOptions
+})
+
+const importing: ListrTask = {
+  title: 'Importing the database',
+  task: async(_, task): Promise<void> => {
+    const rows = task.progress({ title: 'rows' })
+
+    for (let index = 0; index < 40; index++) {
+      rows.increment(1371)
+      await delay(100)
+    }
+  }
+}
+
 const cases: Record<string, () => Promise<unknown>> = {
   // a group with collapseSubtasks: false, while it runs and once it closed
   group: () => run([migrations]),
@@ -331,6 +363,9 @@ const cases: Record<string, () => Promise<unknown>> = {
     ]),
 
   // the fallback figures of a terminal without unicode, without the bracket
+  progress: () => run([downloading(), importing, steps(['Bundling the assets.'])[0]], { concurrent: true }),
+  'progress-bottom': () => run([downloading({ progressBar: 'bottom' }), importing], { concurrent: true }),
+  'progress-persistent': () => run([downloading({ persistentOutput: true })]),
   fallback: () => run([validating('Validating config'), skipping('Publishing')]),
 
   // the same features with the simple renderer

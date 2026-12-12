@@ -24,6 +24,12 @@ export class ListrProgressBar {
   ) {
     ListrProgressBar.validateTotal(options.total)
 
+    if (options.width !== undefined) {
+      validate({
+        name: 'width', value: options.width, valid: options.width > 0, expected: 'must be a number greater than 0'
+      })
+    }
+
     this.totalValue = options.total
   }
 
@@ -37,6 +43,10 @@ export class ListrProgressBar {
 
   get title(): string | undefined {
     return this.options.title
+  }
+
+  get width(): number | undefined {
+    return this.options.width
   }
 
   get total(): number | undefined {

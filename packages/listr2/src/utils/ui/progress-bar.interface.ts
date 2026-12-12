@@ -8,6 +8,16 @@ export interface ListrProgressBarOptions {
    * - Creating the bar throws a `ListrValidationError` when it is negative or not finite.
    */
   total?: number
+  /**
+   * Number of cells the bar takes, without its title and counter, where the renderer draws one.
+   *
+   * - `Infinity` fills the rest of the line.
+   * - A terminal too narrow for it shrinks the bar, down to 10 cells.
+   * - Creating the bar throws a `ListrValidationError` when it is not a number greater than 0.
+   *
+   * @defaultValue `40`
+   */
+  width?: number
 }
 
 export interface ListrProgressBarUpdateOptions {
