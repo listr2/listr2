@@ -1,3 +1,20 @@
+## listr2 [12.1.0](https://github.com/listr2/listr2/compare/listr2@12.0.0...listr2@12.1.0) (2026-12-12)
+
+### Features
+
+* **progress:** show progress bars in units with their rate and track streams ([cd418f6](https://github.com/listr2/listr2/commit/cd418f6b6f2027e623249df758faacf72e8eff80))
+* **progress:** units, rates and stream tracking for progress bars ([cd418f6](https://github.com/listr2/listr2/commit/cd418f6b6f2027e623249df758faacf72e8eff80))
+
+### Bug Fixes
+
+* **logger:** format a message with each of its arguments ([cd418f6](https://github.com/listr2/listr2/commit/cd418f6b6f2027e623249df758faacf72e8eff80))
+* **renderer:** show the paused time of the simple renderer in seconds ([cd418f6](https://github.com/listr2/listr2/commit/cd418f6b6f2027e623249df758faacf72e8eff80))
+
+### Code Refactoring
+
+* **examples:** run the examples through one shared helper ([cd418f6](https://github.com/listr2/listr2/commit/cd418f6b6f2027e623249df758faacf72e8eff80))
+* **progress:** pick how to track a source with a switch ([cd418f6](https://github.com/listr2/listr2/commit/cd418f6b6f2027e623249df758faacf72e8eff80))
+
 ## listr2 [12.0.0](https://github.com/listr2/listr2/compare/listr2@11.4.1...listr2@12.0.0) (2026-12-12)
 
 ### ⚠ BREAKING CHANGES
