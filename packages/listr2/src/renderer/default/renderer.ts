@@ -21,7 +21,7 @@ import { ListrEventType, ListrTaskEventType, ListrTaskState, ProcessOutputEventT
 import type { ListrRenderer, ListrTaskEventMap } from '#interfaces'
 import { ListrRendererError } from '#interfaces'
 import type { ListrEventManager } from '#lib'
-import { PRESET_TIMER } from '#presets'
+import { PRESET_TIMER, parseTimer } from '#presets'
 import {
   ListrLogLevels, ListrLogger, ProcessOutputBuffer, Spinner, TaskTracker, assertFunctionOrSelf, validateLoggerOptions, validate, cleanseAnsi, color, indent
 } from '#utils'
@@ -49,7 +49,8 @@ export class DefaultRenderer implements ListrRenderer {
     }
   }
   public static rendererTaskOptions: ListrDefaultRendererTaskOptions = {
-    outputBar: true
+    outputBar: true,
+    progressBar: 'task'
   }
 
   private prompt: string
@@ -59,7 +60,8 @@ export class DefaultRenderer implements ListrRenderer {
   private readonly refresh = this.update.bind(this)
   private readonly buffer: ListrDefaultRendererOutputBuffer = {
     output: new Map(),
-    bottom: new Map()
+    bottom: new Map(),
+    progress: new Map()
   }
   private readonly cache: ListrDefaultRendererCache = {
     render: new Map(),
@@ -113,6 +115,12 @@ export class DefaultRenderer implements ListrRenderer {
 
       validate({
         name, value, valid: typeof value !== 'number' || value >= 0, expected: 'must be a boolean or a number of 0 or more'
+      })
+    }
+
+    if (options.progressBar !== undefined) {
+      validate({
+        name: 'progressBar', value: options.progressBar, valid: ['task', 'bottom', false].includes(options.progressBar), expected: 'must be \'task\', \'bottom\' or false'
       })
     }
   }
@@ -621,6 +629,12 @@ export class DefaultRenderer implements ListrRenderer {
 
     if (task.isPending() || rendererTaskOptions.persistentOutput) {
       body.push(...this.renderOutputBar(task, titleColumn + this.options.indentation))
+
+      if (rendererTaskOptions.progressBar === 'task' && task.hasTitle()) {
+        body.push(...this.renderProgressBars(task, titleColumn + this.options.indentation))
+      } else if (rendererTaskOptions.progressBar !== false) {
+        this.buffer.progress.set(task.id, task)
+      }
     }
 
     // after task is finished actions
@@ -629,6 +643,7 @@ export class DefaultRenderer implements ListrRenderer {
       if (!rendererTaskOptions.persistentOutput) {
         this.buffer.bottom.delete(task.id)
         this.buffer.output.delete(task.id)
+        this.buffer.progress.delete(task.id)
       }
     }
 
@@ -758,14 +773,42 @@ export class DefaultRenderer implements ListrRenderer {
 
   private renderBottomBar(): string[] {
     // parse through all objects return only the last mentioned items
-    if (this.buffer.bottom.size === 0) {
-      return []
-    }
+    return [
+      ...Array.from(this.buffer.bottom.values())
+        .flatMap((output) => output.all)
+        .sort((a, b) => a.time - b.time)
+        .map((output) => output.entry),
+      ...Array.from(this.buffer.progress.values()).flatMap((task) => this.renderProgressBars(task, 0, task.title))
+    ]
+  }
 
-    return Array.from(this.buffer.bottom.values())
-      .flatMap((output) => output.all)
-      .sort((a, b) => a.time - b.time)
-      .map((output) => output.entry)
+  private renderProgressBars(task: ListrDefaultRendererTask, column: number, label?: string): string[] {
+    const titles = task.progressBars.map((bar) => [label, bar.title].filter(Boolean).join(' '))
+    const width = Math.max(0, ...titles.map((title) => title.length))
+    const columns = (this.logger.process.stdout.columns ?? 80) - column - 2
+
+    return task.progressBars.map((bar, i) => {
+      const title = width > 0 ? titles[i].padEnd(width) + ' ' : ''
+
+      if (bar.total === undefined) {
+        return indent(truncate(title + bar.current, columns), column)
+      }
+
+      const ratio = bar.total === 0 ? 1 : Math.min(Math.max(bar.current / bar.total, 0), 1)
+      const eta = bar.eta
+      const counter = ` ${String(Math.floor(ratio * 100)).padStart(3)}% ${bar.current}/${bar.total}` + (eta === undefined ? '' : ` ETA ${parseTimer(eta)}`)
+      const cells = Math.max(columns - title.length - counter.length, 10)
+      const filled = Math.round(cells * ratio)
+      const line = (level: ListrDefaultRendererLogLevels, length: number): string => {
+        const icon = this.logger.options.icon?.[level]
+
+        return length > 0 ? this.logger.icon(level, (typeof icon === 'function' ? icon() : icon).repeat(length)) : ''
+      }
+
+      const graph = line(ListrDefaultRendererLogLevels.PROGRESS_FILLED, filled) + line(ListrDefaultRendererLogLevels.PROGRESS_EMPTY, cells - filled)
+
+      return indent(truncate(title + graph + counter, columns), column)
+    })
   }
 
   private renderPrompt(): string[] {

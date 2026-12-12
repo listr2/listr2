@@ -16,6 +16,7 @@ import type {
 } from '#interfaces'
 import { ListrTaskFailure, PromptError } from '#interfaces'
 import { Listr } from '#root'
+import type { ListrProgress, ListrProgressBar } from '#utils'
 import { assertFunctionOrSelf, validate, cleanseAnsi, delay, getRendererClass, isObservable, isReadable, splat } from '#utils'
 
 /**
@@ -38,6 +39,8 @@ export class Task<
   public readonly initialTitle?: string
   /** Output channel for the task. */
   public output?: string
+  /** Progress bars of the task, in the order they were added. */
+  public progressBars: ListrProgressBar[] = []
   /** Current state of the retry process whenever the task is retrying. */
   public retry?: ListrTaskRetry
   /**
@@ -122,6 +125,14 @@ export class Task<
     this.output = data
 
     this.emit(ListrTaskEventType.OUTPUT_RESET)
+    this.listr.events.emit(ListrEventType.SHOULD_REFRESH_RENDER)
+  }
+
+  /**
+   * Send the state of a progress bar and emit the neccassary events.
+   */
+  set progress$(progress: ListrProgress) {
+    this.emit(ListrTaskEventType.PROGRESS, progress)
     this.listr.events.emit(ListrEventType.SHOULD_REFRESH_RENDER)
   }
 
@@ -420,6 +431,7 @@ export class Task<
             this.message$ = { retry: this.retry }
             this.title$ = this.initialTitle
             this.output = undefined
+            this.progressBars = []
 
             wrapper.report(err, ListrErrorTypes.WILL_RETRY)
 
@@ -435,6 +447,7 @@ export class Task<
       }
 
       if (this.isStarted() || this.isRetrying()) {
+        this.progressBars.forEach((bar) => bar.done())
         this.message$ = { duration: Date.now() - startTime }
         this.state$ = ListrTaskState.COMPLETED
       }

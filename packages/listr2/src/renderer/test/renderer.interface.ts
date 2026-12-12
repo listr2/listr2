@@ -22,6 +22,10 @@ export interface ListrTestRendererOptions extends RendererLoggerOptions<ListrLog
    */
   output?: boolean
   /**
+   * Log every change of the progress bars.
+   */
+  progress?: boolean
+  /**
    * Log prompt.
    */
   prompt?: boolean

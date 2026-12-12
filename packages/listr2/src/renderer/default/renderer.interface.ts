@@ -192,9 +192,20 @@ export interface ListrDefaultRendererTaskOptions extends RendererPresetTimer {
    */
   bottomBar?: boolean | number
   /**
+   * Where the progress bars of the task go.
+   *
+   * - `task` draws them under the output of the task.
+   * - `bottom` draws them in the bottom bar, after the title of the task, which is also where a task without a title draws them.
+   * - `false` does not draw them.
+   * - Creating the task throws a `ListrValidationError` for any other value.
+   *
+   * @defaultValue `'task'`
+   */
+  progressBar?: 'task' | 'bottom' | false
+  /**
    * Keep output of the task after task finishes.
    *
-   * - This can be enabled for both normal task output under the title and bottom bar.
+   * - This can be enabled for both normal task output under the title and bottom bar, and keeps the progress bars as well.
    *
    * @defaultValue false
    */
@@ -210,4 +221,5 @@ export interface ListrDefaultRendererCache {
 export interface ListrDefaultRendererOutputBuffer {
   output: ListrRendererCacheMap<ProcessOutputBuffer>
   bottom: ListrRendererCacheMap<ProcessOutputBuffer>
+  progress: ListrRendererCacheMap<ListrDefaultRendererTask>
 }

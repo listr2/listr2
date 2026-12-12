@@ -10,6 +10,7 @@ export class TestRenderer implements ListrRenderer {
     subtasks: true,
     state: Object.values(ListrTaskState),
     output: true,
+    progress: true,
     prompt: true,
     title: true,
     messages: ['skip', 'error', 'retry', 'rollback', 'paused'],
@@ -93,6 +94,12 @@ export class TestRenderer implements ListrRenderer {
       if (this.options.output) {
         task.on(ListrTaskEventType.OUTPUT, (data) => {
           this.logger.toStdout(this.serializer.serialize(ListrTaskEventType.OUTPUT, data, task))
+        })
+      }
+
+      if (this.options.progress) {
+        task.on(ListrTaskEventType.PROGRESS, (progress) => {
+          this.logger.toStdout(this.serializer.serialize(ListrTaskEventType.PROGRESS, progress, task))
         })
       }
 

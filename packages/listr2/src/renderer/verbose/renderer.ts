@@ -103,6 +103,16 @@ export class VerboseRenderer implements ListrRenderer {
         this.logger.log(ListrLogLevels.OUTPUT, data)
       })
 
+      // the lines are appended, so a bar is logged once it is done
+      task.on(ListrTaskEventType.PROGRESS, (progress) => {
+        if (progress.done) {
+          this.logger.log(
+            ListrLogLevels.PROGRESS,
+            [progress.title ?? task.title, progress.total === undefined ? progress.current : `${progress.current}/${progress.total}`].filter((part) => part !== undefined).join(' ')
+          )
+        }
+      })
+
       task.on(ListrTaskEventType.PROMPT, (prompt) => {
         const cleansed = cleanseAnsi(prompt)
 

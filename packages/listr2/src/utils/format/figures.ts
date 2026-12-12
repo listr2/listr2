@@ -16,6 +16,8 @@ const FIGURES_MAIN = {
   lineVertical: '│',
   lineDownRight: '┌',
   lineUpRight: '└',
+  lineHorizontal: '─',
+  lineHorizontalBold: '━',
   arrowUp: '↑',
   ellipsis: '…'
 }
@@ -33,6 +35,8 @@ const FIGURES_FALLBACK = {
   lineVertical: '|',
   lineDownRight: '.',
   lineUpRight: '`',
+  lineHorizontal: '-',
+  lineHorizontalBold: '=',
   arrowUp: '^',
   ellipsis: '+'
 }

@@ -22,7 +22,9 @@ export enum ListrDefaultRendererLogLevels {
   INDENTATION_GUIDE_START = 'INDENTATION_GUIDE_START',
   INDENTATION_GUIDE_END = 'INDENTATION_GUIDE_END',
   SUMMARY_COMPLETED = 'SUMMARY_COMPLETED',
-  SUMMARY_WAITING = 'SUMMARY_WAITING'
+  SUMMARY_WAITING = 'SUMMARY_WAITING',
+  PROGRESS_FILLED = 'PROGRESS_FILLED',
+  PROGRESS_EMPTY = 'PROGRESS_EMPTY'
 }
 
 export const LISTR_DEFAULT_RENDERER_STYLE: ListrLoggerStyleMap<ListrDefaultRendererLogLevels> = {
@@ -47,7 +49,9 @@ export const LISTR_DEFAULT_RENDERER_STYLE: ListrLoggerStyleMap<ListrDefaultRende
     [ListrDefaultRendererLogLevels.INDENTATION_GUIDE_START]: figures.lineDownRight,
     [ListrDefaultRendererLogLevels.INDENTATION_GUIDE_END]: figures.lineUpRight,
     [ListrDefaultRendererLogLevels.SUMMARY_COMPLETED]: figures.arrowUp,
-    [ListrDefaultRendererLogLevels.SUMMARY_WAITING]: figures.ellipsis
+    [ListrDefaultRendererLogLevels.SUMMARY_WAITING]: figures.ellipsis,
+    [ListrDefaultRendererLogLevels.PROGRESS_FILLED]: figures.lineHorizontalBold,
+    [ListrDefaultRendererLogLevels.PROGRESS_EMPTY]: figures.lineHorizontal
   },
   color: {
     [ListrDefaultRendererLogLevels.SKIPPED_WITH_COLLAPSE]: color.yellow,
@@ -68,6 +72,8 @@ export const LISTR_DEFAULT_RENDERER_STYLE: ListrLoggerStyleMap<ListrDefaultRende
     [ListrDefaultRendererLogLevels.INDENTATION_GUIDE_START]: color.dim,
     [ListrDefaultRendererLogLevels.INDENTATION_GUIDE_END]: color.dim,
     [ListrDefaultRendererLogLevels.SUMMARY_COMPLETED]: color.green,
-    [ListrDefaultRendererLogLevels.SUMMARY_WAITING]: color.dim
+    [ListrDefaultRendererLogLevels.SUMMARY_WAITING]: color.dim,
+    [ListrDefaultRendererLogLevels.PROGRESS_FILLED]: color.cyan,
+    [ListrDefaultRendererLogLevels.PROGRESS_EMPTY]: color.dim
   }
 }

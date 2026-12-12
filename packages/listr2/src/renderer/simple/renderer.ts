@@ -107,6 +107,16 @@ export class SimpleRenderer implements ListrRenderer {
         this.logger.log(ListrLogLevels.OUTPUT, output)
       })
 
+      // the lines are appended, so a bar is logged once it is done
+      task.on(ListrTaskEventType.PROGRESS, (progress) => {
+        if (progress.done) {
+          this.logger.log(
+            ListrLogLevels.PROGRESS,
+            [progress.title ?? task.title, progress.total === undefined ? progress.current : `${progress.current}/${progress.total}`].filter((part) => part !== undefined).join(' ')
+          )
+        }
+      })
+
       task.on(ListrTaskEventType.PROMPT, (prompt) => {
         this.logger.process.toStderr(prompt, false)
       })

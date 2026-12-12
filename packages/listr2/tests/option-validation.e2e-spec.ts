@@ -145,6 +145,7 @@ describe('option validation', () => {
       ['formatOutput', 'cut', 'must be \'truncate\' or \'wrap\', but it is \'cut\''],
       ['outputBar', -1, 'must be a boolean or a number of 0 or more, but it is -1'],
       ['bottomBar', NaN, 'must be a boolean or a number of 0 or more, but it is NaN'],
+      ['progressBar', 'side', 'must be \'task\', \'bottom\' or false, but it is \'side\''],
       ['logger', {}, 'must be a ListrLogger, but it is [object Object]'],
       ['pausedTimer', true, 'must be an object with a field, but it is true']
     ])('should throw when a list is created with %s: %s', (name, value, message) => {
