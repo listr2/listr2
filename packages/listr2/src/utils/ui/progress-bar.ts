@@ -1,6 +1,6 @@
 import { randomUUID } from 'crypto'
 
-import type { ListrProgress, ListrProgressBarOptions, ListrProgressBarUpdateOptions } from './progress-bar.interface'
+import type { ListrProgressBarOptions, ListrProgressBarUpdateOptions } from './progress-bar.interface'
 import type { Task } from '#lib'
 import { validate } from '#utils'
 
@@ -128,17 +128,13 @@ export class ListrProgressBar {
     return this.finished
   }
 
-  public toJSON(): ListrProgress {
-    return {
+  private emit(): void {
+    this.task.progress$ = {
       id: this.id,
       title: this.title,
       current: this.current,
       total: this.total,
       done: this.finished
     }
-  }
-
-  private emit(): void {
-    this.task.progress$ = this.toJSON()
   }
 }
