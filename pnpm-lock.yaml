@@ -177,13 +177,13 @@ importers:
         version: 4.3.2(@types/node@26.6.12)
     devDependencies:
       '@inquirer/core':
-        specifier: ^12.1.1
+        specifier: ^12.1.2
         version: 12.1.2(@types/node@26.6.12)
       '@inquirer/input':
-        specifier: ^5.2.1
+        specifier: ^5.2.2
         version: 5.2.2(@types/node@26.6.12)
       '@inquirer/prompts':
-        specifier: ^8.8.1
+        specifier: ^8.8.2
         version: 8.8.2(@types/node@26.6.12)
       listr2:
         specifier: ^12.0.0
