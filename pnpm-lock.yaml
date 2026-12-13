@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@cenk1cenk2/cz-cc':
-        specifier: ^3.0.14
-        version: 3.0.14(@types/node@26.6.12)(typescript@6.0.3)
+        specifier: ^3.0.19
+        version: 3.0.19(@types/node@26.6.12)(typescript@6.0.3)
       '@cenk1cenk2/eslint-config':
         specifier: ^3.4.17
         version: 3.4.17(6c62ed97e7015f13a50d05d167998517)
@@ -302,8 +302,8 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@cenk1cenk2/cz-cc@3.0.14':
-    resolution: {integrity: sha512-kbr8UL7c2IswqsNXIKUaIgJZpTeG0Sg6ydSWBvFW+YhyLOEnBvBrDINemfnBIPMhCvZof33pJZsiBVg4iT3IXg==}
+  '@cenk1cenk2/cz-cc@3.0.19':
+    resolution: {integrity: sha512-CQCMVdPIw1CuwOpDlGEtGiv4lm0wWZHF8TJ7NqHMkvS6hOx+dlnGwoA2pLtCMOnNYB3yIBYUoKrrnf7D5LD+Eg==}
     engines: {node: '>= 24'}
 
   '@cenk1cenk2/eslint-config@3.4.17':
@@ -329,6 +329,10 @@ packages:
         optional: true
       svelte-eslint-parser:
         optional: true
+
+  '@commitizen/config@1.0.1':
+    resolution: {integrity: sha512-nkXmq73uBNg/PJ7PNVNUZmNIhOWgPYPxxt2QZug57hjGwLU92t169eW87cG5hPtYnJVOhBW4O/aKy05PkCFYHQ==}
+    engines: {node: ^22.23.5 || ^24.22.3 || >=26.13.1}
 
   '@commitlint/config-validator@21.3.0':
     resolution: {integrity: sha512-7xpkUIhTOrkZAZ89Qdflb3FuZNFe1wFLF17qqxCUJUtw6X6jLZk1ziIj+fzAeW64KaMW/T5MHHa/KaQCoCghqw==}
@@ -926,12 +930,12 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@listr2/prompt-adapter-inquirer@4.3.4':
-    resolution: {integrity: sha512-YUVWxHCRhhWkViokqbhCZDNrQ8aZ9q5Rh7XfZXWJGb60AtNvE17zceQl3f8MnGZyLonQdxo4vyWlQn/LVZuNRg==}
-    engines: {node: '>=22.13.0'}
+  '@listr2/prompt-adapter-inquirer@5.0.2':
+    resolution: {integrity: sha512-4spntPxKtOXQaxWfRfK5CUqNJD8zDouFtGhsshh/B04f0ycXWB1TLKYnInTfk18fFR1IHMcRgbPNnE49NTWh/g==}
+    engines: {node: ^22.24.0 || ^24.24.0 || >=26.15.0}
     peerDependencies:
       '@inquirer/prompts': '>= 3 < 9'
-      listr2: ^11.0.0
+      listr2: ^12.0.0
 
   '@nodelib/fs.scandir@2.1.5':
     resolution: {integrity: sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==}
@@ -1977,6 +1981,11 @@ packages:
     engines: {node: '>= 18'}
     hasBin: true
 
+  commitizen@5.1.0:
+    resolution: {integrity: sha512-skdr54PGnh/S+SjtqXJiWGs4XnDPDEIw4kwDjPpsGK8JYeugCtnD3hpBzOGrQZHfxOzbGYmHQQgWWscBfcpdPw==}
+    engines: {node: ^22.23.5 || ^24.22.3 || >=26.13.1}
+    hasBin: true
+
   concat-map@0.0.1:
     resolution: {integrity: sha512-/Srv4dswyQNBfohGpz9o6Yb3Gz3SrUDqBH5rTuhGR7ahtlbYKnVxw2bCFMRljaA7EXHaXZ8wsHdodFvbkhKmqg==}
 
@@ -2027,6 +2036,14 @@ packages:
   dedent@0.7.0:
     resolution: {integrity: sha512-Q6fKUPqnAHAyhiUgFU7BUzLiv0kd8saH9al7tnu5Q/okj6dnupxyTgFIBjVzJATdfIAm9NAsvXNzjaKa+bxVyA==}
 
+  dedent@1.7.2:
+    resolution: {integrity: sha512-WzMx3mW98SN+zn3hgemf4OzdmyNhhhKz5Ay0pUfQiMQ3e1g+xmTJWp/pKdwKVXhdSkAEGIIzqeuWrL3mV/AXbA==}
+    peerDependencies:
+      babel-plugin-macros: ^3.1.0
+    peerDependenciesMeta:
+      babel-plugin-macros:
+        optional: true
+
   deep-is@0.1.4:
     resolution: {integrity: sha512-oIPzksmTg4/MriiaYGO+okXDT7ztn/w3Eptv/+gSIdMdKsJo0u4CfYNFJPy+4SKMuCqGw2wxnA+URMg3t8a/bQ==}
 
@@ -2047,6 +2064,10 @@ packages:
   detect-indent@6.1.0:
     resolution: {integrity: sha512-reYkTUJAZb9gUuZ2RvVCNhVHdg62RHnJ7WJl8ftMi4diZ6NWlciOzQN88pUhSELEwflJht4oQDv0F0BMlwaYtA==}
     engines: {node: '>=8'}
+
+  detect-indent@7.0.2:
+    resolution: {integrity: sha512-y+8xyqdGLL+6sh0tVeHcfP/QDd8gUgbasolJJpY7NgeQGSZ739bDtSiaiDgtoicy+mtYB81dKLxO9xRhCyIB3A==}
+    engines: {node: '>=12.20'}
 
   detect-libc@2.1.2:
     resolution: {integrity: sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==}
@@ -3283,6 +3304,10 @@ packages:
     resolution: {integrity: sha512-6fPc+R4ihwqP6N/aIv2f1gMH8lOVtWQHoqC4yK6oSDVVocumAsfCqjkXnqiYMhmMwS/mEHLp7Vehlt3ql6lEig==}
     engines: {node: '>=8'}
 
+  strip-json-comments@5.1.0:
+    resolution: {integrity: sha512-ErcwpJBYr8EfX/Br7JauOIGXoRE92w0hVtuS9j92UFgbATxA+WRSIZksSUDzEeItfWB/0QCEprTZT55RSINUHQ==}
+    engines: {node: '>=22'}
+
   superjson@2.2.7:
     resolution: {integrity: sha512-QK/H+tosbovdRvIuGqcWn8g3IxPZY7B8ZPowCAmWsV8bPvCk+bGMlZt90C4AxZjnzMO2WBRDacr1+0i1AOy/5g==}
     engines: {node: '>=16'}
@@ -3866,16 +3891,17 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@cenk1cenk2/cz-cc@3.0.14(@types/node@26.6.12)(typescript@6.0.3)':
+  '@cenk1cenk2/cz-cc@3.0.19(@types/node@26.6.12)(typescript@6.0.3)':
     dependencies:
       '@inquirer/prompts': 8.8.2(@types/node@26.6.12)
-      '@listr2/prompt-adapter-inquirer': 4.3.4(@inquirer/prompts@8.8.2(@types/node@26.6.12))(@types/node@26.6.12)(listr2@11.4.1)
-      commitizen: 4.3.2(@types/node@26.6.12)(typescript@6.0.3)
+      '@listr2/prompt-adapter-inquirer': 5.0.2(@inquirer/prompts@8.8.2(@types/node@26.6.12))(@types/node@26.6.12)(listr2@11.4.1)
+      commitizen: 5.1.0(@types/node@26.6.12)(typescript@6.0.3)
       conventional-commit-types: 3.0.0
       find-git-root: 1.1.0
       listr2: 11.4.1
     transitivePeerDependencies:
       - '@types/node'
+      - babel-plugin-macros
       - typescript
 
   '@cenk1cenk2/eslint-config@3.4.17(6c62ed97e7015f13a50d05d167998517)':
@@ -3899,6 +3925,10 @@ snapshots:
       - oxlint
       - supports-color
       - typescript
+
+  '@commitizen/config@1.0.1':
+    dependencies:
+      strip-json-comments: 5.1.0
 
   '@commitlint/config-validator@21.3.0':
     dependencies:
@@ -4344,7 +4374,7 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@listr2/prompt-adapter-inquirer@4.3.4(@inquirer/prompts@8.8.2(@types/node@26.6.12))(@types/node@26.6.12)(listr2@11.4.1)':
+  '@listr2/prompt-adapter-inquirer@5.0.2(@inquirer/prompts@8.8.2(@types/node@26.6.12))(@types/node@26.6.12)(listr2@11.4.1)':
     dependencies:
       '@inquirer/prompts': 8.8.2(@types/node@26.6.12)
       '@inquirer/type': 4.3.2(@types/node@26.6.12)
@@ -5224,6 +5254,20 @@ snapshots:
       - '@types/node'
       - typescript
 
+  commitizen@5.1.0(@types/node@26.6.12)(typescript@6.0.3):
+    dependencies:
+      '@commitizen/config': 1.0.1
+      cachedir: 2.4.0
+      cz-conventional-changelog: 3.3.0(typescript@6.0.3)
+      dedent: 1.7.2
+      detect-indent: 7.0.2
+      inquirer: 8.2.7(@types/node@26.6.12)
+      minimist: 1.2.8
+    transitivePeerDependencies:
+      - '@types/node'
+      - babel-plugin-macros
+      - typescript
+
   concat-map@0.0.1: {}
 
   conventional-commit-types@3.0.0: {}
@@ -5279,6 +5323,8 @@ snapshots:
 
   dedent@0.7.0: {}
 
+  dedent@1.7.2: {}
+
   deep-is@0.1.4: {}
 
   defaults@1.0.4:
@@ -5292,6 +5338,8 @@ snapshots:
   detect-file@1.0.0: {}
 
   detect-indent@6.1.0: {}
+
+  detect-indent@7.0.2: {}
 
   detect-libc@2.1.2: {}
 
@@ -6697,6 +6745,8 @@ snapshots:
   strip-final-newline@4.0.0: {}
 
   strip-json-comments@3.1.1: {}
+
+  strip-json-comments@5.1.0: {}
 
   superjson@2.2.7:
     dependencies:
