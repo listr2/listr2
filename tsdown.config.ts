@@ -7,6 +7,7 @@ export default defineConfig((options) => ({
   tsconfig: options.watch ? 'tsconfig.json' : 'tsconfig.build.json',
 
   dts: true,
+  exports: true,
 
   platform: 'node',
   format: ['esm'],
