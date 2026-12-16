@@ -2652,8 +2652,8 @@ packages:
   markdown-it-task-lists@2.1.1:
     resolution: {integrity: sha512-TxFAc76Jnhb2OUu+n3yz9RMu4CwGfaT788br6HhEDlvWfdeJcLUsxk1Hgw2yJio0OXsxv7pyIPmvECY7bMbluA==}
 
-  markdown-it@14.3.3:
-    resolution: {integrity: sha512-L//tDAkjTjJCU6pBUSBTgs3Kg4InVaZuUZog/b6V12UKhcDQ7S78877ibbCanRExwPuYP1CZD7Gd2dxSy1GXRg==}
+  markdown-it@14.3.4:
+    resolution: {integrity: sha512-vUEFS8bf/dNIJm63whqq0fMbyOBtNkzyaph7AGs3TD5Mv7NHxWNw6FnG7lpHozWUVlG4gHKnZSI9ldUPDaDPHw==}
     hasBin: true
 
   markdown-title@1.0.2:
@@ -5897,7 +5897,7 @@ snapshots:
 
   markdown-it-task-lists@2.1.1: {}
 
-  markdown-it@14.3.3:
+  markdown-it@14.3.4:
     dependencies:
       argparse: 2.0.1
       entities: 4.5.0
@@ -6666,7 +6666,7 @@ snapshots:
     dependencies:
       '@gerrit0/mini-shiki': 3.23.0
       lunr: 2.3.9
-      markdown-it: 14.3.3
+      markdown-it: 14.3.4
       minimatch: 10.2.6
       typescript: 6.0.3
       yaml: 2.9.1
@@ -6811,7 +6811,7 @@ snapshots:
   vitepress-plugin-llms@1.15.0(supports-color@7.2.0):
     dependencies:
       '@11ty/gray-matter': 3.0.0
-      markdown-it: 14.3.3
+      markdown-it: 14.3.4
       markdown-title: 1.0.2
       mdast-util-from-markdown: 2.1.0(supports-color@7.2.0)
       millify: 6.1.0
