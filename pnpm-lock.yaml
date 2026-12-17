@@ -15,7 +15,7 @@ importers:
         specifier: ^3.4.17
         version: 3.4.17(0b14dde50940b56b2f9fe98777a79434)
       '@tsconfig/node22':
-        specifier: ^22.0.7
+        specifier: ^22.0.8
         version: 22.0.8
       '@types/node':
         specifier: ^26.6.11
