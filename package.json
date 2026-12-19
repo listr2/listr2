@@ -43,7 +43,7 @@
     "eslint": "^10.16.0",
     "execa": "^10.2.1",
     "prettier": "^3.10.1",
-    "rimraf": "^6.1.4",
+    "rimraf": "^6.1.5",
     "tsdown": "0.23.10",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
