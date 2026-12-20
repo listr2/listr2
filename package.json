@@ -35,7 +35,7 @@
     "test:cov": "pnpm run --parallel -r test:cov"
   },
   "devDependencies": {
-    "@cenk1cenk2/cz-cc": "^3.0.19",
+    "@cenk1cenk2/cz-cc": "^3.0.23",
     "@cenk1cenk2/eslint-config": "^3.4.18",
     "@tsconfig/node22": "^22.0.8",
     "@types/node": "^26.6.11",
