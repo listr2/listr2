@@ -1,3 +1,9 @@
+## @listr2/prompt-adapter-inquirer [5.0.3](https://github.com/listr2/listr2/compare/@listr2/prompt-adapter-inquirer@5.0.2...@listr2/prompt-adapter-inquirer@5.0.3) (2026-12-20)
+
+### Bug Fixes
+
+* **prompt-adapter-inquirer:** support @inquirer/prompts v9 and v10 ([ac98a52](https://github.com/listr2/listr2/commit/ac98a52e66120c12f11ace34ca598799954a001e))
+
 ## @listr2/prompt-adapter-inquirer [5.0.2](https://github.com/listr2/listr2/compare/@listr2/prompt-adapter-inquirer@5.0.1...@listr2/prompt-adapter-inquirer@5.0.2) (2026-12-12)
 
 
