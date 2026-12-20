@@ -26,7 +26,7 @@ The recommended input adapter uses [`@inquirer/prompts`](https://github.com/SBou
 
 ::: danger
 
-`inquirer` is an optional peer dependency. Please install it first.
+The adapter needs `@inquirer/prompts` as a peer dependency. Please install it alongside the adapter.
 
 This library utilizes `@inquirer/prompts` instead of the legacy implementation `inquirer`.
 
@@ -58,7 +58,9 @@ Since _Task_ keeps track of the active prompt and this adapter exposes a `cancel
 
 ::: warning
 
-`inquirer` acts a little bit different while canceling the prompt, since it is implemented as a `CancellablePromise` that does not expose `submit` externally; cancelling the promise throws an error out of it.
+Call the adapter's `cancel` method to abort its `AbortSignal`. When the prompt runs on `@inquirer/core` 9.1 or later, which every `@inquirer/prompts` v9 and v10 install does, and no custom `context.signal` is passed, this rejects the pending prompt with an `AbortPromptError`. Catch that error if cancelling should not fail the task.
+
+`@inquirer/prompts` v10 removed the `cancel` method from the promise a prompt returns, so do not call `cancel` on the adapter's `instance`.
 
 :::
 

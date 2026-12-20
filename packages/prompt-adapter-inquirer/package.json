@@ -62,16 +62,16 @@
     "idle"
   ],
   "dependencies": {
-    "@inquirer/type": "^4.2.1"
+    "@inquirer/type": "^5.1.0"
   },
   "devDependencies": {
-    "@inquirer/core": "^12.1.2",
-    "@inquirer/input": "^5.2.2",
-    "@inquirer/prompts": "^8.8.2",
+    "@inquirer/core": "^14.0.1",
+    "@inquirer/input": "^7.0.1",
+    "@inquirer/prompts": "^10.0.1",
     "listr2": "^12.0.0"
   },
   "peerDependencies": {
-    "@inquirer/prompts": ">= 3 < 9",
+    "@inquirer/prompts": ">= 3 < 11",
     "listr2": "^12.0.0"
   }
 }
