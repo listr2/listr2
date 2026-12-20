@@ -18,19 +18,19 @@ importers:
         specifier: ^22.0.8
         version: 22.0.8
       '@types/node':
-        specifier: ^26.6.11
+        specifier: ^26.6.12
         version: 26.6.12
       '@vitest/coverage-v8':
         specifier: ^5.1.2
         version: 5.1.2(vitest@5.1.2)
       eslint:
-        specifier: ^10.16.0
+        specifier: ^10.17.0
         version: 10.17.0(supports-color@7.2.0)
       execa:
         specifier: ^10.2.1
         version: 10.2.1
       prettier:
-        specifier: ^3.10.1
+        specifier: ^3.10.2
         version: 3.10.3
       rimraf:
         specifier: ^6.1.5
