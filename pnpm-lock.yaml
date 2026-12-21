@@ -30,7 +30,7 @@ importers:
         specifier: ^10.2.1
         version: 10.2.1
       prettier:
-        specifier: ^3.10.2
+        specifier: ^3.10.3
         version: 3.10.3
       rimraf:
         specifier: ^6.1.5
