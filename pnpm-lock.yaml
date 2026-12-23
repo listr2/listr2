@@ -12,8 +12,8 @@ importers:
         specifier: ^3.0.23
         version: 3.0.23(@types/node@26.6.12)
       '@cenk1cenk2/eslint-config':
-        specifier: ^3.4.18
-        version: 3.4.18(@typescript-eslint/utils@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@vue/eslint-config-typescript@14.9.0(eslint-plugin-vue@10.14.0(@stylistic/eslint-plugin@6.1.0(eslint@10.17.0(supports-color@7.2.0)))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(supports-color@7.2.0))(vue-eslint-parser@10.5.1(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)))(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint-plugin-vue@10.14.0(@stylistic/eslint-plugin@6.1.0(eslint@10.17.0(supports-color@7.2.0)))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(supports-color@7.2.0))(vue-eslint-parser@10.5.1(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)))(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
+        specifier: ^3.4.22
+        version: 3.4.22(@typescript-eslint/utils@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@vue/eslint-config-typescript@14.9.0(eslint-plugin-vue@10.14.0(@stylistic/eslint-plugin@6.1.0(eslint@10.17.0(supports-color@7.2.0)))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(supports-color@7.2.0))(vue-eslint-parser@10.5.1(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)))(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint-plugin-vue@10.14.0(@stylistic/eslint-plugin@6.1.0(eslint@10.17.0(supports-color@7.2.0)))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(supports-color@7.2.0))(vue-eslint-parser@10.5.1(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)))(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
       '@tsconfig/node22':
         specifier: ^22.0.8
         version: 22.0.8
@@ -302,8 +302,8 @@ packages:
     resolution: {integrity: sha512-STrj95vdv50cM+2/QCkVhrlFW+M3GABgmFJRmUWIwXCyOzGAkEzzXIa528hPaSqajNV6xfoCOprYIOLmu7YK9Q==}
     engines: {node: '>= 24'}
 
-  '@cenk1cenk2/eslint-config@3.4.18':
-    resolution: {integrity: sha512-PxTj7uMYVVrFVezhAIIUk7Es1lz8l6rpvWNzFd8k1fONqpuEyQZb70zWC78Ao4aCuMVbdvO2KwHPjt+EbQNxMA==}
+  '@cenk1cenk2/eslint-config@3.4.22':
+    resolution: {integrity: sha512-FLzbQBeP6kjEnpprNswUNRvDzFEXttV2ZWpOVhSyrNJcj3aXqJtCNSUQlYRnwakvR9MBH7uau3PAGKmNp35MIw==}
     peerDependencies:
       '@vue/eslint-config-typescript': '>= 14.1.1'
       eslint: '>= 9'
@@ -3587,7 +3587,7 @@ snapshots:
       - '@types/node'
       - babel-plugin-macros
 
-  '@cenk1cenk2/eslint-config@3.4.18(@typescript-eslint/utils@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@vue/eslint-config-typescript@14.9.0(eslint-plugin-vue@10.14.0(@stylistic/eslint-plugin@6.1.0(eslint@10.17.0(supports-color@7.2.0)))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(supports-color@7.2.0))(vue-eslint-parser@10.5.1(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)))(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint-plugin-vue@10.14.0(@stylistic/eslint-plugin@6.1.0(eslint@10.17.0(supports-color@7.2.0)))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(supports-color@7.2.0))(vue-eslint-parser@10.5.1(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)))(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)':
+  '@cenk1cenk2/eslint-config@3.4.22(@typescript-eslint/utils@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@vue/eslint-config-typescript@14.9.0(eslint-plugin-vue@10.14.0(@stylistic/eslint-plugin@6.1.0(eslint@10.17.0(supports-color@7.2.0)))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(supports-color@7.2.0))(vue-eslint-parser@10.5.1(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)))(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint-plugin-vue@10.14.0(@stylistic/eslint-plugin@6.1.0(eslint@10.17.0(supports-color@7.2.0)))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(supports-color@7.2.0))(vue-eslint-parser@10.5.1(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)))(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)':
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.17.0(supports-color@7.2.0))
       '@stylistic/eslint-plugin': 6.1.0(eslint@10.17.0(supports-color@7.2.0))
