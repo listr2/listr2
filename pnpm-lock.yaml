@@ -93,7 +93,7 @@ importers:
         specifier: ^1.41.0
         version: 1.41.1
       vue:
-        specifier: ^3.5.47
+        specifier: ^3.5.48
         version: 3.5.48(typescript@6.0.3)
 
   examples:
