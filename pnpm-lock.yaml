@@ -9,11 +9,11 @@ importers:
   .:
     devDependencies:
       '@cenk1cenk2/cz-cc':
-        specifier: ^3.0.25
-        version: 3.0.25(@types/node@26.6.12)
+        specifier: ^3.0.26
+        version: 3.0.26(@types/node@26.6.12)
       '@cenk1cenk2/eslint-config':
-        specifier: ^3.4.22
-        version: 3.4.22(@typescript-eslint/utils@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@vue/eslint-config-typescript@14.9.0(eslint-plugin-vue@10.14.0(@stylistic/eslint-plugin@6.1.1(eslint@10.17.0(supports-color@7.2.0)))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(supports-color@7.2.0))(vue-eslint-parser@10.5.1(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)))(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint-plugin-vue@10.14.0(@stylistic/eslint-plugin@6.1.1(eslint@10.17.0(supports-color@7.2.0)))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(supports-color@7.2.0))(vue-eslint-parser@10.5.1(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)))(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
+        specifier: ^3.4.24
+        version: 3.4.24(@typescript-eslint/utils@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@vue/eslint-config-typescript@14.9.0(eslint-plugin-vue@10.14.0(@stylistic/eslint-plugin@6.1.1(eslint@10.17.0(supports-color@7.2.0)))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(supports-color@7.2.0))(vue-eslint-parser@10.5.1(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)))(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint-plugin-vue@10.14.0(@stylistic/eslint-plugin@6.1.1(eslint@10.17.0(supports-color@7.2.0)))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(supports-color@7.2.0))(vue-eslint-parser@10.5.1(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)))(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
       '@tsconfig/node22':
         specifier: ^22.0.8
         version: 22.0.8
@@ -298,12 +298,12 @@ packages:
   '@cacheable/utils@2.5.2':
     resolution: {integrity: sha512-tg+/fHidqcD3cDa1n3CzrGjCVL9UzxP4UORvMgNtR1qSa3k95v8qkD3JfigHJwkoyec3ewI4pDlSIvWbs709pQ==}
 
-  '@cenk1cenk2/cz-cc@3.0.25':
-    resolution: {integrity: sha512-BhZ2NJUro2uTXgOSB6j5Rq5gw8RMRSeTCyp8hL4RvovbqiLSe7e8WSVb9bl3MHJgdGKR6CpJvvFHdqnU3Bl+BQ==}
+  '@cenk1cenk2/cz-cc@3.0.26':
+    resolution: {integrity: sha512-HWGtPFPKw0h1Zn1oVdvOw876MINTAQfMHXOxqPMymm5VozvCYN/fd4w+YpKeCr43zzPN39+WRrqXS4HNfMqOhw==}
     engines: {node: '>= 24'}
 
-  '@cenk1cenk2/eslint-config@3.4.22':
-    resolution: {integrity: sha512-FLzbQBeP6kjEnpprNswUNRvDzFEXttV2ZWpOVhSyrNJcj3aXqJtCNSUQlYRnwakvR9MBH7uau3PAGKmNp35MIw==}
+  '@cenk1cenk2/eslint-config@3.4.24':
+    resolution: {integrity: sha512-9QnddkwAOoXOo6FYYe+Alu/ub4ylywrDfiFqBvQoXjwmZhDVsvvMsg+Kpk1FQlexCODhcBalPxmH4gDCqLh+/w==}
     peerDependencies:
       '@vue/eslint-config-typescript': '>= 14.1.1'
       eslint: '>= 9'
@@ -3549,7 +3549,7 @@ snapshots:
       hashery: 3.0.6
       keyv: 5.6.0
 
-  '@cenk1cenk2/cz-cc@3.0.25(@types/node@26.6.12)':
+  '@cenk1cenk2/cz-cc@3.0.26(@types/node@26.6.12)':
     dependencies:
       '@inquirer/prompts': 10.0.3(@types/node@26.6.12)
       '@listr2/prompt-adapter-inquirer': 5.0.3(@inquirer/prompts@10.0.3(@types/node@26.6.12))(@types/node@26.6.12)(listr2@12.1.0)
@@ -3561,7 +3561,7 @@ snapshots:
       - '@types/node'
       - babel-plugin-macros
 
-  '@cenk1cenk2/eslint-config@3.4.22(@typescript-eslint/utils@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@vue/eslint-config-typescript@14.9.0(eslint-plugin-vue@10.14.0(@stylistic/eslint-plugin@6.1.1(eslint@10.17.0(supports-color@7.2.0)))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(supports-color@7.2.0))(vue-eslint-parser@10.5.1(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)))(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint-plugin-vue@10.14.0(@stylistic/eslint-plugin@6.1.1(eslint@10.17.0(supports-color@7.2.0)))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(supports-color@7.2.0))(vue-eslint-parser@10.5.1(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)))(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)':
+  '@cenk1cenk2/eslint-config@3.4.24(@typescript-eslint/utils@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@vue/eslint-config-typescript@14.9.0(eslint-plugin-vue@10.14.0(@stylistic/eslint-plugin@6.1.1(eslint@10.17.0(supports-color@7.2.0)))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(supports-color@7.2.0))(vue-eslint-parser@10.5.1(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)))(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint-plugin-vue@10.14.0(@stylistic/eslint-plugin@6.1.1(eslint@10.17.0(supports-color@7.2.0)))(@typescript-eslint/parser@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@10.17.0(supports-color@7.2.0))(vue-eslint-parser@10.5.1(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)))(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)':
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.17.0(supports-color@7.2.0))
       '@stylistic/eslint-plugin': 6.1.1(eslint@10.17.0(supports-color@7.2.0))
