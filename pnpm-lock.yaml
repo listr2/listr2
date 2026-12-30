@@ -2243,8 +2243,8 @@ packages:
     resolution: {integrity: sha512-XxwI8EOhVQgWp6iDL+3b0r86f4d6AX6zSU55HfB4ydCEuXLXc5FcYeOu+nnGftS4TEju/11rt4KJPTMgbfmv4A==}
     engines: {node: '>=10.13.0'}
 
-  glob@15.0.18:
-    resolution: {integrity: sha512-H51vLx+XGHSwcERb13Q1eH43CDH/I9JvoP1w08Bpzz93O1S/EhtEA/ru7xIxWVT+UBcn8WWLA6KN4VV47eGLxA==}
+  glob@15.0.19:
+    resolution: {integrity: sha512-klfcn3NaIa3/5dgz/1N6tNPZM9MmJEM0i/zTgX1LELogMMDRN8vbWdeuJ8Z6kg2wrQHZ93nTOwvkTqciLPfuPw==}
     engines: {node: 20 || >=22}
 
   globals@17.15.1:
@@ -5178,7 +5178,7 @@ snapshots:
     dependencies:
       is-glob: 4.0.3
 
-  glob@15.0.18:
+  glob@15.0.19:
     dependencies:
       minimatch: 11.0.30
       path-scurry: 4.1.8
@@ -5853,7 +5853,7 @@ snapshots:
 
   rimraf@6.1.6:
     dependencies:
-      glob: 15.0.18
+      glob: 15.0.19
       package-json-from-dist: 1.0.1
 
   rolldown-plugin-dts@0.31.3(rolldown@1.5.1)(typescript@6.0.3):
@@ -6290,7 +6290,7 @@ snapshots:
 
   vitepress-sidebar@1.41.1:
     dependencies:
-      glob: 15.0.18
+      glob: 15.0.19
       gray-matter: 4.0.3
       qsu: 1.100.0
 
